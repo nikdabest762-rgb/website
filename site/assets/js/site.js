@@ -326,6 +326,26 @@ function loadReviews() {
   }).catch(function () {});
 }
 
-function start() { mount(); loadReviews(); }
+/* Estimate form: send in the background so a failed submission never lands on an error page.
+   Works with Netlify Forms (form detection must be enabled in Netlify). */
+function wireForm() {
+  var f = document.querySelector('form[name="estimate"]');
+  if (!f || !window.fetch || !window.FormData) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = f.querySelector('button[type="submit"]') || f.querySelector('button'), msg = f.querySelector('[data-form-msg]'), label = btn ? btn.textContent : '';
+    if (msg) msg.hidden = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+    fetch('/', { method: 'POST', body: new FormData(f) }).then(function (r) {
+      if (!r.ok) throw new Error('status ' + r.status);
+      location.href = '/thanks';
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = label; }
+      if (msg) msg.hidden = false;
+    });
+  });
+}
+
+function start() { mount(); loadReviews(); wireForm(); }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
