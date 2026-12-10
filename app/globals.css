@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0a09;
+  --color-coal: #121110;
+  --color-char: #1a1816;
+  --color-char-2: #24211e;
+  --color-smoke: #3a3631;
+  --color-stone: #8a837a;
+  --color-stone-light: #cfc8bd;
+  --color-cream: #f4efe7;
+  --color-copper: #c27a45;
+  --color-copper-light: #e0a274;
+  --color-ember: #ff6a1f;
+  --color-flame: #ffb347;
+  --color-cactus: #3f8a4c;
+  --color-wood: #7a5236;
+
+  --font-display: "Outfit Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-flame);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-copper-light;
+  &::before {
+    content: "";
+    @apply h-px w-8 bg-gradient-to-r from-transparent to-copper;
+  }
+}
+@utility h-display {
+  font-family: var(--font-display);
+  @apply font-extrabold tracking-[-0.035em] leading-[0.98];
+}
+@utility h-section {
+  font-family: var(--font-display);
+  @apply text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-4xl lg:text-5xl;
+}
+@utility text-ember-grad {
+  background: linear-gradient(100deg, #ffcf7a 0%, #ff8a2b 45%, #e2401c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition duration-300 select-none;
+  transition-timing-function: var(--ease-cine);
+}
+@utility btn-primary {
+  @apply btn text-ink;
+  background: linear-gradient(120deg, #ffb347, #ff6a1f 55%, #e2401c);
+  box-shadow: 0 10px 30px -10px rgb(255 106 31 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px -10px rgb(255 106 31 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  }
+  &:disabled {
+    opacity: 0.6;
+    transform: none;
+  }
+}
+@utility btn-ghost {
+  @apply btn border border-white/15 bg-white/[0.03] text-cream backdrop-blur;
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-copper) 70%, transparent);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+}
+@utility card {
+  @apply relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-char-2/80 to-coal/80;
+}
+@utility hairline {
+  @apply h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent;
+}
+@utility field {
+  @apply w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3 text-[15px] text-cream outline-none transition;
+  &::placeholder { color: color-mix(in srgb, var(--color-stone) 70%, transparent); }
+  &:focus {
+    border-color: var(--color-copper);
+    background-color: color-mix(in srgb, var(--color-ink) 80%, transparent);
+    box-shadow: 0 0 0 3px rgb(194 122 69 / 0.3);
+  }
+  &[aria-invalid="true"] { border-color: rgb(248 113 113 / 0.7); }
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-stone-light;
+}
+@utility placeholder-chip {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-dashed border-flame/50 bg-flame/10 px-2 py-0.5 text-[0.85em] font-medium text-flame;
+}
+
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #cfc8bd 50%), linear-gradient(135deg, #cfc8bd 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
+select.field option { background: #121110; }
+
+/* Film grain overlay for a cinematic feel (very light, GPU-cheap). */
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* CSS flame used for small decorative fires (no WebGL context needed). */
+@keyframes flick {
+  0%, 100% { transform: translateX(-50%) scale(1, 1) skewX(0deg); opacity: 0.95; }
+  25% { transform: translateX(-52%) scale(0.96, 1.08) skewX(-2deg); opacity: 1; }
+  50% { transform: translateX(-48%) scale(1.04, 0.94) skewX(2deg); opacity: 0.9; }
+  75% { transform: translateX(-50%) scale(0.98, 1.05) skewX(-1deg); opacity: 1; }
+}
+@keyframes rise {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--dx, 10px), -120px, 0) scale(0.3); opacity: 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee { animation: marquee 50s linear infinite; }
+.animate-glow { animation: glow-pulse 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Tap-to-toggle fireplaces ---------- */
+.fire-flame {
+  transform-origin: 50% 92%;
+  transition: opacity 0.6s ease 0.2s, transform 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.2s;
+}
+[data-fire="off"] .fire-flame {
+  opacity: 0;
+  transform: scaleY(0.12) scaleX(0.85);
+  transition: opacity 0.45s ease, transform 0.5s ease-in;
+}
+.fire-scene,
+.fire-glow {
+  transition: filter 1s ease 0.15s, opacity 1s ease 0.15s;
+}
+[data-fire="off"] .fire-scene {
+  filter: brightness(0.5) saturate(0.55);
+  transition-delay: 0s;
+}
+[data-fire="off"] .fire-glow {
+  opacity: 0 !important;
+  transition-delay: 0s;
+}
+.fire-spark,
+.fire-smoke {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  opacity: 0;
+}
+.fire-spark {
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #bfe3ff 25%, #3d8bff 55%, transparent 72%);
+  mix-blend-mode: screen;
+}
+[data-anim="ignite"] .fire-spark {
+  animation: fire-spark 0.55s ease-out both;
+}
+@keyframes fire-spark {
+  0% { opacity: 0; transform: scale(0.2); }
+  15% { opacity: 1; transform: scale(1.4); }
+  30% { opacity: 0.3; transform: scale(0.6); }
+  45% { opacity: 1; transform: scale(1.7); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+.fire-smoke {
+  width: 34%;
+  height: 34%;
+  margin-left: -17%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 180, 170, 0.55), rgba(140, 130, 120, 0.2) 45%, transparent 70%);
+  filter: blur(6px);
+}
+[data-anim="snuff"] .fire-smoke {
+  animation: fire-smoke 2.2s ease-out both;
+}
+[data-anim="snuff"] .fire-smoke-2 { animation-delay: 0.25s; --sx: -18%; }
+[data-anim="snuff"] .fire-smoke-3 { animation-delay: 0.5s; --sx: 14%; }
+@keyframes fire-smoke {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--sx, 6%), -140%) scale(1.8); }
+}
+
+/* ---------- Cozy mood ---------- */
+.cozy-dim,
+.cozy-sky {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+html[data-mood="cozy"] .cozy-dim,
+html[data-mood="cozy"] .cozy-sky {
+  opacity: 1;
+}
+html[data-mood="cozy"] .fire-scene {
+  filter: brightness(1.12) saturate(1.1);
+}
+html[data-mood="cozy"] [data-fire="off"] .fire-scene {
+  filter: brightness(0.45) saturate(0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fire-flame, .fire-scene, .fire-glow, .cozy-dim, .cozy-sky { transition-duration: 0.01s !important; }
+  [data-anim] .fire-spark, [data-anim] .fire-smoke { animation: none !important; }
+}
+
+/* ---------- Obbie's entrance: a one-second blaze across the page ---------- */
+.gnome-burst-flash {
+  background:
+    radial-gradient(90% 70% at 12% 100%, rgba(255, 220, 120, 0.85), transparent 60%),
+    linear-gradient(0deg, rgba(255, 110, 25, 0.9) 0%, rgba(255, 70, 20, 0.55) 40%, rgba(200, 40, 10, 0.2) 75%, transparent 100%);
+  animation: gnome-flash 1s ease-out both;
+}
+.gnome-burst-wall {
+  transform-origin: 50% 100%;
+  filter: saturate(1.3) brightness(1.6) contrast(1.1);
+  animation: gnome-wall 1s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.gnome-burst-wall-2 { animation-delay: 0.06s; }
+@keyframes gnome-flash {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  45% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@keyframes gnome-wall {
+  0% { opacity: 0; transform: translateY(40%) scaleY(0.3); }
+  18% { opacity: 1; transform: translateY(0) scaleY(1.1); }
+  60% { opacity: 0.9; transform: translateY(0) scaleY(0.95); }
+  100% { opacity: 0; transform: translateY(15%) scaleY(0.6); }
+}
+
+/* ---- chimney draft demo ---- */
+.dd-arrow { stroke-dasharray: 8 8; animation: dd-dash 0.9s linear infinite; }
+.dd-arrow-2 { animation-delay: -0.45s; }
+@keyframes dd-dash { to { stroke-dashoffset: -16; } }
+.dd-fire { animation: dd-flicker 0.32s ease-in-out infinite alternate; }
+.dd-fire-weak { animation-duration: 0.6s; opacity: 0.75; }
+.dd-fire-weak path { transform: scale(0.75); transform-origin: 490px 456px; }
+@keyframes dd-flicker { from { transform: scale(1, 0.92) skewX(-2deg); } to { transform: scale(0.96, 1.06) skewX(2deg); } }
+.dd-ping { animation: dd-ping 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes dd-ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ---- desert campfire ---- */
+.cf-critter { transition: transform 1.6s cubic-bezier(.22,1,.36,1), opacity .6s; }
+.cf-hop { animation: cf-hop 0.38s ease-in-out 4; }
+@keyframes cf-hop { 50% { transform: translateY(-6px); } }
+.cf-bob { animation: cf-bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes cf-bob { 50% { transform: scaleY(1.03) rotate(1deg); } }
+.cf-flame { transform-box: fill-box; transform-origin: bottom center; animation: dd-flicker 0.28s ease-in-out infinite alternate; }
+.cf-flame-2 { animation-duration: 0.37s; animation-delay: -0.1s; }
+.cf-flame-3 { animation-duration: 0.45s; animation-delay: -0.2s; }
+.cf-spark { animation: cf-spark 2.4s linear infinite; }
+@keyframes cf-spark { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx, 8px), -140px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dd-arrow, .dd-fire, .dd-ping, .cf-hop, .cf-bob, .cf-flame, .cf-spark { animation: none !important; }
+  .cf-critter { transition: none; }
+}
+@keyframes ue-eq { from { height: 4px; } to { height: 16px; } }

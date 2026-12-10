@@ -1,4 +1,9 @@
-.DS_Store
-Thumbs.db
-node_modules/
-.netlify/
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+out
+.api-disabled
