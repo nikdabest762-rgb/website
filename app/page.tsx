@@ -8,7 +8,8 @@ import LazyMascot from "@/components/mascot/LazyMascot";
 import LazyFireplace from "@/components/fireplace/LazyFireplace";
 import { fireplaceParts } from "@/lib/fireplaceParts";
 import Embers from "@/components/visuals/Embers";
-import FireplaceVisual from "@/components/visuals/FireplaceVisual";
+import DraftDemo from "@/components/chimney/DraftDemo";
+import DesertCampfire from "@/components/campfire/DesertCampfire";
 import ServiceCards from "@/components/sections/ServiceCards";
 import Process from "@/components/sections/Process";
 import Reveal from "@/components/ui/Reveal";
@@ -140,47 +141,61 @@ export default function Home() {
             slugs={["chimney-sweep", "chimney-inspection", "fireplace-repair", "gas-fireplace-service", "wood-pellet-stove-service", "fireplace-maintenance"]}
           />
         </div>
-        <div className="mt-14 rounded-2xl border border-white/[0.07] bg-coal/50 p-6 sm:p-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-light">Installs &amp; home improvement</p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {installNav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="group block h-full rounded-xl border border-white/[0.07] bg-ink/50 p-4 transition hover:border-copper/50">
-                  <span className="block text-sm font-semibold text-cream">{n.label}</span>
-                  <span className="mt-1 block text-xs text-stone">{n.description}</span>
-                </Link>
-              </li>
+      </section>
+
+      {/* INSTALLS */}
+      <section className="border-t border-white/[0.05] bg-coal/40 py-28">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Reveal>
+              <p className="eyebrow">Installation services</p>
+              <h2 className="h-section mt-5 max-w-2xl">Every kind of fire. Installed by the people who service it.</h2>
+            </Reveal>
+            <Link href="/fireplace-installation" className="btn-ghost">All installation services</Link>
+          </div>
+          <div className="mt-14">
+            <ServiceCards
+              slugs={[
+                "gas-fireplace-installation",
+                "wood-fireplace-installation",
+                "fireplace-insert-installation",
+                "wood-stove-installation",
+                "pellet-stove-installation",
+                "electric-fireplaces",
+                "outdoor-fireplaces-firepits",
+                "gas-insert-installation",
+              ]}
+            />
+          </div>
+          <div className="mt-10 grid gap-3 sm:grid-cols-2">
+            {installNav.filter((n) => n.href === "/sun-tunnels" || n.href === "/windows-doors").map((n) => (
+              <Link key={n.href} href={n.href} className="group flex items-center justify-between rounded-2xl border border-white/[0.07] bg-ink/50 px-6 py-5 transition hover:border-copper/50">
+                <span>
+                  <span className="block font-display text-xl font-bold">{n.label}</span>
+                  <span className="text-xs text-stone">{n.description}</span>
+                </span>
+                <span aria-hidden="true" className="text-flame transition group-hover:translate-x-1">→</span>
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      {/* CHIMNEY SWEEP FEATURE */}
+      {/* CHIMNEY DRAFT DEMO */}
       <section className="relative overflow-hidden border-y border-white/[0.05] bg-coal/60 py-28">
-        <div className="container-x grid items-center gap-14 lg:grid-cols-2">
-          <Reveal>
-            <FireplaceVisual variant="chimney" className="aspect-[4/3.2] w-full rounded-[28px] border border-white/[0.07] shadow-2xl shadow-black/60" />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="eyebrow">Chimney sweep</p>
+        <div className="container-x">
+          <Reveal className="max-w-3xl">
+            <p className="eyebrow">How a chimney drafts</p>
             <h2 className="h-section mt-5">Smoke in the room? Your chimney needs a sweep.</h2>
             <p className="mt-6 text-[17px] leading-relaxed text-stone-light">
               A clean chimney pulls smoke up and out. That pull is called draft. Creosote and debris choke the flue, the draft goes weak, and smoke spills back into your home. Creosote is also what fuels chimney fires.
             </p>
-            <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-copper-light">Signs you&apos;re due for a sweep</h3>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {sweepSigns.map((t) => (
-                <li key={t} className="flex gap-3 rounded-xl border border-white/[0.07] bg-ink/40 p-4 text-sm text-stone-light">
-                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-ember" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <EstimateButton label="Book a chimney sweep" service="chimney-sweep" />
-              <Link href="/chimney-sweep" className="btn-ghost">About our chimney sweeps</Link>
-            </div>
           </Reveal>
+          <DraftDemo className="mt-12" />
+          <div className="mt-10 flex flex-wrap gap-3">
+            <EstimateButton label="Book a chimney sweep" service="chimney-sweep" />
+            <Link href="/chimney-sweep" className="btn-ghost">About our chimney sweeps</Link>
+          </div>
         </div>
       </section>
 
@@ -197,6 +212,18 @@ export default function Home() {
             <div aria-hidden="true" className="absolute bottom-[22%] left-1/2 h-24 w-[60%] -translate-x-1/2 rounded-[50%] bg-ember/25 blur-3xl" />
             <LazyMascot className="h-full w-full" />
           </div>
+        </div>
+      </section>
+
+      {/* DESERT CAMPFIRE */}
+      <section aria-labelledby="campfire-h" className="border-t border-white/[0.05] py-24">
+        <div className="container-x">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">Fire pit night</p>
+            <h2 id="campfire-h" className="h-section mt-5">Light it up and the whole desert comes to hang out.</h2>
+            <p className="mt-4 text-stone-light">Tap to light the fire pit and see who pulls up a seat. Want one of your own? We install <Link href="/outdoor-fireplaces-firepits" className="text-copper-light underline underline-offset-2">outdoor fireplaces and fire pits</Link> too.</p>
+          </Reveal>
+          <DesertCampfire className="mt-10" />
         </div>
       </section>
 

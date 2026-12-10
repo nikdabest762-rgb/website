@@ -16,6 +16,12 @@ const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
   "fireplace-installation": "Fireplace install or replacement",
   "gas-insert-installation": "Gas insert",
   "electric-fireplaces": "Electric fireplace",
+  "gas-fireplace-installation": "Fireplace install or replacement",
+  "wood-fireplace-installation": "Fireplace install or replacement",
+  "fireplace-insert-installation": "Fireplace insert (wood or pellet)",
+  "wood-stove-installation": "Wood or pellet stove install",
+  "pellet-stove-installation": "Wood or pellet stove install",
+  "outdoor-fireplaces-firepits": "Outdoor fireplace or fire pit",
   "sun-tunnels": "Sun tunnel",
   "windows-doors": "Windows or doors",
 };
@@ -139,6 +145,35 @@ export default function LeadForm({
       return;
     }
     setStatus("sending");
+    // 1) Netlify Forms: the same "estimate" form the old upperedgee.com used, so its
+    //    email notifications keep working with no setup. Off Netlify this POST fails
+    //    and we fall through to the site's own /api/lead email sender.
+    try {
+      const v = (k: string) => (data[k] == null ? "" : String(data[k]));
+      const extra = [
+        v("fuel") && `Fuel: ${v("fuel")}`,
+        v("timeline") && `Timeline: ${v("timeline")}`,
+        v("brand") && `Brand/model: ${v("brand")}`,
+        v("promo") && `Promo code: ${v("promo")}`,
+        `Sent from page: ${v("page")}`,
+      ].filter(Boolean).join("\n");
+      const nf = new URLSearchParams({
+        "form-name": "estimate",
+        "bot-field": v("website"),
+        name: v("name"),
+        phone: v("phone"),
+        email: v("email"),
+        town: v("city"),
+        service: v("projectType") || v("appliance"),
+        message: [v("message"), extra].filter(Boolean).join("\n\n"),
+      });
+      const nr = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: nf.toString() });
+      if (nr.ok) {
+        setStatus("done");
+        return;
+      }
+    } catch {}
+    // 2) Fallback: the site's own email sender.
     try {
       const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));

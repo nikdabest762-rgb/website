@@ -3,7 +3,7 @@
 /*
  * "Obbie" the fire gnome: an original procedural character in React Three Fiber.
  * A hot-headed little fire boss: flame hair bursting out from under a charcoal hat
- * with glowing ember seams, a spiky ember beard, glowing eyes and a smirk, a coal-black
+ * with glowing ember seams, a spiky ember beard, glowing eyes and a big grin, a coal-black
  * coat with molten trim, and a fireball he juggles in one hand. He pops up from the
  * bottom of the screen, bobs, waves, and flares up when tapped.
  */
@@ -281,16 +281,28 @@ function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }
             <sphereGeometry args={[0.065, 14, 10]} />
           </mesh>
         ))}
+        {/* friendly raised brows */}
         {[-0.11, 0.11].map((x) => (
-          <mesh key={`b${x}`} position={[x, 0.19, 0.285]} rotation={[0, 0, x > 0 ? 0.42 : -0.42]}>
-            <boxGeometry args={[0.13, 0.035, 0.03]} />
+          <mesh key={`b${x}`} position={[x, 0.215, 0.28]} rotation={[0, 0, x > 0 ? -0.22 : 0.22]}>
+            <boxGeometry args={[0.12, 0.03, 0.03]} />
             <meshStandardMaterial color="#1a0f0a" roughness={0.6} />
           </mesh>
         ))}
-        {/* smirk */}
-        <mesh position={[0.03, -0.12, 0.27]} rotation={[0, 0, -0.25]}>
-          <torusGeometry args={[0.06, 0.012, 6, 16, Math.PI * 0.8]} />
+        {/* rosy cheeks */}
+        {[-0.17, 0.17].map((x) => (
+          <mesh key={`c${x}`} position={[x, -0.02, 0.25]} scale={[1, 0.7, 0.4]}>
+            <sphereGeometry args={[0.05, 12, 10]} />
+            <meshStandardMaterial color="#ff7a5a" emissive="#ff4a2a" emissiveIntensity={0.35} transparent opacity={0.75} />
+          </mesh>
+        ))}
+        {/* big happy grin */}
+        <mesh position={[0, -0.09, 0.28]} rotation={[0, 0, Math.PI]}>
+          <torusGeometry args={[0.085, 0.016, 8, 24, Math.PI]} />
           <meshStandardMaterial color="#3a0e04" />
+        </mesh>
+        <mesh position={[0, -0.125, 0.27]} scale={[1, 0.45, 0.4]}>
+          <sphereGeometry args={[0.06, 14, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+          <meshStandardMaterial color="#5a1406" emissive="#a02a0c" emissiveIntensity={0.3} />
         </mesh>
         {/* charcoal hat with ember seams */}
         <group ref={hat} position={[0, 0.25, -0.04]} rotation={[-0.15, 0, 0]}>

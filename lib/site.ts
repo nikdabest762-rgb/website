@@ -66,8 +66,14 @@ export const serviceNav: NavItem[] = [
 /** Installs & home improvement. */
 export const installNav: NavItem[] = [
   { label: "Fireplace Installation", href: "/fireplace-installation", description: "New & replacement fireplaces" },
+  { label: "Gas Fireplaces", href: "/gas-fireplace-installation", description: "Linear, traditional & see-through" },
+  { label: "Wood Fireplaces", href: "/wood-fireplace-installation", description: "Real wood fire, high efficiency" },
+  { label: "Fireplace Inserts", href: "/fireplace-insert-installation", description: "Gas, wood & pellet inserts" },
   { label: "Gas Inserts", href: "/gas-insert-installation", description: "Turn a wood fireplace into gas heat" },
+  { label: "Wood Burning Stoves", href: "/wood-stove-installation", description: "EPA-certified freestanding stoves" },
+  { label: "Pellet Stoves", href: "/pellet-stove-installation", description: "Thermostatic, automated heat" },
   { label: "Electric Fireplaces", href: "/electric-fireplaces", description: "No chimney, vent or gas line" },
+  { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits", description: "Patios, courtyards & fire features" },
   { label: "Sun Tunnels", href: "/sun-tunnels", description: "VELUX daylight for dark rooms" },
   { label: "Windows & Doors", href: "/windows-doors", description: "Replacement windows & door installs" },
 ];

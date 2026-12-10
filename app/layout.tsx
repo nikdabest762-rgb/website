@@ -6,6 +6,7 @@ import Header from "@/components/ui/Header";
 import Footer from "@/components/ui/Footer";
 import MobileActionBar from "@/components/ui/MobileActionBar";
 import FireGnome from "@/components/gnome/FireGnome";
+import AmbientAudio from "@/components/audio/AmbientAudio";
 import CozyMood from "@/components/mood/CozyMood";
 import JsonLd from "@/components/ui/JsonLd";
 import { site } from "@/lib/site";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <FireGnome />
+        <AmbientAudio />
         <MobileActionBar />
       </body>
     </html>

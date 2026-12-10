@@ -284,3 +284,31 @@ html[data-mood="cozy"] [data-fire="off"] .fire-scene {
   60% { opacity: 0.9; transform: translateY(0) scaleY(0.95); }
   100% { opacity: 0; transform: translateY(15%) scaleY(0.6); }
 }
+
+/* ---- chimney draft demo ---- */
+.dd-arrow { stroke-dasharray: 8 8; animation: dd-dash 0.9s linear infinite; }
+.dd-arrow-2 { animation-delay: -0.45s; }
+@keyframes dd-dash { to { stroke-dashoffset: -16; } }
+.dd-fire { animation: dd-flicker 0.32s ease-in-out infinite alternate; }
+.dd-fire-weak { animation-duration: 0.6s; opacity: 0.75; }
+.dd-fire-weak path { transform: scale(0.75); transform-origin: 490px 456px; }
+@keyframes dd-flicker { from { transform: scale(1, 0.92) skewX(-2deg); } to { transform: scale(0.96, 1.06) skewX(2deg); } }
+.dd-ping { animation: dd-ping 1.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes dd-ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ---- desert campfire ---- */
+.cf-critter { transition: transform 1.6s cubic-bezier(.22,1,.36,1), opacity .6s; }
+.cf-hop { animation: cf-hop 0.38s ease-in-out 4; }
+@keyframes cf-hop { 50% { transform: translateY(-6px); } }
+.cf-bob { animation: cf-bob 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes cf-bob { 50% { transform: scaleY(1.03) rotate(1deg); } }
+.cf-flame { transform-box: fill-box; transform-origin: bottom center; animation: dd-flicker 0.28s ease-in-out infinite alternate; }
+.cf-flame-2 { animation-duration: 0.37s; animation-delay: -0.1s; }
+.cf-flame-3 { animation-duration: 0.45s; animation-delay: -0.2s; }
+.cf-spark { animation: cf-spark 2.4s linear infinite; }
+@keyframes cf-spark { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx, 8px), -140px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dd-arrow, .dd-fire, .dd-ping, .cf-hop, .cf-bob, .cf-flame, .cf-spark { animation: none !important; }
+  .cf-critter { transition: none; }
+}
+@keyframes ue-eq { from { height: 4px; } to { height: 16px; } }

@@ -16,6 +16,8 @@ import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
 import LeadForm from "@/components/forms/LeadForm";
 import FireplaceVisual from "@/components/visuals/FireplaceVisual";
+import DraftDemo from "@/components/chimney/DraftDemo";
+import DesertCampfire from "@/components/campfire/DesertCampfire";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -66,6 +68,21 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           ))}
         </ul>
       </section>
+
+      {(s.slug === "chimney-sweep" || s.slug === "chimney-inspection" || s.slug === "fireplace-repair") && (
+        <section className="container-x py-12">
+          <p className="eyebrow">See it for yourself</p>
+          <h2 className="h-section mt-5">Dirty chimney vs. clean chimney</h2>
+          <DraftDemo className="mt-10" />
+        </section>
+      )}
+      {s.slug === "outdoor-fireplaces-firepits" && (
+        <section className="container-x py-12">
+          <p className="eyebrow">Fire pit night</p>
+          <h2 className="h-section mt-5">Light it up and see who shows up.</h2>
+          <DesertCampfire className="mt-10" />
+        </section>
+      )}
 
       {/* story + options */}
       <section className="container-x grid gap-16 py-20 lg:grid-cols-[1fr_1.1fr]">

@@ -23,10 +23,9 @@ npm run build && npm start   # production build
 
 ## Lead forms
 
-Every form posts to `/api/lead`, which validates with Zod and applies spam protection (honeypot field, minimum fill time, per-IP rate limit, and optional Cloudflare Turnstile).
+**On Netlify (no setup):** every form posts in the background to Netlify Forms as the **estimate** form, the same form name the old upperedgee.com used, so the email notifications already set up under Netlify → Forms → Form notifications keep working. `public/__forms.html` is what lets Netlify detect the form; keep "Form detection" turned on.
 
-Every request is emailed to **both** upperedgee2026@gmail.com and upperedge1@yahoo.com (set server-side in `lib/leadRecipients.ts`, so the addresses never appear in the page's code; `LEAD_TO_EMAIL` overrides the list).
-Pick one way to send (see `.env.example`):
+**Anywhere else (or as a backup):** if Netlify Forms isn't available, the form falls back to `/api/lead`, which validates with Zod, applies spam protection and emails **both** upperedgee2026@gmail.com and upperedge1@yahoo.com (set in `lib/leadRecipients.ts`; `LEAD_TO_EMAIL` overrides). That path needs one of:
 
 | Option | Variables |
 | --- | --- |
@@ -35,12 +34,9 @@ Pick one way to send (see `.env.example`):
 | Webhook (Zapier, Make, CRM…) | `LEAD_WEBHOOK_URL` |
 | Turnstile (optional) | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` |
 
-In production with no delivery configured, the API returns a friendly "not accepting submissions yet" error rather than silently dropping requests.
-
 ## Deploy
 
-**Netlify** (what upperedgee.com used before): `netlify.toml` builds the Next.js app. Add the email variables above under
-Project configuration → Environment variables, then redeploy. Netlify Forms is no longer used.
+**Netlify** (what upperedgee.com uses): `netlify.toml` builds the Next.js app. Forms keep using Netlify Forms, so nothing else needs setting up.
 
 **Vercel** works too (import the repo, framework preset Next.js, add the same variables).
 

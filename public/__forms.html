@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Lets Netlify detect the "estimate" form (same name as the old site, so its email notifications keep working).
+     Visitors never see this page; the real form is in components/forms/LeadForm.tsx and posts here in the background. -->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Forms</title></head>
+<body>
+<form name="estimate" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="estimate">
+  <input name="bot-field">
+  <input name="name">
+  <input name="phone">
+  <input name="email">
+  <input name="town">
+  <input name="service">
+  <textarea name="message"></textarea>
+</form>
+</body>
+</html>

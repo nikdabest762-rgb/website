@@ -447,6 +447,332 @@ export const services: Service[] = [
     ctaTitle: "Get a fireplace installation estimate",
   },
 
+  /* ------------------------------------------------------------------ INSTALLS FROM CACTUS FLAME */
+  {
+    slug: "gas-fireplace-installation",
+    navLabel: "Gas Fireplaces",
+    eyebrow: "Gas & propane fireplaces",
+    h1: "Gas fireplace installation, from the gas line to the first flame.",
+    seoTitle: "Gas Fireplace Installation in Prescott & Arizona | Upper Edgee",
+    seoDescription:
+      "Gas and propane fireplace installation across Prescott, Prescott Valley, Chino Valley, Flagstaff, Sedona and Arizona. Linear and traditional direct-vent fireplaces by a licensed AZ ROC 348790 contractor.",
+    intro:
+      "Push a button and the fire's on. We install direct-vent gas and propane fireplaces, from long modern linear units to classic log sets, and because we service fireplaces every day, we install them the way they should be serviced for years.",
+    visual: "linear",
+    formVariant: "estimate",
+    serviceType: "Gas fireplace installation",
+    brandCategory: "gas",
+    highlights: [
+      { title: "Direct-vent systems", body: "Sealed combustion draws outside air and exhausts outside — efficient, clean and safe for tight modern homes." },
+      { title: "Natural gas or propane", body: "We confirm fuel type, line size and supply capacity, and coordinate any gas line work required." },
+      { title: "Smart controls", body: "Remote, wall switch, thermostatic and app-controlled options, plus fans for better heat distribution." },
+      { title: "Clean, modern finishes", body: "Framing designed for stone, tile, plaster or steel surrounds and TVs above, where the model allows." },
+    ],
+    story: {
+      title: "The right gas fireplace for the room",
+      paragraphs: [
+        "Gas fireplaces aren't one product. A 60-inch linear unit in a great room, a compact traditional fireplace in a bedroom and a see-through model between a kitchen and living room all have different heat outputs, venting options and framing requirements.",
+        "We start with how you want the room to feel and how much heat you actually need, then narrow the choices to models that fit your wall, your venting route and your budget. Every installation follows the manufacturer's listing for clearances, venting and gas connection.",
+      ],
+    },
+    options: {
+      title: "Gas fireplace styles",
+      items: [
+        { name: "Linear", body: "Long, low flame presentations with clean glass and media options — ideal for modern great rooms and media walls." },
+        { name: "Traditional", body: "Classic log sets and proportions with a warm, familiar look for any architectural style." },
+        { name: "See-through & multi-sided", body: "Two-sided, three-sided and peninsula units that divide spaces without blocking light." },
+        { name: "Gas inserts", body: "Convert an existing wood-burning masonry fireplace into an efficient gas heater." },
+        { name: "Gas stoves", body: "Freestanding gas stoves for cabins, additions and rooms without a fireplace." },
+        { name: "Vent-free options", body: "Where permitted and appropriate, vent-free models offer flexible placement — we'll explain the trade-offs." },
+      ],
+    },
+    arizona: {
+      title: "Gas installation considerations in Northern Arizona",
+      points: [
+        { title: "High-altitude setup", body: "Gas appliances are configured per the manufacturer's instructions for elevation, so they ignite reliably and burn cleanly from Sedona to Flagstaff." },
+        { title: "Propane homes", body: "Rural properties in Chino Valley, Dewey-Humboldt and beyond often run on propane. We verify tank and regulator capacity for the added load." },
+        { title: "Venting routes", body: "Horizontal and vertical direct-vent terminations are planned around windows, doors, eaves and decks to meet listed clearances." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Do I need an existing chimney for a gas fireplace?", a: "No. Most direct-vent gas fireplaces vent horizontally through an exterior wall or vertically through the roof with their own listed venting system." },
+      { q: "Can I mount a TV above a gas fireplace?", a: "Many modern models are designed for it, with heat-management options and specified mantel and TV clearances. We'll help you choose a model whose manual allows the layout you want." },
+      { q: "Will a gas fireplace actually heat the room?", a: "Heat output varies widely by model. If heat matters to you, tell us — we'll recommend units with appropriate output, efficiency and fan options rather than a purely decorative flame." },
+      { q: "Can you convert my wood fireplace to gas?", a: "Yes, usually with a gas insert or a gas log set, depending on whether you want efficient heat or ambiance. See our fireplace insert page for details." },
+    ],
+    related: ["fireplace-insert-installation", "outdoor-fireplaces-firepits", "electric-fireplaces", "fireplace-repair"],
+    ctaTitle: "Get a gas fireplace estimate",
+  },
+  {
+    slug: "wood-fireplace-installation",
+    navLabel: "Wood Fireplaces",
+    eyebrow: "Wood-burning fireplaces",
+    h1: "Wood-burning fireplaces that heat the room, not the sky.",
+    seoTitle: "Wood Fireplace Installation in Arizona | Upper Edgee",
+    seoDescription:
+      "Wood-burning fireplace installation in Prescott, Chino Valley, Flagstaff, Sedona and across Arizona. High-efficiency zero-clearance fireplaces and complete chimney systems, swept and serviced by the same team.",
+    intro:
+      "Nothing beats the crackle and radiant heat of real wood. Modern wood fireplaces burn far cleaner and hotter than old open fireplaces, and we install the fireplace and chimney as one system, then keep it swept.",
+    visual: "stone",
+    formVariant: "estimate",
+    serviceType: "Wood fireplace installation",
+    brandCategory: "wood-fireplace",
+    highlights: [
+      { title: "High-efficiency fireboxes", body: "Modern wood fireplaces are designed to heat, not just to be looked at." },
+      { title: "Clean-burning designs", body: "EPA-qualified models burn more completely, using less wood and producing less smoke." },
+      { title: "Complete chimney systems", body: "Listed Class A chimney, chase and termination designed as one system." },
+      { title: "Hearth & surround planning", body: "Proper hearth extensions and non-combustible surrounds built to the installation manual." },
+    ],
+    story: {
+      title: "Wood fireplaces have changed",
+      paragraphs: [
+        "A traditional open masonry fireplace sends most of its heat up the chimney. Modern zero-clearance and high-efficiency wood fireplaces use insulated fireboxes, air-wash glass and controlled combustion air to put that heat into the room instead.",
+        "Because a wood fireplace is a complete system, the chimney matters as much as the firebox. We design the flue height, chase and termination together so the fireplace drafts properly and meets the manufacturer's requirements.",
+      ],
+    },
+    options: {
+      title: "Wood fireplace options",
+      items: [
+        { name: "Zero-clearance wood fireplaces", body: "Factory-built fireplaces that can be framed into a wall with listed clearances — the most flexible way to add a real wood fire." },
+        { name: "High-efficiency heating fireplaces", body: "Fireplaces engineered and tested to heat significant space, often with fan or ducting options." },
+        { name: "Masonry & modular systems", body: "Modular masonry fireplace and chimney kits for a site-built look with engineered components." },
+        { name: "Designer wood fireplaces", body: "Sculptural suspended and freestanding fireplaces for statement spaces." },
+      ],
+    },
+    arizona: {
+      title: "Wood-burning in Northern Arizona",
+      points: [
+        { title: "Local burn rules", body: "Some jurisdictions and HOAs regulate wood-burning appliances. We help you check what applies to your address before you commit." },
+        { title: "Wildfire-aware terminations", body: "Spark arrestors and chimney caps are specified and maintained — important in pine country." },
+        { title: "Snow & wind", body: "Chimney height and bracing are planned with roof pitch, snow and prevailing winds in mind, especially at higher elevations." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Is a wood fireplace efficient enough to heat my home?", a: "A modern high-efficiency wood fireplace can be a serious heat source. Output depends on the model, the layout of your home and your firewood. We'll talk through realistic expectations during the estimate." },
+      { q: "What kind of chimney does a wood fireplace need?", a: "Factory-built wood fireplaces use the specific listed chimney system the manufacturer requires, usually an insulated Class A chimney. Mixing components isn't allowed." },
+      { q: "Can I put a wood fireplace in a home that doesn't have one?", a: "Often, yes — with a zero-clearance fireplace and a new chimney system, either through the roof or in an exterior chase." },
+      { q: "How often should a wood fireplace be swept?", a: "Have it inspected at least annually and cleaned as needed based on how much you burn. Our service team can help." },
+    ],
+    related: ["wood-stove-installation", "fireplace-insert-installation", "outdoor-fireplaces-firepits", "fireplace-repair"],
+    ctaTitle: "Plan your wood fireplace",
+  },
+  {
+    slug: "pellet-stove-installation",
+    navLabel: "Pellet Stoves",
+    eyebrow: "Pellet stoves & inserts",
+    h1: "Pellet stoves: set the thermostat and forget the woodpile.",
+    seoTitle: "Pellet Stove Installation in Arizona | Upper Edgee",
+    seoDescription:
+      "Pellet stove and pellet insert installation in Prescott, Prescott Valley, Chino Valley, Flagstaff and Sedona. Thermostatic, automatic heat with venting done right.",
+    intro:
+      "Pour pellets in the hopper and the stove feeds itself, holding the room at the temperature you set. We install pellet stoves and inserts with the right venting, and service them every year so they don't quit mid-winter.",
+    visual: "pellet",
+    formVariant: "estimate",
+    serviceType: "Pellet stove installation",
+    brandCategory: "pellet",
+    highlights: [
+      { title: "Thermostatic control", body: "Set a temperature and let the stove adjust its burn rate automatically." },
+      { title: "Long burn times", body: "Large hoppers can run for many hours between fills depending on the model and setting." },
+      { title: "Flexible venting", body: "Pellet vent pipe can often run horizontally through a wall — no tall chimney required." },
+      { title: "Freestanding or insert", body: "Choose a freestanding stove or convert an existing fireplace with a pellet insert." },
+    ],
+    story: {
+      title: "Why homeowners choose pellet",
+      paragraphs: [
+        "Pellet stoves burn compressed wood pellets fed by an auger into a burn pot. A combustion fan and controller manage the fire, so heat output stays steady and the burn stays clean.",
+        "Because they use electricity for the fans and auger, a good installation considers power supply and what happens in an outage. We also plan for outside combustion air, vent termination clearances and hearth protection so the stove is safe and quiet to live with.",
+      ],
+    },
+    options: {
+      title: "Pellet options",
+      items: [
+        { name: "Freestanding pellet stoves", body: "Place them in a living area, cabin or addition with a short vent run." },
+        { name: "Pellet fireplace inserts", body: "Turn a drafty open fireplace into an efficient, thermostatic heater." },
+        { name: "Multi-fuel & large-hopper models", body: "Options for longer burn times and bigger heating loads." },
+      ],
+    },
+    arizona: {
+      title: "Pellet heat in the high desert",
+      points: [
+        { title: "Steady overnight heat", body: "Thermostatic control keeps rooms comfortable through cold high-desert nights." },
+        { title: "Power planning", body: "Pellet stoves need electricity. We'll discuss outlet location and backup options for rural properties." },
+        { title: "Altitude & venting", body: "Vent configuration follows the manufacturer's guidance for your installation, including any elevation-related adjustments." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Do pellet stoves need a chimney?", a: "Not usually. Most use a listed pellet vent pipe that can terminate horizontally through a wall or vertically through the roof, following the manufacturer's clearance rules." },
+      { q: "Will a pellet stove work in a power outage?", a: "Pellet stoves need electricity for the auger and fans. Some models support battery backup systems — ask us about options for your home." },
+      { q: "How much maintenance does a pellet stove need?", a: "Expect regular ash removal and burn-pot cleaning during the season, plus an annual professional cleaning and inspection." },
+      { q: "Can a pellet insert go in my existing fireplace?", a: "Usually, if the firebox is the right size. The insert is vented with a liner up the existing chimney." },
+    ],
+    related: ["wood-stove-installation", "fireplace-insert-installation", "outdoor-fireplaces-firepits", "fireplace-repair"],
+    ctaTitle: "Get a pellet stove estimate",
+  },
+  {
+    slug: "wood-stove-installation",
+    navLabel: "Wood Burning Stoves",
+    eyebrow: "Wood burning stoves",
+    h1: "Wood stove installation for serious Arizona heat.",
+    seoTitle: "Wood Stove Installation in Prescott, Chino Valley & AZ | Upper Edgee",
+    seoDescription:
+      "EPA-certified wood burning stove installation with hearth pads and chimney or stove pipe in Prescott, Chino Valley, Paulden, Flagstaff and across Arizona.",
+    intro:
+      "For a lot of high-country homes, a wood stove is the heat. We install EPA-certified stoves with proper hearth protection and a chimney that drafts, and we're the same people who will sweep it every year.",
+    visual: "stove",
+    formVariant: "estimate",
+    serviceType: "Wood stove installation",
+    brandCategory: "wood-stove",
+    highlights: [
+      { title: "EPA-certified stoves", body: "Current-generation stoves burn cleaner and more efficiently than older models." },
+      { title: "Complete chimney systems", body: "Connector pipe, Class A chimney, roof flashing, storm collar and cap — one listed system." },
+      { title: "Hearth protection", body: "Non-combustible floor protection sized to the stove's ember and thermal requirements." },
+      { title: "Clearance planning", body: "Rear and side clearances planned for the room, with listed heat shields where appropriate." },
+    ],
+    story: {
+      title: "A stove is a system",
+      paragraphs: [
+        "Stove pipe, chimney height, the number of elbows and the size of the room all change how a wood stove drafts and how much heat it delivers. Getting those right is what separates a stove you love from one that smokes when you open the door.",
+        "We help you pick a stove sized for the space, then design the chimney and hearth around it — following the manufacturer's manual and the requirements that apply where you live.",
+      ],
+    },
+    options: {
+      title: "Wood stove options",
+      items: [
+        { name: "Steel stoves", body: "Fast to heat and clean-lined — a great fit for modern and rustic interiors alike." },
+        { name: "Cast-iron stoves", body: "Classic styling and enamel finishes with long-lasting radiant warmth." },
+        { name: "Wood stove inserts", body: "Wood heat in an existing masonry fireplace, vented with a stainless liner." },
+        { name: "Cabin & compact stoves", body: "Small-footprint models for casitas, studios, cabins and workshops." },
+      ],
+    },
+    arizona: {
+      title: "Wood stoves in Northern Arizona",
+      points: [
+        { title: "Cabins & ranch homes", body: "From Flagstaff cabins to Chino Valley ranch properties, wood stoves remain a favourite way to heat." },
+        { title: "Spark arrestors", body: "Chimney caps with spark arrestors are specified for the termination — a must in pine country." },
+        { title: "Burn rules", body: "We'll help you understand any wood-burning rules your jurisdiction or HOA applies." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Can a wood stove be installed in a mobile or manufactured home?", a: "Only stoves specifically listed for manufactured-home installation can be used, with additional requirements like outside combustion air. Tell us about your home and we'll advise." },
+      { q: "Can I reuse my existing chimney for a new stove?", a: "Sometimes. The existing chimney must be inspected and is often relined to suit the new stove. We'll evaluate it during the estimate." },
+      { q: "How big a stove do I need?", a: "Bigger isn't better — an oversized stove gets run too low, which is dirty and inefficient. We size stoves to the area you want to heat and how your home is laid out." },
+      { q: "What's the difference between a wood stove and a wood insert?", a: "A stove is freestanding; an insert is designed to slide into an existing masonry fireplace and be vented with a liner." },
+    ],
+    related: ["wood-fireplace-installation", "pellet-stove-installation", "fireplace-insert-installation", "fireplace-repair"],
+    ctaTitle: "Plan your wood stove installation",
+  },
+  {
+    slug: "fireplace-insert-installation",
+    navLabel: "Fireplace Inserts",
+    eyebrow: "Fireplace inserts",
+    h1: "Fireplace inserts: gas, wood or pellet, in the fireplace you already have.",
+    seoTitle: "Fireplace Insert Installation (Gas, Wood & Pellet) | Upper Edgee AZ",
+    seoDescription:
+      "Gas, wood and pellet fireplace insert installation with a new chimney liner in Prescott, Prescott Valley, Chino Valley, Flagstaff and Sedona. Turn a drafty masonry fireplace into real heat.",
+    intro:
+      "An old masonry fireplace sends most of its heat up the chimney. An insert seals into the opening, gets a new liner up the flue, and turns it into a real heater. We sweep and inspect the chimney first, every time.",
+    visual: "insert",
+    formVariant: "estimate",
+    serviceType: "Fireplace insert installation",
+    brandCategory: "gas",
+    highlights: [
+      { title: "Gas, wood or pellet", body: "Choose the fuel that fits your lifestyle — all three can go into most existing fireplaces." },
+      { title: "Full-length liners", body: "Inserts are vented through a correctly sized liner from the insert to the top of the chimney." },
+      { title: "Clean surrounds", body: "Trim and surround panels sized to cover the opening for a finished, built-in look." },
+      { title: "Inspection first", body: "We evaluate the existing firebox and chimney before recommending an insert." },
+    ],
+    story: {
+      title: "The upgrade with the biggest payoff",
+      paragraphs: [
+        "If you have a masonry fireplace that rarely gets used because it's smoky, cold or messy, an insert is usually the most cost-effective upgrade in fireplace work.",
+        "We measure the firebox carefully — width, height, depth and the shape of the back wall — and check the chimney's condition. Then we recommend inserts that actually fit, along with the liner and surround needed to finish the job properly.",
+      ],
+    },
+    options: {
+      title: "Insert types",
+      items: [
+        { name: "Gas inserts", body: "Instant flame and heat at the touch of a button, with traditional or modern fronts." },
+        { name: "Wood inserts", body: "Real wood fire with dramatically better efficiency than an open hearth." },
+        { name: "Pellet inserts", body: "Thermostatic, automated heat inside your existing fireplace." },
+        { name: "Electric inserts", body: "A simple, no-venting refresh for a fireplace you no longer want to burn in." },
+      ],
+    },
+    arizona: {
+      title: "Inserts in Northern Arizona homes",
+      points: [
+        { title: "Older masonry fireplaces", body: "Many older homes in Prescott and Flagstaff have open fireplaces that are prime candidates for an insert." },
+        { title: "Gas availability", body: "Natural gas or propane — we'll confirm supply and coordinate a gas line to the fireplace if needed." },
+        { title: "Chimney condition", body: "Freeze-thaw cycles can damage masonry chimneys. We inspect crowns and flues before installing." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Will an insert fit my fireplace?", a: "Most standard masonry fireplaces can take an insert, but sizes vary. We measure the firebox and recommend models that fit." },
+      { q: "Do inserts need a chimney liner?", a: "Yes. Inserts are vented with a liner sized and listed for the appliance, running the full height of the chimney." },
+      { q: "Can I install an insert in a prefabricated (factory-built) fireplace?", a: "Only if both the insert and the existing fireplace's listings allow it. Many factory-built fireplaces are better replaced. We'll explain the options." },
+      { q: "How long does an insert installation take?", a: "Many insert installations are completed in a single day once the unit and liner are on site." },
+    ],
+    related: ["gas-fireplace-installation", "wood-stove-installation", "pellet-stove-installation", "fireplace-repair"],
+    ctaTitle: "Upgrade your existing fireplace",
+  },
+  {
+    slug: "outdoor-fireplaces-firepits",
+    navLabel: "Outdoor Fireplaces & Firepits",
+    eyebrow: "Outdoor fireplaces & firepits",
+    h1: "Outdoor fireplaces and fire pits for Arizona nights.",
+    seoTitle: "Outdoor Fireplace & Fire Pit Installation in Arizona | Upper Edgee",
+    seoDescription:
+      "Outdoor gas fireplaces, fire pits and fire tables installed in Prescott, Sedona, Chino Valley, Flagstaff and across Arizona. Gas lines, burners and wind-smart placement.",
+    intro:
+      "Big skies and cool desert nights are made for a fire outside. We install outdoor gas fireplaces, fire pits and fire tables, run the gas, and place them so the wind and the view work with you.",
+    visual: "outdoor",
+    formVariant: "estimate",
+    serviceType: "Outdoor fireplace and fire pit installation",
+    brandCategory: "outdoor",
+    highlights: [
+      { title: "Gas fire pits & tables", body: "Clean, instant flame with no smoke in your guests' eyes." },
+      { title: "Outdoor fireplaces", body: "Gas and wood-burning outdoor fireplaces for patios and courtyards." },
+      { title: "Custom burner systems", body: "Burners and pans for masonry fire pits built by your landscape contractor." },
+      { title: "Wind & weather planning", body: "Placement, wind guards and drainage planned for real outdoor conditions." },
+    ],
+    story: {
+      title: "Designed around the view",
+      paragraphs: [
+        "Outdoor fire is as much about layout as hardware. Seating distance, prevailing wind, overhead clearances, gas line routing and drainage all matter — and so does where the sun sets.",
+        "We install pre-engineered outdoor fireplaces, fire tables and fire pits, and supply and connect burner systems for custom masonry features built by your hardscape team.",
+      ],
+    },
+    options: {
+      title: "Outdoor fire options",
+      items: [
+        { name: "Outdoor gas fireplaces", body: "Vented and vent-free outdoor-rated fireplaces for covered and open patios." },
+        { name: "Fire pits & fire tables", body: "Round, linear and square fire features in concrete, GFRC, metal and stone." },
+        { name: "Burner kits & pans", body: "Match-lit and electronic-ignition burner systems for custom builds." },
+        { name: "Masonry outdoor fireplaces", body: "Modular masonry kits for a site-built outdoor fireplace." },
+      ],
+    },
+    arizona: {
+      title: "Outdoor fire in Northern Arizona",
+      points: [
+        { title: "Fire restrictions", body: "Seasonal fire restrictions can affect wood and open flames. Gas appliances are often treated differently — check current local rules." },
+        { title: "Wind", body: "High-desert breezes are real. We plan placement and wind guards so the flame stays steady." },
+        { title: "Red rock to ponderosa", body: "From Sedona courtyards to Flagstaff decks, finishes and materials are chosen to suit the setting." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Can I use an outdoor gas fire pit during fire restrictions?", a: "It depends on the current restrictions in your area — rules change and differ by jurisdiction and land type. Always check the current local restrictions before using any outdoor fire." },
+      { q: "Do outdoor fire pits need a gas line?", a: "Natural gas or a fixed propane line is ideal for permanent installations. Some fire tables use a hidden propane tank." },
+      { q: "Can you install a burner in my existing masonry fire pit?", a: "Often, yes. We'll check the size, drainage and gas availability and recommend a suitable burner system." },
+      { q: "Can an outdoor fireplace go under a covered patio?", a: "Some outdoor fireplaces are listed for covered installations with specific clearances. We'll match the model to your space." },
+    ],
+    related: ["gas-fireplace-installation", "chimney-inspection", "electric-fireplaces", "fireplace-repair"],
+    ctaTitle: "Plan your outdoor fire feature",
+  },
   /* ------------------------------------------------------------------ GAS INSERT */
   {
     slug: "gas-insert-installation",
