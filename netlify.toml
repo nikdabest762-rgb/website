@@ -8,3 +8,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Run Next.js on Netlify (pages, redirects and /api/lead). Required: this site was first
+# set up as a static site, so Netlify won't add the Next.js runtime on its own.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
