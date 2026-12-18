@@ -45,7 +45,6 @@ const sweepSigns = [
 ];
 
 const projects = [
-  { src: "/photos/wood-stove-brick-hearth.jpg", alt: "Black freestanding wood stove on a curved brick corner hearth with brick walls", caption: "Wood stove on a curved brick hearth" },
   { src: "/photos/tile-linear-fireplace.jpg", alt: "Linear gas fireplace in a floor-to-ceiling tile wall", caption: "Linear fireplace, floor-to-ceiling tile" },
   { src: "/photos/stone-fireplace.jpg", alt: "Stacked stone fireplace with a reclaimed-wood mantel", caption: "Stacked stone and a reclaimed-wood mantel" },
   { src: "/photos/chimney-red-rocks.jpg", alt: "Chimney service on a rooftop with a red-rock view", caption: "Chimney service with a red-rock view" },
@@ -235,7 +234,7 @@ export default function Home() {
             <p className="eyebrow">Our work</p>
             <h2 className="h-section mt-5">Real homes. Real fire.</h2>
           </Reveal>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {projects.map((p, i) => (
               <Reveal as="li" key={p.src} delay={i * 0.06} className="card overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
