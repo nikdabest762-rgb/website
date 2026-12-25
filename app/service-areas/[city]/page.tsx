@@ -33,7 +33,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         intro={l.intro}
         visual={l.slug === "sedona-az" ? "linear" : l.slug === "flagstaff-az" ? "stove" : l.slug === "prescott-valley-az" ? "insert" : "stone"}
         crumbs={[{ name: "Service Areas", href: "/service-areas" }, { name: l.name, href: `/service-areas/${l.slug}` }]}
-        actions={<><EstimateButton label="Book a chimney sweep" service="chimney-sweep" /><CallButton /></>}
+        actions={<><EstimateButton label="Book a service today" /><CallButton /></>}
       />
       <section className="container-x py-16">
         <h2 className="h-section">What matters for {l.name} homes</h2>
@@ -73,7 +73,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </p>
         </div>
         <div id="estimate" className="card scroll-mt-28 p-7 sm:p-10">
-          <LeadForm kind="estimate" compact service="chimney-sweep" />
+          <LeadForm kind="estimate" compact />
         </div>
       </section>
     </>

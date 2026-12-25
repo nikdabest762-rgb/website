@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/meta";
-import { site, installNav } from "@/lib/site";
+import { site } from "@/lib/site";
 import { hhtBrands } from "@/lib/brands";
 import { locations, otherCommunities } from "@/lib/locations";
 import { defaultProcess, type Faq as FaqT } from "@/lib/services";
@@ -10,7 +10,7 @@ import { fireplaceParts } from "@/lib/fireplaceParts";
 import Embers from "@/components/visuals/Embers";
 import DraftDemo from "@/components/chimney/DraftDemo";
 import DesertCampfire from "@/components/campfire/DesertCampfire";
-import ServiceCards from "@/components/sections/ServiceCards";
+import ServiceMenu from "@/components/sections/ServiceMenu";
 import Process from "@/components/sections/Process";
 import Reveal from "@/components/ui/Reveal";
 import EstimateButton from "@/components/ui/EstimateButton";
@@ -63,17 +63,18 @@ export default function Home() {
         </div>
         <div className="container-x flex flex-col items-center pb-14 pt-8 text-center sm:pt-12">
           <Reveal className="relative z-10 flex flex-col items-center">
-            <p className="eyebrow">Chimney sweeps · fireplace service · Arizona</p>
+            <p className="eyebrow">Chimney sweeps · fireplace service · installation</p>
             <h1 className="h-display mt-5 max-w-5xl text-[2.6rem] sm:text-6xl xl:text-[4.6rem]">
               Chimney sweeps &amp; fireplace service, <em className="text-ember-grad not-italic">done right.</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-light">
-              Chimney cleaning, chimney inspections, fireplace and gas fireplace repair, and stove service from Chino Valley to Prescott, Flagstaff, Sedona and all of Arizona. Fair prices. Quality work. No surprises.
+              Chimney cleaning, chimney inspections, fireplace and gas fireplace repair, stove service, and fireplace, insert and stove installation from Chino Valley to Prescott, Flagstaff, Sedona and all of Arizona. Fair prices. Quality work. No surprises.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <EstimateButton label="Book a chimney sweep" service="chimney-sweep" />
-              <CallButton />
+              <EstimateButton label="Book a service today" />
+              <EstimateButton label="Get an installation quote" service="fireplace-installation" className="btn-ghost" />
             </div>
+            <CallButton className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-stone-light transition hover:text-flame" />
           </Reveal>
           <LazyFireplace className="mt-10 h-[620px] w-full max-w-6xl text-left sm:h-[640px] lg:h-[680px]" />
           <details className="group mt-4 w-full max-w-6xl text-left">
@@ -125,60 +126,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SERVICES */}
-      <section className="container-x py-28">
+      {/* SERVICES + INSTALLS (tap a category to open it) */}
+      <section className="container-x py-20 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <p className="eyebrow">Chimney &amp; fireplace services</p>
+            <p className="eyebrow">Services &amp; installation</p>
             <h2 className="h-section mt-5 max-w-2xl">What can we help with?</h2>
-            <p className="mt-4 max-w-xl text-stone-light">Sweeps, inspections, repairs and yearly service for every fireplace, insert and stove.</p>
+            <p className="mt-4 max-w-xl text-stone-light">Pick a category to see everything we do, from yearly sweeps and repairs to fireplace, insert and stove installation.</p>
           </Reveal>
-          <Link href="/contact?service=chimney-sweep#estimate" className="btn-ghost">Book service</Link>
+          <EstimateButton label="Book a service today" className="btn-ghost" />
         </div>
-        <div className="mt-14">
-          <ServiceCards
-            columns={3}
-            slugs={["chimney-sweep", "chimney-inspection", "fireplace-repair", "gas-fireplace-service", "wood-pellet-stove-service", "fireplace-maintenance"]}
-          />
-        </div>
-      </section>
-
-      {/* INSTALLS */}
-      <section className="border-t border-white/[0.05] bg-coal/40 py-28">
-        <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <Reveal>
-              <p className="eyebrow">Installation services</p>
-              <h2 className="h-section mt-5 max-w-2xl">Every kind of fire. Installed by the people who service it.</h2>
-            </Reveal>
-            <Link href="/fireplace-installation" className="btn-ghost">All installation services</Link>
-          </div>
-          <div className="mt-14">
-            <ServiceCards
-              slugs={[
-                "gas-fireplace-installation",
-                "wood-fireplace-installation",
-                "fireplace-insert-installation",
-                "wood-stove-installation",
-                "pellet-stove-installation",
-                "electric-fireplaces",
-                "outdoor-fireplaces-firepits",
-                "gas-insert-installation",
-              ]}
-            />
-          </div>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2">
-            {installNav.filter((n) => n.href === "/sun-tunnels" || n.href === "/windows-doors").map((n) => (
-              <Link key={n.href} href={n.href} className="group flex items-center justify-between rounded-2xl border border-white/[0.07] bg-ink/50 px-6 py-5 transition hover:border-copper/50">
-                <span>
-                  <span className="block font-display text-xl font-bold">{n.label}</span>
-                  <span className="text-xs text-stone">{n.description}</span>
-                </span>
-                <span aria-hidden="true" className="text-flame transition group-hover:translate-x-1">→</span>
-              </Link>
-            ))}
-          </div>
-        </div>
+        <ServiceMenu className="mt-10" />
       </section>
 
       {/* CHIMNEY DRAFT DEMO */}
@@ -329,7 +287,7 @@ export default function Home() {
           <p className="eyebrow">Book service · Free estimates</p>
           <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">Let&apos;s get you a quote.</h2>
           <p className="mb-8 mt-3 text-sm text-stone-light">Tell us what you need and we&apos;ll get back to you with an honest price. Prefer to talk? Call or text {site.phone?.display}, 7 days, 6 AM to 6 PM.</p>
-          <LeadForm kind="estimate" service="chimney-sweep" submitLabel="Send my request" />
+          <LeadForm kind="estimate" submitLabel="Send my request" />
         </div>
       </section>
     </>
