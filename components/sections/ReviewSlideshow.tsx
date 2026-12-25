@@ -39,7 +39,7 @@ export default function ReviewSlideshow({ reviews, className = "" }: { reviews: 
       </div>
       <ul ref={track} tabIndex={0} aria-label="Reviews, scroll sideways for more" className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {reviews.map((r) => (
-          <li key={r.name + r.text.slice(0, 20)} className="flex min-w-0 shrink-0 basis-full snap-start flex-col rounded-2xl border border-copper/40 bg-char p-7 sm:basis-[calc(50%-10px)] lg:basis-[calc((100%-40px)/3)]">
+          <li key={r.name + r.text.slice(0, 20)} className="flex min-w-0 shrink-0 basis-full snap-start flex-col rounded-2xl border border-copper/40 bg-char p-7 sm:basis-[calc(50%-10px)]">
             <p role="img" aria-label={`${r.stars} out of 5 stars`} className="tracking-[0.2em] text-flame">{"★".repeat(r.stars)}</p>
             <blockquote className="mt-4 flex-1 leading-relaxed text-cream">{r.text}</blockquote>
             <p className="mt-6 font-semibold text-cream">{r.name}</p>
