@@ -29,7 +29,7 @@ export default function AboutPage() {
         intro="Upper Edgee is a family-run home services company based in Chino Valley, Arizona. We sweep chimneys, service and repair fireplaces and stoves, and install fireplaces, sun tunnels, windows and doors across the state."
         visual="chimney"
         crumbs={[{ name: "About Us", href: "/about" }]}
-        actions={<EstimateButton label="Book a chimney sweep" service="chimney-sweep" />}
+        actions={<EstimateButton label="Book a service today" />}
       />
 
       <section className="container-x grid gap-16 py-20 lg:grid-cols-[1fr_1.1fr]">

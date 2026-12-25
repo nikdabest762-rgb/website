@@ -4,7 +4,7 @@ import FireplaceVisual from "../visuals/FireplaceVisual";
 
 export default function CtaBand({
   title = "Ready when you are.",
-  body = "Book a chimney sweep, schedule fireplace service or get a free estimate. Call or text 7 days a week, 6 AM to 6 PM.",
+  body = "Book a chimney sweep, schedule fireplace service or get an installation quote. Call or text 7 days a week, 6 AM to 6 PM.",
   service,
 }: {
   title?: string;
@@ -19,7 +19,7 @@ export default function CtaBand({
           <h2 className="h-section mt-5">{title}</h2>
           <p className="mt-5 max-w-lg leading-relaxed text-stone-light">{body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <EstimateButton service={service ?? "chimney-sweep"} label="Book a chimney sweep" />
+            <EstimateButton service={service} label="Book a service today" />
             <CallButton />
           </div>
         </div>

@@ -27,7 +27,7 @@ export const site = {
   rocLicense: "AZ ROC 348790 · Licensed, bonded & insured" as null | string,
   reviews: {
     rating: "5.0",
-    count: 16,
+    count: 20,
     /** Google reviews panel, and the "write a review" form. */
     url: "https://www.google.com/search?q=Upper+Edgee+AZ#lrd=0x2403dd4517574503:0xae0b4e1da97020d5,1,,,,",
     writeUrl: "https://www.google.com/search?q=Upper+Edgee+AZ#lrd=0x2403dd4517574503:0xae0b4e1da97020d5,3,,,,",

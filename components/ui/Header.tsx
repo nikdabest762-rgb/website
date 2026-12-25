@@ -149,8 +149,8 @@ export default function Header() {
               {site.phone.display}
             </a>
           )}
-          <Link href="/contact?service=chimney-sweep#estimate" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
-            Book a Sweep
+          <Link href="/contact#estimate" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+            Book a Service
           </Link>
           <button
             type="button"
@@ -205,8 +205,8 @@ export default function Header() {
                   </li>
                 ))}
               </ul>
-              <Link href="/contact?service=chimney-sweep#estimate" className="btn-primary mt-6 w-full">
-                Book a Chimney Sweep
+              <Link href="/contact#estimate" className="btn-primary mt-6 w-full">
+                Book a Service Today
               </Link>
             </div>
           </motion.nav>

@@ -312,3 +312,50 @@ html[data-mood="cozy"] [data-fire="off"] .fire-scene {
   .cf-critter { transition: none; }
 }
 @keyframes ue-eq { from { height: 4px; } to { height: 16px; } }
+
+/* ---- 3D sun tunnel, window and door (components/daylight) ---- */
+.d3 { container-type: inline-size; height: 560px; }
+.d3-stage { position: absolute; left: 50%; top: 50%; width: 560px; height: 540px; margin: -270px 0 0 -280px; display: flex; align-items: center; justify-content: center; perspective: 1400px; }
+.d3-rig { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+.d3-face, .d3-face > span { position: absolute; }
+.d3-face > span { inset: 0; }
+.d3-face > .d3-dome { inset: auto; border-radius: 50%; }
+.d3-sway { animation: d3-sway 10s ease-in-out infinite; }
+.d3-sway2 { animation: d3-sway2 11s ease-in-out infinite; }
+@keyframes d3-sway { 0%, 100% { transform: translateY(-20px) rotateX(-16deg) rotateY(-38deg); } 50% { transform: translateY(-20px) rotateX(-16deg) rotateY(-16deg); } }
+@keyframes d3-sway2 { 0%, 100% { transform: rotateX(-8deg) rotateY(-30deg); } 50% { transform: rotateX(-8deg) rotateY(-8deg); } }
+.d3-label { white-space: nowrap; border-radius: 999px; border: 1px solid rgb(244 239 231 / 0.16); background: rgb(18 15 13 / 0.9); color: var(--color-cream); font-size: 13px; font-weight: 600; padding: 6px 11px; }
+/* sun rises, the tunnel appears, light runs down the tube, then the room lights up */
+.d3-sky { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, rgb(120 178 214 / 0.55), rgb(255 200 120 / 0.14) 50%, transparent 70%); transition: opacity 0.6s; }
+.d3-sunball { position: absolute; right: 36px; top: 24px; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle, #fff7cf, #ffd36a 50%, rgb(255 200 80 / 0) 72%); opacity: 0; transform: translate(60px, 190px) scale(0.7); transition: transform 0.6s, opacity 0.6s; }
+.d3-room { filter: brightness(0.24); transition: filter 0.6s; }
+.d3-spill { opacity: 0; transition: opacity 0.4s; }
+.d3-diffuser { background: #4c4843; transition: background-color 0.5s, box-shadow 0.5s; }
+.d3-tube { background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent), #6d7275; }
+.d3-beam { clip-path: inset(0 0 100% 0); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent), repeating-linear-gradient(180deg, #ffe9ad 0 26px, #fffbe6 34px, #ffe9ad 42px); background-size: 100% 100%, 100% 84px; animation: d3-beam 1.4s linear infinite; transition: clip-path 0.4s; }
+@keyframes d3-beam { to { background-position: 0 0, 0 84px; } }
+.d3-dome-top { background: radial-gradient(circle at 35% 30%, #fff, rgb(220 238 248 / 0.92) 32%, rgb(150 190 210 / 0.8)); filter: brightness(0.55); transition: filter 0.5s, box-shadow 0.5s; }
+.d3-diffuser, .d3-tube, .d3-dome, .d3-label { opacity: 0.16; }
+.d3-label { opacity: 0; }
+.d3-diffuser { transition: opacity 0.5s, background-color 0.5s, box-shadow 0.5s; }
+.d3-tube, .d3-dome, .d3-label { transition: opacity 0.5s, filter 0.5s, box-shadow 0.5s; }
+[data-sun="on"] .d3-sky { opacity: 1; transition-duration: 1.6s; }
+[data-sun="on"] .d3-sunball { opacity: 1; transform: none; transition: transform 1.5s var(--ease-cine), opacity 0.6s; }
+[data-sun="on"] :is(.d3-diffuser, .d3-tube, .d3-dome, .d3-label) { opacity: 1; }
+[data-sun="on"] .d3-dome-top { filter: none; box-shadow: 0 0 30px rgb(255 240 190 / 0.85); transition: opacity 0.5s, filter 0.5s 1.1s, box-shadow 0.5s 1.1s; }
+[data-sun="on"] .d3-beam { clip-path: inset(0); transition: clip-path 1s 1.4s linear; }
+[data-sun="on"] .d3-diffuser { background-color: #fffaf0; box-shadow: 0 0 44px 18px rgb(255 244 214 / 0.8); transition: opacity 0.5s, background-color 0.4s 2.3s, box-shadow 0.4s 2.3s; }
+[data-sun="on"] .d3-spill { opacity: 1; transition: opacity 1s 2.4s; }
+[data-sun="on"] .d3-room { filter: none; transition: filter 1.3s 2.4s; }
+.d3-frame { transition: border-color 0.4s; }
+.d3-sash, .d3-door { transition: transform 1s cubic-bezier(0.3, 0.7, 0.2, 1); }
+[data-win="open"] .d3-sash { transform: translate3d(-130px, -30px, 10px) !important; }
+[data-door="open"] .d3-door { transform: translate3d(120px, 10px, 6px) rotateY(-70deg) !important; }
+@container (max-width: 580px) { .d3-stage { transform: scale(0.84); } .d3-stage-wd { transform: scale(0.76); } }
+@container (max-width: 440px) { .d3-stage { transform: scale(0.68); } .d3-stage-wd { transform: scale(0.6); } }
+@media (max-width: 640px) { .d3 { height: 460px; } }
+@media (prefers-reduced-motion: reduce) {
+  .d3-sway { animation: none !important; transform: translateY(-20px) rotateX(-16deg) rotateY(-30deg); }
+  .d3-sway2 { animation: none !important; transform: rotateX(-8deg) rotateY(-24deg); }
+  .d3 * { transition-delay: 0s !important; }
+}

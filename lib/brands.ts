@@ -78,3 +78,11 @@ export const brands: Brand[] = [
 
 export const hhtBrands = brands.filter((b) => b.family);
 export const brandsIn = (c: BrandCategory) => brands.filter((b) => b.categories.includes(c));
+
+/**
+ * Window and door makers customers ask for. Shown as "ask us about", not as brands
+ * we carry or deal for. Change the wording on /windows-doors once supplier accounts
+ * are confirmed and the showroom opens.
+ */
+export const windowBrands = ["Andersen", "Pella", "Milgard", "Marvin", "JELD-WEN", "Simonton", "Ply Gem", "Anlin"];
+export const doorBrands = ["Andersen", "Pella", "Milgard", "Marvin", "JELD-WEN", "Therma-Tru", "Masonite", "ProVia"];

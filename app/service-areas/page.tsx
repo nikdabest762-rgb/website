@@ -22,7 +22,7 @@ export default function Areas() {
         intro="From our home base in Chino Valley to Prescott, the Verde Valley, Sedona, Flagstaff and beyond, we sweep chimneys and service fireplaces and stoves. Don't see your town? We still come to you."
         visual="stone"
         crumbs={[{ name: "Service Areas", href: "/service-areas" }]}
-        actions={<EstimateButton label="Book a chimney sweep" service="chimney-sweep" />}
+        actions={<EstimateButton label="Book a service today" />}
       />
       <section className="container-x pb-20">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
