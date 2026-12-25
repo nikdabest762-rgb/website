@@ -1,4 +1,6 @@
 import Link from "next/link";
+import SunTunnel3D from "@/components/daylight/SunTunnel3D";
+import WindowDoor3D from "@/components/daylight/WindowDoor3D";
 import { installNav, serviceNav } from "@/lib/site";
 
 const allServices = [...serviceNav, ...installNav];
@@ -38,6 +40,12 @@ export default function ServiceMenu({ className = "" }: { className?: string }) 
                 <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full border border-white/15 text-copper-light transition group-open:rotate-45 group-open:border-copper">+</span>
               </span>
             </summary>
+            {c.hrefs.includes("/sun-tunnels") && (
+              <div className="grid gap-4 border-t border-white/[0.07] p-4 sm:p-6 lg:grid-cols-2">
+                <SunTunnel3D />
+                <WindowDoor3D />
+              </div>
+            )}
             <ul className="grid gap-3 border-t border-white/[0.07] p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3">
               {items.map((s) => (
                 <li key={s.href}>

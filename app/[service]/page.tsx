@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, getService, defaultProcess } from "@/lib/services";
-import { hhtBrands, brandCategories, type BrandCategory } from "@/lib/brands";
+import { hhtBrands, windowBrands, doorBrands, brandCategories, type BrandCategory } from "@/lib/brands";
 import { serviceNav } from "@/lib/site";
 import { locations } from "@/lib/locations";
 import { pageMeta } from "@/lib/meta";
@@ -17,6 +17,8 @@ import CallButton from "@/components/ui/CallButton";
 import LeadForm from "@/components/forms/LeadForm";
 import FireplaceVisual from "@/components/visuals/FireplaceVisual";
 import DraftDemo from "@/components/chimney/DraftDemo";
+import SunTunnel3D from "@/components/daylight/SunTunnel3D";
+import WindowDoor3D from "@/components/daylight/WindowDoor3D";
 import DesertCampfire from "@/components/campfire/DesertCampfire";
 
 export const dynamicParams = false;
@@ -37,6 +39,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   const brandCat = s.brandCategory as BrandCategory | undefined;
   const catBrands = brandCat ? hhtBrands.filter((b) => b.categories.includes(brandCat)) : [];
   const isService = serviceNav.some((n) => n.href === `/${s.slug}`);
+  const isDaylight = s.slug === "sun-tunnels" || s.slug === "windows-doors";
   const catLabel = brandCategories.find((c) => c.id === brandCat)?.label;
 
   return (
@@ -47,6 +50,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         title={s.h1}
         intro={s.intro}
         visual={s.visual}
+        aside={s.slug === "sun-tunnels" ? <SunTunnel3D /> : s.slug === "windows-doors" ? <WindowDoor3D /> : undefined}
         crumbs={[{ name: isService ? "Chimney & Fireplace Service" : "Installs", href: isService ? "/chimney-sweep" : "/fireplace-installation" }, { name: s.navLabel, href: `/${s.slug}` }].filter((c, i, a) => i === a.length - 1 || c.href !== a[a.length - 1].href)}
         actions={
           <>
@@ -116,7 +120,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
       {/* Arizona */}
       <section className="container-x grid items-center gap-14 py-24 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
-          <FireplaceVisual variant={s.visual === "outdoor" ? "stone" : "outdoor"} lite className="aspect-[5/4] w-full rounded-[28px] border border-white/[0.07]" />
+          <FireplaceVisual variant={isDaylight ? s.visual : s.visual === "outdoor" ? "stone" : "outdoor"} toggle={!isDaylight} embers={!isDaylight} lite className="aspect-[5/4] w-full rounded-[28px] border border-white/[0.07]" />
         </Reveal>
         <Reveal delay={0.1}>
           <p className="eyebrow">Local know-how</p>
@@ -164,6 +168,27 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+      )}
+
+      {s.slug === "windows-doors" && (
+        <section className="container-x pb-10">
+          <div className="card p-8 sm:p-10">
+            <p className="eyebrow">Manufacturers</p>
+            <h2 className="mt-4 font-display text-2xl font-bold sm:text-3xl">Have a brand in mind? Ask us about it.</h2>
+            <div className="mt-8 grid gap-8 lg:grid-cols-2">
+              {([["Windows", windowBrands], ["Doors", doorBrands]] as const).map(([title, names]) => (
+                <div key={title}>
+                  <h3 className="font-display text-xl font-bold">{title}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2.5">
+                    {names.map((n) => (
+                      <li key={n} className="rounded-full border border-white/10 bg-ink/50 px-4 py-2 text-sm text-stone-light">{n}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
