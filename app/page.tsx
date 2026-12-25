@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/meta";
 import { site } from "@/lib/site";
 import { hhtBrands } from "@/lib/brands";
+import { reviews } from "@/lib/reviews";
 import { locations, otherCommunities } from "@/lib/locations";
 import { defaultProcess, type Faq as FaqT } from "@/lib/services";
 import LazyMascot from "@/components/mascot/LazyMascot";
@@ -10,6 +11,7 @@ import { fireplaceParts } from "@/lib/fireplaceParts";
 import Embers from "@/components/visuals/Embers";
 import DraftDemo from "@/components/chimney/DraftDemo";
 import DesertCampfire from "@/components/campfire/DesertCampfire";
+import ReviewSlideshow from "@/components/sections/ReviewSlideshow";
 import ServiceMenu from "@/components/sections/ServiceMenu";
 import Process from "@/components/sections/Process";
 import Reveal from "@/components/ui/Reveal";
@@ -245,6 +247,9 @@ export default function Home() {
               <a href={site.reviews.writeUrl} target="_blank" rel="noopener" className="btn-primary">Leave a review</a>
             </div>
           </Reveal>
+        </div>
+        <div className="container-x">
+          <ReviewSlideshow reviews={reviews} className="mt-14" />
         </div>
       </section>
 
