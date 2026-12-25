@@ -8,6 +8,7 @@ import { pageMeta } from "@/lib/meta";
 import { serviceSchema } from "@/lib/schema";
 import PageHero from "@/components/sections/PageHero";
 import ServiceCards from "@/components/sections/ServiceCards";
+import FeaturedStoves from "@/components/sections/FeaturedStoves";
 import Process from "@/components/sections/Process";
 import Faq from "@/components/ui/Faq";
 import JsonLd from "@/components/ui/JsonLd";
@@ -72,6 +73,8 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           ))}
         </ul>
       </section>
+
+      <FeaturedStoves service={s.slug} />
 
       {(s.slug === "chimney-sweep" || s.slug === "chimney-inspection" || s.slug === "fireplace-repair") && (
         <section className="container-x py-12">
