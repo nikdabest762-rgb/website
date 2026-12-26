@@ -55,16 +55,6 @@ export default function Header() {
     };
   }, []);
 
-  // close the menus when the quote box opens
-  useEffect(() => {
-    const close = () => {
-      setMenu(null);
-      setDrawer(false);
-    };
-    window.addEventListener("ue-quote-open", close);
-    return () => window.removeEventListener("ue-quote-open", close);
-  }, []);
-
   useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
   }, [drawer]);
