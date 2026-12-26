@@ -18,7 +18,6 @@ import Reveal from "@/components/ui/Reveal";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
 import Faq from "@/components/ui/Faq";
-import LeadForm from "@/components/forms/LeadForm";
 import ContactDetails from "@/components/ui/ContactDetails";
 
 export const metadata = pageMeta({
@@ -292,7 +291,7 @@ export default function Home() {
           <p className="eyebrow">Book service · Free estimates</p>
           <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">Let&apos;s get you a quote.</h2>
           <p className="mb-8 mt-3 text-sm text-stone-light">Tell us what you need and we&apos;ll get back to you with an honest price. Prefer to talk? Call or text {site.phone?.display}, 7 days, 6 AM to 6 PM.</p>
-          <LeadForm kind="estimate" submitLabel="Send my request" />
+          <EstimateButton label="Get an estimate now" />
         </div>
       </section>
     </>

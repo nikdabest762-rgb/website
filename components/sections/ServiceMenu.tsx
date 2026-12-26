@@ -1,16 +1,18 @@
 import Link from "next/link";
 import SunTunnel3D from "@/components/daylight/SunTunnel3D";
 import WindowDoor3D from "@/components/daylight/WindowDoor3D";
+import EstimateButton from "@/components/ui/EstimateButton";
 import { installNav, serviceNav } from "@/lib/site";
 
 const allServices = [...serviceNav, ...installNav];
 
 /** Home page service categories. Labels and descriptions come from lib/site.ts. */
-const categories: { title: string; hrefs: string[] }[] = [
-  { title: "Chimney sweeps & inspections", hrefs: ["/chimney-sweep", "/chimney-inspection", "/fireplace-maintenance"] },
-  { title: "Fireplace & stove repair", hrefs: ["/fireplace-repair", "/gas-fireplace-service", "/wood-pellet-stove-service"] },
+const categories: { title: string; quote?: string; hrefs: string[] }[] = [
+  { title: "Chimney sweeps & inspections", quote: "chimney-sweep", hrefs: ["/chimney-sweep", "/chimney-inspection", "/fireplace-maintenance"] },
+  { title: "Fireplace & stove repair", quote: "fireplace-repair", hrefs: ["/fireplace-repair", "/gas-fireplace-service", "/wood-pellet-stove-service"] },
   {
     title: "Fireplace & insert installation",
+    quote: "fireplace-installation",
     hrefs: [
       "/fireplace-installation",
       "/gas-fireplace-installation",
@@ -21,7 +23,7 @@ const categories: { title: string; hrefs: string[] }[] = [
       "/outdoor-fireplaces-firepits",
     ],
   },
-  { title: "Wood & pellet stove installation", hrefs: ["/wood-stove-installation", "/pellet-stove-installation"] },
+  { title: "Wood & pellet stove installation", quote: "wood-stove-installation", hrefs: ["/wood-stove-installation", "/pellet-stove-installation"] },
   { title: "Sun tunnels, windows & doors", hrefs: ["/sun-tunnels", "/windows-doors"] },
 ];
 
@@ -59,6 +61,9 @@ export default function ServiceMenu({ className = "" }: { className?: string }) 
                 </li>
               ))}
             </ul>
+            <div className="px-4 pb-5 sm:px-6 sm:pb-6">
+              <EstimateButton service={c.quote} label="Get an estimate now" />
+            </div>
           </details>
         );
       })}

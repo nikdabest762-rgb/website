@@ -14,7 +14,6 @@ import JsonLd from "@/components/ui/JsonLd";
 import Reveal from "@/components/ui/Reveal";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
-import LeadForm from "@/components/forms/LeadForm";
 import FireplaceVisual from "@/components/visuals/FireplaceVisual";
 import DraftDemo from "@/components/chimney/DraftDemo";
 import SunTunnel3D from "@/components/daylight/SunTunnel3D";
@@ -199,8 +198,8 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         <div id="estimate" className="card scroll-mt-28 p-7 sm:p-10">
           <p className="eyebrow">{kind === "service" ? "Book service" : "Free estimate"}</p>
           <h2 className="mt-4 font-display text-3xl font-bold">{s.ctaTitle}</h2>
-          <p className="mb-8 mt-3 text-sm text-stone-light">Call or text (928) 463-1826, or send this form and we'll get back to you to set a time.</p>
-          <LeadForm kind="estimate" compact service={s.slug} submitLabel={kind === "service" ? "Send my request" : "Request my estimate"} />
+          <p className="mb-8 mt-3 text-sm text-stone-light">Call or text (928) 463-1826, or send us a request and we'll get back to you to set a time.</p>
+          <EstimateButton service={s.slug} label="Get an estimate now" />
         </div>
       </section>
 

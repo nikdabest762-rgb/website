@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { leadSchema, MIN_FILL_MS, type Lead } from "@/lib/lead";
+import { leadSchema, quoteSubject, MIN_FILL_MS, type Lead } from "@/lib/lead";
 import nodemailer from "nodemailer";
 import { site } from "@/lib/site";
 import { leadRecipients } from "@/lib/leadRecipients";
+import { autoReply } from "@/lib/autoReply";
 
 export const runtime = "nodejs";
 
@@ -51,12 +52,16 @@ async function deliver(lead: Lead) {
   const SMTP_PASS = process.env.SMTP_PASS?.replace(/[\s"']/g, "");
   const to = leadRecipients();
   const promoTag = lead.promo ? ` [PROMO ${String(lead.promo).toUpperCase()}]` : "";
-  const subject = `${subjects[lead.kind]}${promoTag} — ${site.shortName}`;
+  const subject = `${lead.kind === "estimate" ? quoteSubject(lead.projectType, lead.city) : subjects[lead.kind]}${promoTag} — ${site.shortName}`;
   const replyTo = "email" in lead && lead.email ? lead.email : undefined;
   const html = `<h2>${esc(subjects[lead.kind])}</h2><table cellpadding="6">${rows
     .map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("")}</table><p style="color:#888">Sent from ${esc(site.url)}</p>`;
   const text = rows.map(([k, v]) => `${k}: ${String(v)}`).join("\n");
+
+  // Automatic reply to the customer. If it fails, the lead itself still counts as sent.
+  const reply = lead.kind === "estimate" && lead.email ? { to: lead.email, replyTo: to, ...autoReply(lead.projectType) } : null;
+  const replyFailed = (e: unknown) => console.error("[lead] automatic reply failed", (e as Error)?.message);
 
   // Option 1: any SMTP mailbox, e.g. Gmail with an app password (no DNS changes needed)
   if (SMTP_USER && SMTP_PASS) {
@@ -74,6 +79,7 @@ async function deliver(lead: Lead) {
       html,
       text,
     });
+    if (reply) await transport.sendMail({ from: LEAD_FROM_EMAIL || `"${site.shortName}" <${SMTP_USER}>`, ...reply }).catch(replyFailed);
     return "smtp";
   }
   // Option 2: Resend (needs a verified sending domain)
@@ -84,6 +90,16 @@ async function deliver(lead: Lead) {
       body: JSON.stringify({ from: LEAD_FROM_EMAIL, to, reply_to: replyTo, subject, html, text }),
     });
     if (!r.ok) throw new Error(`Email provider error ${r.status}`);
+    if (reply) {
+      const { replyTo: reply_to, ...rest } = reply;
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: LEAD_FROM_EMAIL, reply_to, ...rest }),
+      })
+        .then((x) => { if (!x.ok) throw new Error(`Email provider error ${x.status}`); })
+        .catch(replyFailed);
+    }
     return "email";
   }
   // Option 3: webhook (Zapier, Make, CRM…)

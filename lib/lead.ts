@@ -43,7 +43,7 @@ export const leadSchema = z.discriminatedUnion("kind", [
     kind: z.literal("estimate"),
     name: z.string().trim().min(2, "Please enter your name").max(100),
     phone: z.string().trim().regex(phoneRe, "Please enter a valid phone number"),
-    email: z.string().trim().email("Please enter a valid email"),
+    email: z.string().trim().email("Please enter a valid email, or leave it blank").optional().or(z.literal("")),
     city: z.string().trim().min(2, "Please enter your city or ZIP").max(100),
     projectType: z.enum(projectTypes, { message: "Choose a project type" }),
     fuel: z.enum(fuelTypes).optional().or(z.literal("")),
@@ -85,4 +85,8 @@ export const leadSchema = z.discriminatedUnion("kind", [
 ]);
 
 export type Lead = z.infer<typeof leadSchema>;
+/** Email subject line, so each lead shows what kind of quote it is. */
+export const quoteSubject = (type: string, city: string) =>
+  `Quote request: ${type || "General"}${city ? ` (${city})` : ""}`;
+
 export const MIN_FILL_MS = 2500;

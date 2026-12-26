@@ -2,15 +2,17 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { gnomePromo } from "@/lib/promo";
-import CssFlame from "../visuals/CssFlame";
 
 const GnomeScene = dynamic(() => import("./GnomeScene"), { ssr: false });
 
 const TIME_KEY = "ue-gnome-seconds";
 const DISMISS_KEY = "ue-gnome-dismissed";
+/** How long he stays before ducking away on his own. */
+const VISIT_MS = 6000;
 
 /** If 3D fails, the gnome simply doesn't appear. */
 class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -39,7 +41,8 @@ function write(store: Storage | undefined, key: string, v: string) {
 /**
  * A 3D fire lawn gnome who pops up after a few minutes on the site (time adds up
  * across pages) and gives a 10% off code when tapped. Add ?gnome=now to any URL
- * to see him right away.
+ * to see him right away. He stays a few seconds, once per visit, and never
+ * appears on the contact page, so he can't get in the way of the quote form.
  */
 export default function FireGnome() {
   const [mounted, setMounted] = useState(false);
@@ -47,10 +50,18 @@ export default function FireGnome() {
   const [open, setOpen] = useState(false);
   const [bubble, setBubble] = useState(true);
   const [copied, setCopied] = useState(false);
-  const [burst, setBurst] = useState(false);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const onQuotePage = usePathname() === "/contact";
   const hop = useRef(0);
 
   useEffect(() => {
+    if (onQuotePage) {
+      setShown(false);
+      setOpen(false);
+      setMounted(false);
+      return;
+    }
+    let popup: ReturnType<typeof setTimeout> | undefined;
     const ls = typeof window !== "undefined" ? window.localStorage : undefined;
     const ss = typeof window !== "undefined" ? window.sessionStorage : undefined;
     const force = new URLSearchParams(window.location.search).get("gnome") === "now";
@@ -58,24 +69,18 @@ export default function FireGnome() {
 
     const show = () => {
       setMounted(true);
-      // let the scene load, then pop up in a quick blaze of flame (about a second)
-      setTimeout(() => {
-        setShown(true);
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          setBurst(true);
-          setTimeout(() => setBurst(false), 1100);
-        }
-      }, 400);
+      // let the scene load, then pop up
+      popup = setTimeout(() => setShown(true), 400);
     };
     if (force) {
       show();
-      return;
+      return () => clearTimeout(popup);
     }
     let seconds = Number(read(ss, TIME_KEY) ?? 0) || 0;
     const target = gnomePromo.delayMinutes * 60;
     if (seconds >= target) {
       show();
-      return;
+      return () => clearTimeout(popup);
     }
     const id = setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -86,8 +91,22 @@ export default function FireGnome() {
         show();
       }
     }, 1000);
-    return () => clearInterval(id);
-  }, []);
+    return () => {
+      clearInterval(id);
+      clearTimeout(popup);
+    };
+  }, [onQuotePage]);
+
+  // Duck away after a few seconds unless he's been tapped.
+  useEffect(() => {
+    if (!shown || open) return;
+    leaveTimer.current = setTimeout(() => {
+      setShown(false);
+      write(window.sessionStorage, DISMISS_KEY, "1");
+      setTimeout(() => setMounted(false), 900);
+    }, VISIT_MS);
+    return () => clearTimeout(leaveTimer.current);
+  }, [shown, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -97,6 +116,7 @@ export default function FireGnome() {
   }, [open]);
 
   const tap = useCallback(() => {
+    clearTimeout(leaveTimer.current);
     hop.current = 1;
     setBubble(false);
     setTimeout(() => setOpen(true), 350);
@@ -114,23 +134,12 @@ export default function FireGnome() {
     window.dispatchEvent(new Event("cf-promo-claimed"));
   };
 
-  if (!mounted) return null;
+  if (!mounted || onQuotePage) return null;
 
   return (
     <>
-      {burst && (
-        <div aria-hidden="true" className="gnome-burst pointer-events-none fixed inset-0 z-[58] overflow-hidden">
-          <div className="gnome-burst-flash absolute inset-0" />
-          <div className="gnome-burst-wall absolute inset-x-[-10%] bottom-0 h-[100vh]">
-            <CssFlame mode="linear" />
-          </div>
-          <div className="gnome-burst-wall gnome-burst-wall-2 absolute inset-x-[-5%] bottom-0 h-[75vh]">
-            <CssFlame mode="wood" />
-          </div>
-        </div>
-      )}
       <div className="pointer-events-none fixed bottom-[88px] left-1 z-[60] flex items-end lg:bottom-3 lg:left-3">
-        <div className="pointer-events-auto relative h-[210px] w-[165px] sm:h-[270px] sm:w-[210px]">
+        <div className="pointer-events-auto relative h-[150px] w-[118px] sm:h-[270px] sm:w-[210px]">
           <Quiet>
             <GnomeScene shown={shown} hop={hop} onTap={tap} />
           </Quiet>
@@ -149,7 +158,7 @@ export default function FireGnome() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ delay: 1.1, duration: 0.3 }}
-              className="pointer-events-auto relative mb-[120px] -ml-6 max-w-[170px] rounded-2xl border border-white/10 bg-ink/90 px-3.5 py-2.5 text-sm font-semibold text-cream shadow-xl backdrop-blur sm:mb-[160px]"
+              className="pointer-events-auto relative mb-[84px] -ml-4 max-w-[170px] rounded-2xl border border-white/10 bg-ink/90 px-3.5 py-2.5 text-sm font-semibold text-cream shadow-xl backdrop-blur sm:mb-[160px]"
             >
               <button type="button" onClick={tap} className="text-left">
                 Hey, I&apos;m {gnomePromo.gnomeName}! Tap me for <span className="text-flame">{gnomePromo.percent}% off</span> 🔥

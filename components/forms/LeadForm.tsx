@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { fuelTypes, leadSchema, projectTypes, timelines, type FormKind } from "@/lib/lead";
+import { fuelTypes, leadSchema, projectTypes, quoteSubject, timelines, type FormKind } from "@/lib/lead";
 import { gnomePromo } from "@/lib/promo";
 
 const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
@@ -80,6 +80,15 @@ export default function LeadForm({
   const [message, setMessage] = useState("");
   const [prefill, setPrefill] = useState<{ project?: string; fuel?: string; brand?: string }>({});
   const [promo, setPromo] = useState("");
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  // The form is much taller than the thank-you message, so without this the page
+  // jumps and the customer never sees that the request went through.
+  useEffect(() => {
+    if (status !== "done") return;
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "center" });
+  }, [status]);
   const tsRef = useRef<HTMLDivElement>(null);
   const tsToken = useRef("");
   const tsId = useRef<string | undefined>(undefined);
@@ -160,6 +169,7 @@ export default function LeadForm({
       const nf = new URLSearchParams({
         "form-name": "estimate",
         "bot-field": v("website"),
+        subject: quoteSubject(v("projectType") || v("appliance"), v("city")),
         name: v("name"),
         phone: v("phone"),
         email: v("email"),
@@ -169,6 +179,9 @@ export default function LeadForm({
       });
       const nr = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: nf.toString() });
       if (nr.ok) {
+        // Netlify has the request. Also email both inboxes and send the customer the
+        // automatic reply; the customer doesn't wait for this and never sees it fail.
+        void fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).catch(() => {});
         setStatus("done");
         return;
       }
@@ -202,7 +215,7 @@ export default function LeadForm({
 
   if (status === "done") {
     return (
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-copper/30 bg-gradient-to-b from-ember/10 to-transparent p-8 text-center" role="status">
+      <motion.div ref={doneRef} tabIndex={-1} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-copper/30 bg-gradient-to-b from-ember/10 to-transparent p-8 text-center" role="status">
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ember/20 text-2xl">🔥</div>
         <h3 className="mt-4 font-display font-bold text-2xl">{kind === "showroom" ? "You're on the list." : "Thanks — we've got it."}</h3>
         <p className="mx-auto mt-2 max-w-md text-stone-light">
@@ -265,7 +278,7 @@ export default function LeadForm({
           <Field uid={uid} errors={errors} name="phone" label="Phone">
             <input {...inputProps("phone")} type="tel" inputMode="tel" autoComplete="tel" />
           </Field>
-          <Field uid={uid} errors={errors} name="email" label="Email">
+          <Field uid={uid} errors={errors} name="email" label={kind === "estimate" ? "Email (optional)" : "Email"}>
             <input {...inputProps("email")} type="email" autoComplete="email" />
           </Field>
           {kind === "builder" ? (
