@@ -8,6 +8,7 @@ import MobileActionBar from "@/components/ui/MobileActionBar";
 import FireGnome from "@/components/gnome/FireGnome";
 import AmbientAudio from "@/components/audio/AmbientAudio";
 import CozyMood from "@/components/mood/CozyMood";
+import QuoteBox from "@/components/forms/QuoteBox";
 import JsonLd from "@/components/ui/JsonLd";
 import { site } from "@/lib/site";
 import { localBusinessSchema } from "@/lib/schema";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <FireGnome />
         <AmbientAudio />
         <MobileActionBar />
+        <QuoteBox />
       </body>
     </html>
   );

@@ -9,7 +9,6 @@ import Reveal from "@/components/ui/Reveal";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
 import JsonLd from "@/components/ui/JsonLd";
-import LeadForm from "@/components/forms/LeadForm";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -57,7 +56,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <div>
           <h2 className="h-section">Chimney sweeps serving {l.name}</h2>
           <p className="mt-5 leading-relaxed text-stone-light">
-            Call or text (928) 463-1826, 7 days a week from 6 AM to 6 PM, or send the form and we&apos;ll get back to you to set a time. Every 5th cleaning is on us.
+            Call or text (928) 463-1826, 7 days a week from 6 AM to 6 PM, or send us a request and we&apos;ll get back to you to set a time. Every 5th cleaning is on us.
           </p>
           <p className="mt-8 text-sm text-stone">
             Nearby:{" "}
@@ -73,7 +72,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </p>
         </div>
         <div id="estimate" className="card scroll-mt-28 p-7 sm:p-10">
-          <LeadForm kind="estimate" compact />
+          <h2 className="font-display text-3xl font-bold">Need a quote in {l.name}?</h2>
+          <p className="mb-8 mt-3 text-sm text-stone-light">Tell us what you need and we&apos;ll get back to you with an honest price.</p>
+          <EstimateButton label="Get an estimate now" />
         </div>
       </section>
     </>

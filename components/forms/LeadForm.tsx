@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { fuelTypes, leadSchema, projectTypes, timelines, type FormKind } from "@/lib/lead";
+import { leadSchema, quoteSubject, projectTypes, type FormKind } from "@/lib/lead";
 import { gnomePromo } from "@/lib/promo";
 
 const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
@@ -25,13 +25,6 @@ const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
   "sun-tunnels": "Sun tunnel",
   "windows-doors": "Windows or doors",
 };
-const serviceToFuel: Record<string, (typeof fuelTypes)[number]> = {
-  "chimney-sweep": "Wood",
-  "gas-fireplace-service": "Natural gas",
-  "gas-insert-installation": "Natural gas",
-  "electric-fireplaces": "Electric",
-};
-
 const TURNSTILE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 declare global {
@@ -64,8 +57,10 @@ export default function LeadForm({
   compact = false,
   submitLabel,
   service,
+  onSent,
 }: {
   service?: string;
+  onSent?: () => void;
   kind?: FormKind;
   title?: string;
   compact?: boolean;
@@ -78,16 +73,37 @@ export default function LeadForm({
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [prefill, setPrefill] = useState<{ project?: string; fuel?: string; brand?: string }>({});
+  const [prefill, setPrefill] = useState<{ project?: string }>({});
   const [promo, setPromo] = useState("");
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  // The form is much taller than the thank-you message, so without this the page
+  // jumps and the customer never sees that the request went through.
+  useEffect(() => {
+    if (status !== "done") return;
+    onSent?.();
+    doneRef.current?.focus({ preventScroll: true });
+    doneRef.current?.scrollIntoView({ block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
+  // A quote button tapped while this form is already on the page (contact page).
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const svc = (e as CustomEvent<string | undefined>).detail;
+      if (svc && serviceToProject[svc]) setPrefill({ project: serviceToProject[svc] });
+    };
+    window.addEventListener("ue-quote-open", onOpen);
+    return () => window.removeEventListener("ue-quote-open", onOpen);
+  }, []);
   const tsRef = useRef<HTMLDivElement>(null);
   const tsToken = useRef("");
   const tsId = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    const svc = p.get("service") ?? service ?? "";
-    setPrefill({ project: serviceToProject[svc], fuel: serviceToFuel[svc], brand: p.get("brand") ?? undefined });
+    const svc = service ?? p.get("service") ?? "";
+    setPrefill({ project: serviceToProject[svc] });
     let code = p.get("promo")?.toUpperCase().slice(0, 40) ?? "";
     try {
       if (code === gnomePromo.code) localStorage.setItem(gnomePromo.storageKey, code);
@@ -151,15 +167,13 @@ export default function LeadForm({
     try {
       const v = (k: string) => (data[k] == null ? "" : String(data[k]));
       const extra = [
-        v("fuel") && `Fuel: ${v("fuel")}`,
-        v("timeline") && `Timeline: ${v("timeline")}`,
-        v("brand") && `Brand/model: ${v("brand")}`,
         v("promo") && `Promo code: ${v("promo")}`,
         `Sent from page: ${v("page")}`,
       ].filter(Boolean).join("\n");
       const nf = new URLSearchParams({
         "form-name": "estimate",
         "bot-field": v("website"),
+        subject: quoteSubject(v("projectType") || v("appliance"), v("city")),
         name: v("name"),
         phone: v("phone"),
         email: v("email"),
@@ -202,7 +216,7 @@ export default function LeadForm({
 
   if (status === "done") {
     return (
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-copper/30 bg-gradient-to-b from-ember/10 to-transparent p-8 text-center" role="status">
+      <motion.div ref={doneRef} tabIndex={-1} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-copper/30 bg-gradient-to-b from-ember/10 to-transparent p-8 text-center" role="status" aria-live="polite">
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-ember/20 text-2xl">🔥</div>
         <h3 className="mt-4 font-display font-bold text-2xl">{kind === "showroom" ? "You're on the list." : "Thanks — we've got it."}</h3>
         <p className="mx-auto mt-2 max-w-md text-stone-light">
@@ -265,7 +279,7 @@ export default function LeadForm({
           <Field uid={uid} errors={errors} name="phone" label="Phone">
             <input {...inputProps("phone")} type="tel" inputMode="tel" autoComplete="tel" />
           </Field>
-          <Field uid={uid} errors={errors} name="email" label="Email">
+          <Field uid={uid} errors={errors} name="email" label={kind === "estimate" ? "Email (optional)" : "Email"}>
             <input {...inputProps("email")} type="email" autoComplete="email" />
           </Field>
           {kind === "builder" ? (
@@ -291,26 +305,11 @@ export default function LeadForm({
 
           {kind === "estimate" && (
             <>
-              <Field uid={uid} errors={errors} name="projectType" label="What do you need?">
+              <Field uid={uid} errors={errors} name="projectType" label="What kind of quote?">
                 <select {...inputProps("projectType")} key={prefill.project ?? "none"} defaultValue={prefill.project ?? ""}>
                   <option value="" disabled>Select…</option>
                   {projectTypes.map((p) => <option key={p}>{p}</option>)}
                 </select>
-              </Field>
-              <Field uid={uid} errors={errors} name="fuel" label="Fuel type (optional)">
-                <select {...inputProps("fuel")} key={prefill.fuel ?? "none"} defaultValue={prefill.fuel ?? ""}>
-                  <option value="">Select…</option>
-                  {fuelTypes.map((p) => <option key={p}>{p}</option>)}
-                </select>
-              </Field>
-              <Field uid={uid} errors={errors} name="timeline" label="Timeline (optional)">
-                <select {...inputProps("timeline")} defaultValue="">
-                  <option value="">Select…</option>
-                  {timelines.map((p) => <option key={p}>{p}</option>)}
-                </select>
-              </Field>
-              <Field uid={uid} errors={errors} name="brand" label="Brand or model (optional)">
-                <input {...inputProps("brand")} key={prefill.brand ?? "none"} defaultValue={prefill.brand ?? ""} placeholder="If you know it" />
               </Field>
             </>
           )}
@@ -326,7 +325,7 @@ export default function LeadForm({
             label={kind === "service" ? "Describe the issue" : "Anything else we should know? (optional)"}
             className={compact ? "" : "sm:col-span-2"}
           >
-            <textarea {...inputProps("message")} rows={4} placeholder={kind === "builder" ? "Plans, schedule, models specified…" : kind === "service" ? "What's happening, and when did it start?" : "What's going on, when it was last cleaned, best time to reach you…"} />
+            <textarea {...inputProps("message")} rows={4} placeholder={kind === "builder" ? "Plans, schedule, models specified…" : kind === "service" ? "What's happening, and when did it start?" : "What's going on, brand or model if you know it, best time to reach you…"} />
           </Field>
 
           <div className={compact ? "" : "sm:col-span-2"}>
