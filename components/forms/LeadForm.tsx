@@ -179,6 +179,9 @@ export default function LeadForm({
       });
       const nr = await fetch("/__forms.html", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: nf.toString() });
       if (nr.ok) {
+        // Netlify has the request. Also email both inboxes and send the customer the
+        // automatic reply; the customer doesn't wait for this and never sees it fail.
+        void fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).catch(() => {});
         setStatus("done");
         return;
       }

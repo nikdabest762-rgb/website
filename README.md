@@ -25,6 +25,8 @@ npm run build && npm start   # production build
 
 **On Netlify (no setup):** every form posts in the background to Netlify Forms as the **estimate** form, the same form name the old upperedgee.com used, so the email notifications already set up under Netlify → Forms → Form notifications keep working. `public/__forms.html` is what lets Netlify detect the form; keep "Form detection" turned on.
 
+**Emails from the site itself:** after Netlify saves a request, the form also calls `/api/lead`, which emails both inboxes and sends the customer the automatic reply in `lib/autoReply.ts` (only if they gave an email). This needs the settings in the table below; without them, only the Netlify notification goes out.
+
 **Anywhere else (or as a backup):** if Netlify Forms isn't available, the form falls back to `/api/lead`, which validates with Zod, applies spam protection and emails **both** upperedgee2026@gmail.com and upperedge1@yahoo.com (set in `lib/leadRecipients.ts`; `LEAD_TO_EMAIL` overrides). That path needs one of:
 
 | Option | Variables |
