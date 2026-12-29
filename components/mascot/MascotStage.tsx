@@ -140,6 +140,8 @@ export default function MascotStage({
   const [sound, setSound] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const i = useRef(0);
+  /** He starts quiet. Tapping him turns sound on, unless the visitor has turned it off. */
+  const mutedByUser = useRef(false);
   const soundRef = useRef(false);
   soundRef.current = sound;
 
@@ -176,10 +178,19 @@ export default function MascotStage({
 
   // stop the music when the stage scrolls away or unmounts
   useEffect(() => {
-    if (!visible) sfx.stopDance();
+    if (!visible) {
+      sfx.stopDance();
+      sfx.stopJingle();
+    }
     else if (dancing && sound) sfx.startDance();
   }, [visible, dancing, sound]);
-  useEffect(() => () => sfx.stopDance(), []);
+  useEffect(
+    () => () => {
+      sfx.stopDance();
+      sfx.stopJingle();
+    },
+    [],
+  );
 
   useEffect(() => setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
 
@@ -187,7 +198,12 @@ export default function MascotStage({
     if (soundRef.current) sfx.shot();
   }, []);
   const onPoke = useCallback(() => {
-    if (soundRef.current) sfx.whoosh();
+    if (!mutedByUser.current) {
+      setSound(true);
+      sfx.unlock();
+      sfx.mute(false);
+      sfx.jingle();
+    }
     say(pokeLines[i.current++ % pokeLines.length]);
   }, [say]);
   const onIdle = useCallback(
@@ -220,6 +236,7 @@ export default function MascotStage({
     setDancing(on);
     ref.current?.setDance(on);
     if (on) {
+      sfx.stopJingle();
       say(danceLines[(i.current++) % danceLines.length], 2800);
       if (sound) sfx.startDance();
     } else {
@@ -235,6 +252,7 @@ export default function MascotStage({
   const doSound = () => {
     const on = !sound;
     setSound(on);
+    mutedByUser.current = !on;
     if (on) {
       sfx.unlock();
       sfx.mute(false);
@@ -242,6 +260,7 @@ export default function MascotStage({
       if (dancing) sfx.startDance();
     } else {
       sfx.stopDance();
+      sfx.stopJingle();
       sfx.mute(true);
     }
   };
