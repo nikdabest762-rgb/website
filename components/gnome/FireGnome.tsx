@@ -97,7 +97,7 @@ export default function FireGnome() {
       return stop;
     }
     let seconds = Number(read(ss, TIME_KEY) ?? 0) || 0;
-    const target = gnomePromo.delayMinutes * 60;
+    const target = gnomePromo.delaySeconds;
     if (seconds >= target) {
       show();
       return stop;

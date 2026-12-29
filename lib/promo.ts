@@ -7,6 +7,6 @@ export const gnomePromo = {
   /** Where a claimed code is remembered in the visitor's browser. */
   storageKey: "ue-promo",
   gnomeName: "Obbie",
-  /** Minutes on the site (across pages) before the gnome appears. */
-  delayMinutes: 0.5,
+  /** Seconds on the site (across pages) before the gnome appears. */
+  delaySeconds: 15,
 };
