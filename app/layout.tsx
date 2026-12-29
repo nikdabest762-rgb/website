@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_US",
     url: site.url,
-    images: [{ url: "/og-logo-volcanic.jpg", width: 1200, height: 630, alt: "Upper Edgee Fireplaces & Stoves logo" }],
+    images: [{ url: "/og-logo-volcanic-stripes.jpg", width: 1200, height: 630, alt: "Upper Edgee Fireplaces & Stoves logo" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
