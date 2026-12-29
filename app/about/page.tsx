@@ -46,6 +46,10 @@ export default function AboutPage() {
           <p>
             Co-owner Nik and the crew bring 15 years of combined experience. We&apos;re licensed, bonded and insured (Arizona ROC 348790, licensed since 2023), and we&apos;re open 7 days a week from 6 AM to 6 PM.
           </p>
+          <p>
+            Upper Edgee is also the licensed contractor behind our sister fireplace company,{" "}
+            <a href={site.sister.url} className="text-copper-light underline underline-offset-2" rel="noopener">{site.sister.name}</a>.
+          </p>
         </Reveal>
       </section>
 
@@ -63,25 +67,6 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
-        <Reveal>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/[0.07] bg-[radial-gradient(60%_70%_at_50%_60%,rgba(168,67,42,.75),rgba(70,32,28,.5)_60%,transparent)]">
-            <img src="/brand/gilly.webp" alt="Gilly the Kid, a cartoon Gila monster in a cowboy hat and red bandana, roasting a marshmallow by a campfire" width={940} height={841} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-4" />
-          </div>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="eyebrow">Meet {site.mascot.fullName}</p>
-          <h2 className="h-section mt-5">The fastest claws in Arizona.</h2>
-          <p className="mt-5 leading-relaxed text-stone-light">
-            {site.mascot.name} is our shop mascot, a gunslinging Gila monster who never strays far from a good fire. Find him by the campfire on the home page, stoke the flames and see if he can hit all three cans.
-          </p>
-          <p className="mt-5 leading-relaxed text-stone-light">
-            Upper Edgee is also the licensed contractor behind our sister fireplace company,{" "}
-            <a href={site.sister.url} className="text-copper-light underline underline-offset-2" rel="noopener">{site.sister.name}</a>.
-          </p>
-        </Reveal>
       </section>
 
       <CtaBand />
