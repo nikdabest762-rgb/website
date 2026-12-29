@@ -33,7 +33,7 @@ export default function Logo({ variant, className = "" }: { variant: "header" | 
       ))}
       {/* An SVG gains nothing from next/image, so this is a plain image. */}
       <img
-        src="/brand/upper-edgee-gila-no-outline-logo.svg"
+        src="/brand/upper-edgee-gila-volcanic-logo.svg"
         alt=""
         width={944}
         height={394}
