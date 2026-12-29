@@ -1,8 +1,7 @@
 /**
  * Obbie's built-in answers. They come only from facts already on this website
  * (lib/site.ts, lib/services.ts, lib/locations.ts, lib/promo.ts), need no account
- * and cost nothing. When the AI is switched on (app/api/obbie), these still handle
- * emergencies and step in whenever the AI can't answer.
+ * and cost nothing. Emergencies are checked first and always get the same wording.
  */
 import { gnomePromo } from "@/lib/promo";
 import { brands } from "@/lib/brands";
@@ -14,7 +13,7 @@ export type Reply = {
   text: string;
   /** Service page that goes with the answer; also picks the kind of request. */
   service?: string;
-  /** Emergency wording: always used as is, never sent to the AI. */
+  /** Emergency wording. */
   urgent?: boolean;
   /** Obbie had no answer on file. */
   unsure?: boolean;

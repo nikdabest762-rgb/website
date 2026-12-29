@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { builtInReply, serviceFor, urgentReply } from "@/lib/obbie/answers";
+import { builtInReply, serviceFor } from "@/lib/obbie/answers";
 import { gnomePromo } from "@/lib/promo";
 import { site } from "@/lib/site";
 import { PhoneIcon } from "../ui/CallButton";
@@ -12,33 +12,11 @@ export type ChatMessage = { from: "visitor" | "obbie"; text: string; service?: s
 const starters = ["What does a chimney sweep cost?", "My fireplace won't light", "Do you come to my town?", "How often should I get a sweep?"];
 const MAX_CHARS = 400;
 
-/** Set once the server says the AI isn't switched on, so we stop asking. */
-let aiOff = !!process.env.NEXT_PUBLIC_DEMO;
-
-async function ask(history: ChatMessage[], question: string): Promise<ChatMessage> {
+/** Answers come from the site's own facts, in the browser. Nothing typed here is sent anywhere. */
+async function ask(question: string): Promise<ChatMessage> {
   const own = builtInReply(question);
-  const service = serviceFor(question) ?? own.service;
-  const fallback: ChatMessage = { from: "obbie", text: own.text, service };
-  if (aiOff || urgentReply(question)) {
-    await new Promise((r) => setTimeout(r, 450));
-    return fallback;
-  }
-  // recent turns only, and the first one has to be the visitor's
-  const recent = [...history, { from: "visitor", text: question } as ChatMessage].slice(-9);
-  while (recent[0].from !== "visitor") recent.shift();
-  try {
-    const r = await fetch("/api/obbie", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: recent.map((m) => ({ role: m.from === "visitor" ? "user" : "assistant", content: m.text })) }),
-      signal: AbortSignal.timeout(15_000),
-    });
-    const j = (await r.json()) as { ok?: boolean; text?: string; reason?: string };
-    if (j.reason === "off") aiOff = true;
-    return j.ok && j.text ? { from: "obbie", text: j.text, service } : fallback;
-  } catch {
-    return fallback;
-  }
+  await new Promise((r) => setTimeout(r, 450));
+  return { from: "obbie", text: own.text, service: serviceFor(question) ?? own.service };
 }
 
 type Props = {
@@ -100,13 +78,13 @@ export default function ObbieChat({ messages, setMessages, onClose, onAnswer, re
       setText("");
       setThinking(true);
       setMessages((m) => [...m, { from: "visitor", text: question }]);
-      const answer = await ask(messages, question);
+      const answer = await ask(question);
       setMessages((m) => [...m, answer]);
       if (!alive.current) return;
       setThinking(false);
       onAnswer();
     },
-    [messages, onAnswer, setMessages, thinking],
+    [onAnswer, setMessages, thinking],
   );
 
   const submit = (e: FormEvent) => {

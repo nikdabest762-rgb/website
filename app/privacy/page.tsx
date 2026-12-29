@@ -18,7 +18,7 @@ export default function Privacy() {
         <h2>What we collect</h2>
         <p>When you submit a form, we collect the details you provide — such as your name, phone number, email address, city or ZIP, and information about your project. We don&apos;t ask for payment information through this website.</p>
         <h2>Obbie, our website helper</h2>
-        <p>Obbie is an automated helper, not a person. Questions you type to him may be sent to our AI provider so it can write an answer. Please don&apos;t type private details into the chat. If you want us to contact you, use the request form or call us.</p>
+        <p>Obbie is an automated helper, not a person. He answers from information on this website, and the questions you type to him stay in your browser. If you want us to contact you, use the request form or call us.</p>
         <h2>How we use it</h2>
         <p>We use your information to respond to your request, prepare estimates, schedule work.</p>
         <h2>Sharing</h2>
