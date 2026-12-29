@@ -31,12 +31,15 @@ export default function Logo({ variant, className = "" }: { variant: "header" | 
           style={{ left: `${left}%`, animationDuration: `${dur}s`, animationDelay: `${delay}s`, "--dx": `${dx}px`, "--rise": header ? "72px" : "110px" } as CSSProperties}
         />
       ))}
-      {/* SVGs gain nothing from next/image, so these are plain images. */}
-      {header ? (
-        <img src="/brand/upper-edgee-fireplaces-stoves-logo.svg" alt="" width={892} height={358} className="relative h-[60px] w-auto max-w-none lg:h-[76px]" />
-      ) : (
-        <img src="/brand/upper-edgee-property-services-logo.svg" alt="" width={892} height={350} loading="lazy" className="relative h-auto w-[280px] max-w-none" />
-      )}
+      {/* An SVG gains nothing from next/image, so this is a plain image. */}
+      <img
+        src="/brand/upper-edgee-wide-logo.svg"
+        alt=""
+        width={944}
+        height={394}
+        loading={header ? undefined : "lazy"}
+        className={`relative max-w-none ${header ? "h-[62px] w-auto lg:h-[78px]" : "h-auto w-[280px]"}`}
+      />
     </Link>
   );
 }
