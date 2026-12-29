@@ -11,9 +11,9 @@ export function localBusinessSchema() {
     "@id": businessId,
     name: site.name,
     url: site.url,
-    logo: absoluteUrl("/brand/logo-full.png"),
+    logo: absoluteUrl("/brand/logo-square.png"),
     alternateName: site.legalName,
-    image: absoluteUrl("/og-image.jpg"),
+    image: absoluteUrl("/og-logo.jpg"),
     description: site.description,
     slogan: site.slogan,
     areaServed: [
