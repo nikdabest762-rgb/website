@@ -40,7 +40,7 @@ export const site = {
   },
 
   serviceRegion: "Arizona",
-  mascot: { name: "Spikey" },
+  mascot: { name: "Gilly", fullName: "Gilly the Kid" },
 } as const;
 
 export const placeholders = {

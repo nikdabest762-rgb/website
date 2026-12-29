@@ -233,8 +233,25 @@ export default function AmbientAudio() {
       else if (onRef.current) e.ctx.resume().catch(() => {});
     };
     document.addEventListener("visibilitychange", vis);
+    // step back while Gilly's jingle plays, then ease back in
+    const dip = (ev: Event) => {
+      const e = eng.current;
+      if (!e || !onRef.current) return;
+      const secs = (ev as CustomEvent<number>).detail;
+      const g = e.master.gain;
+      const t = e.ctx.currentTime;
+      g.cancelScheduledValues(t);
+      g.setValueAtTime(g.value, t);
+      if (secs) {
+        g.linearRampToValueAtTime(0.03, t + 0.3);
+        g.setValueAtTime(0.03, t + secs);
+      }
+      g.linearRampToValueAtTime(0.55, t + secs + 2.5);
+    };
+    window.addEventListener("ue-music-dip", dip);
     return () => {
       remove();
+      window.removeEventListener("ue-music-dip", dip);
       document.removeEventListener("visibilitychange", vis);
       eng.current?.stop();
       eng.current = null;

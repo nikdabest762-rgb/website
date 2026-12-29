@@ -238,7 +238,7 @@ export default function LeadForm({
         <div className="mb-6 flex items-center gap-3 rounded-2xl border border-ember/40 bg-ember/10 px-4 py-3">
           <span aria-hidden="true" className="text-xl">🔥</span>
           <p className="text-sm text-cream">
-            <span className="font-bold text-flame">{promo}</span> applied: {gnomePromo.percent}% off your service. It&apos;s sent with your request.
+            <span className="font-bold text-flame">{promo}</span> applied: {gnomePromo.percent}% off your service. It&apos;s sent with your request. <span className="text-stone-light">{gnomePromo.terms}</span>
           </p>
           <input type="hidden" name="promo" value={promo} />
         </div>

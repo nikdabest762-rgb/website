@@ -262,7 +262,7 @@ html[data-mood="cozy"] [data-fire="off"] .fire-scene {
 /* ---------- Obbie's entrance: a one-second blaze across the page ---------- */
 .gnome-burst-flash {
   background:
-    radial-gradient(90% 70% at 12% 100%, rgba(255, 220, 120, 0.85), transparent 60%),
+    radial-gradient(90% 70% at 88% 100%, rgba(255, 220, 120, 0.85), transparent 60%),
     linear-gradient(0deg, rgba(255, 110, 25, 0.9) 0%, rgba(255, 70, 20, 0.55) 40%, rgba(200, 40, 10, 0.2) 75%, transparent 100%);
   animation: gnome-flash 1s ease-out both;
 }

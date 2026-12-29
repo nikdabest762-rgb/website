@@ -2,17 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { Component, type ComponentProps, type ReactNode } from "react";
-import { CactusMark } from "../ui/Logo";
 
 function Fallback() {
   return (
     <div className="grid h-full w-full place-items-center">
-      <CactusMark className="h-1/2 w-1/2 opacity-90 drop-shadow-[0_0_40px_rgba(255,106,31,.45)]" />
+      <img src="/brand/gilly.webp" alt="" className="h-3/4 w-auto object-contain opacity-90" />
     </div>
   );
 }
 
-/** If WebGL is unavailable or the 3D scene fails, show the vector mascot instead. */
+/** If WebGL is unavailable or the 3D scene fails, show a still picture of him instead. */
 class Boundary extends Component<{ children: ReactNode; className?: string }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {

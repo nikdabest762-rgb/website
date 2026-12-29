@@ -1,36 +1,31 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import Cinder, { MAX_WATER, type CinderHandle } from "./Cinder";
+import Gilly, { CANS, type GillyHandle } from "./Gilly";
 import { sfx } from "./sfx";
 import { site } from "@/lib/site";
 
 const pokeLines = [
-  "Easy — I only look prickly.",
-  "Now THAT'S a flare-up.",
-  "Gas, wood, pellet… I've been around fire my whole life.",
+  "Easy, partner. Trigger finger's ticklish.",
+  "Name's Gilly. Gilly the Kid.",
+  "This town's big enough for the both of us. Pull up a log.",
   "Pro tip: book your chimney sweep before the first cold snap.",
-  "Hot, right? A clean chimney burns even better.",
-  "You poke, I glow. That's the deal.",
-  "Keep this up and I'll need a hearth pad.",
+  "Only thing I run out of town is creosote.",
+  "Draft's good, fire's hot, coffee's on.",
 ];
 const idleLines: Record<string, string> = {
-  peek: "Just checking you're still there.",
-  wave: "Howdy from the high desert!",
-  hop: "Little warm-up hop.",
-  look: "Nice place you've got here.",
+  look: "Quiet night. I like it.",
+  twirl: "Still got it.",
+  tip: "Howdy from the high desert!",
+  tongue: "Smells like mesquite.",
 };
-const waterLines = [
-  "Ahh… *hiss*. A little steamy, but I'll take it.",
-  "Growing on you yet? Because I'm growing.",
-  "Look at me — in full bloom! Desert flowers, baby.",
-];
-const bloomedLines = ["I'm already blooming. Any more and I'll need a bigger pot.", "Careful, you'll put my fire out."];
-const heatLines = ["Warming up…", "Now we're cooking.", "MAX HEAT. Blue flame, clean burn."];
-const danceLines = ["Fire in the hole… and on the dance floor.", "Watch the spines, I'm going in."];
+const shotLines = ["One can down.", "Two for two.", "Three for three. Fastest claws in Arizona."];
+const twirlLines = ["Took me years to stop droppin' it.", "Little somethin' I picked up in Chino Valley."];
+const heatLines = ["Throw another log on…", "Now we're cookin'.", "MAX HEAT. Mind the marshmallow."];
+const danceLines = ["Boot-scootin', minus the boots.", "Clear the dance floor, folks."];
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -40,12 +35,18 @@ function Icon({ children }: { children: ReactNode }) {
   );
 }
 const icons = {
-  water: (
+  draw: (
     <Icon>
-      <path d="M4 10h11a3 3 0 0 1 3 3v5H7a3 3 0 0 1-3-3z" />
-      <path d="M15 10V8a3 3 0 0 0-6 0" />
-      <path d="M4 11 1.5 6.5" />
-      <path d="M21 4v1.5M19 7v1M22.5 7.5v1" />
+      <circle cx="12" cy="12" r="7.5" />
+      <circle cx="12" cy="12" r="2" />
+      <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+    </Icon>
+  ),
+  twirl: (
+    <Icon>
+      <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+      <path d="M20.5 3v4.5H16" />
+      <circle cx="12" cy="12" r="1.8" />
     </Icon>
   ),
   heat: (
@@ -67,14 +68,6 @@ const icons = {
       <path d="M6.8 13h10.4" />
     </Icon>
   ),
-  wave: (
-    <Icon>
-      <path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10" />
-      <path d="M10 9.5V4a1.5 1.5 0 0 1 3 0v6" />
-      <path d="M13 9.5V5.5a1.5 1.5 0 0 1 3 0V12" />
-      <path d="M16 10a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 5 13.5L4.2 11a1.5 1.5 0 0 1 2.8-1l1 2" />
-    </Icon>
-  ),
   soundOn: (
     <Icon>
       <path d="M4 10v4h4l5 4V6L8 10z" />
@@ -89,28 +82,66 @@ const icons = {
   ),
 };
 
+/** Backs the camera up on narrow screens so the cans and the campfire stay in frame. */
+function FitCamera() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const half = Math.tan((16 * Math.PI) / 180);
+    camera.position.z = Math.max(8.7, 4.9 / (2 * half * (size.width / size.height)));
+    camera.lookAt(0, 1.95, 0);
+  }, [camera, size]);
+  return null;
+}
+
+/** A desert sunset behind him, so his dark markings read against the page. */
+function Backdrop() {
+  return (
+    <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" className="absolute inset-0 h-full w-full [mask-image:radial-gradient(50%_56%_at_50%_50%,black_55%,transparent)]">
+      <defs>
+        <linearGradient id="gk-sun" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d9a05a" />
+          <stop offset=".5" stopColor="#a8432a" />
+          <stop offset="1" stopColor="#5a1c1c" />
+        </linearGradient>
+        <linearGradient id="gk-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1a1326" stopOpacity="0" />
+          <stop offset="1" stopColor="#6a2a26" />
+        </linearGradient>
+      </defs>
+      <rect width="640" height="430" fill="url(#gk-sky)" />
+      <circle cx="320" cy="262" r="176" fill="url(#gk-sun)" opacity=".82" />
+      <path d="M0 392 L60 388 L76 340 L150 336 L164 384 L236 392 L250 366 L300 364 L312 392 L420 396 L436 330 L450 326 L456 300 L520 298 L530 332 L556 336 L572 388 L640 392 V520 H0Z" fill="#46201c" />
+      <path d="M0 424 Q170 402 330 414 T640 410 V520 H0Z" fill="#2b1713" />
+      <g fill="#24140f">
+        <path d="M92 430 V330 q0 -11 10 -11 q10 0 10 11 V430Z M92 384 h-14 q-9 0 -9 -9 v-22 q0 -6 6 -6 q6 0 6 6 v18 h11Z M112 372 h13 q9 0 9 -9 v-20 q0 -6 -6 -6 q-6 0 -6 6 v16 h-10Z" />
+        <path d="M566 426 V350 q0 -9 8 -9 q8 0 8 9 V426Z M582 392 h11 q7 0 7 -7 v-16 q0 -5 -5 -5 q-5 0 -5 5 v13 h-8Z" />
+      </g>
+    </svg>
+  );
+}
+
 export default function MascotStage({
   className = "",
-  greeting = `Hi, I'm ${site.mascot.name}. Tap me, drag to spin, or try the buttons.`,
+  greeting = `Howdy, I'm ${site.mascot.fullName}. Tap me, drag to spin, or try the buttons.`,
   showControls = true,
-  cameraZ = 10,
 }: {
   className?: string;
   greeting?: string;
   showControls?: boolean;
-  cameraZ?: number;
 }) {
-  const ref = useRef<CinderHandle>(null);
+  const ref = useRef<GillyHandle>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const [line, setLine] = useState<string | null>(greeting);
   const [visible, setVisible] = useState(true);
-  const [water, setWater] = useState(0);
+  const [cans, setCans] = useState(0);
+  const [calm, setCalm] = useState(false);
   const [heat, setHeat] = useState(0);
   const [dancing, setDancing] = useState(false);
-  const [hatOn, setHatOn] = useState(false);
   const [sound, setSound] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const i = useRef(0);
+  /** He starts quiet. Tapping him turns sound on, unless the visitor has turned it off. */
+  const mutedByUser = useRef(false);
   const soundRef = useRef(false);
   soundRef.current = sound;
 
@@ -133,25 +164,46 @@ export default function MascotStage({
     return () => io.disconnect();
   }, []);
 
-  // mirror Cinder's heat (it cools down on its own) into the meter
+  // mirror his state (the fire cools and the cans reset on their own) into the meters
   useEffect(() => {
     if (!visible) return;
     const id = setInterval(() => {
       const s = ref.current?.status();
-      if (s) setHeat(s.heat);
+      if (!s) return;
+      setHeat(s.heat);
+      setCans(s.cans);
     }, 250);
     return () => clearInterval(id);
   }, [visible]);
 
   // stop the music when the stage scrolls away or unmounts
   useEffect(() => {
-    if (!visible) sfx.stopDance();
+    if (!visible) {
+      sfx.stopDance();
+      sfx.stopJingle();
+    }
     else if (dancing && sound) sfx.startDance();
   }, [visible, dancing, sound]);
-  useEffect(() => () => sfx.stopDance(), []);
+  useEffect(
+    () => () => {
+      sfx.stopDance();
+      sfx.stopJingle();
+    },
+    [],
+  );
 
+  useEffect(() => setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+
+  const onShot = useCallback(() => {
+    if (soundRef.current) sfx.shot();
+  }, []);
   const onPoke = useCallback(() => {
-    if (soundRef.current) sfx.whoosh();
+    if (!mutedByUser.current) {
+      setSound(true);
+      sfx.unlock();
+      sfx.mute(false);
+      sfx.jingle();
+    }
     say(pokeLines[i.current++ % pokeLines.length]);
   }, [say]);
   const onIdle = useCallback(
@@ -161,20 +213,20 @@ export default function MascotStage({
     [say],
   );
 
-  const doWater = () => {
-    const n = ref.current?.water() ?? -1;
+  const doDraw = () => {
+    const n = ref.current?.draw() ?? -1;
     if (n < 0) return;
-    if (sound) sfx.water();
-    if (n === water) {
-      say(bloomedLines[(i.current++) % bloomedLines.length], 3000);
-      return;
-    }
-    setWater(n);
-    say(waterLines[n - 1], n === MAX_WATER ? 4200 : 3000);
-    if (n === MAX_WATER && sound) setTimeout(() => sfx.bloom(), 1500);
+    setCans(n);
+    say(shotLines[n - 1], n === CANS ? 4200 : 2600);
+    if (n === CANS && sound) setTimeout(() => sfx.fanfare(), 1500);
+  };
+  const doTwirl = () => {
+    ref.current?.twirl();
+    if (sound) sfx.twirl();
+    say(twirlLines[i.current++ % twirlLines.length], 2400);
   };
   const doHeat = () => {
-    const lvl = ref.current?.heatUp() ?? 0;
+    const lvl = ref.current?.stoke() ?? 0;
     setHeat(lvl);
     if (sound) sfx.heat(lvl);
     say(heatLines[Math.max(0, lvl - 1)], 2600);
@@ -184,27 +236,23 @@ export default function MascotStage({
     setDancing(on);
     ref.current?.setDance(on);
     if (on) {
+      sfx.stopJingle();
       say(danceLines[(i.current++) % danceLines.length], 2800);
       if (sound) sfx.startDance();
     } else {
       sfx.stopDance();
-      say("Phew. I need a drink. Hint, hint.", 2600);
+      say("Phew. These claws weren't made for two-steppin'.", 2600);
     }
   };
   const doHat = () => {
-    const on = ref.current?.toggleHat() ?? false;
-    setHatOn(on);
+    ref.current?.tipHat();
     if (sound) sfx.hat();
-    say(on ? "Yeehaw. Fire-rated, of course." : "Hat's off to you.", 2400);
-  };
-  const doWave = () => {
-    ref.current?.wave();
-    if (sound) sfx.pop();
-    say(idleLines.wave, 2400);
+    say(idleLines.tip, 2400);
   };
   const doSound = () => {
     const on = !sound;
     setSound(on);
+    mutedByUser.current = !on;
     if (on) {
       sfx.unlock();
       sfx.mute(false);
@@ -212,38 +260,42 @@ export default function MascotStage({
       if (dancing) sfx.startDance();
     } else {
       sfx.stopDance();
+      sfx.stopJingle();
       sfx.mute(true);
     }
   };
 
   const heatPct = Math.min(1, heat / 3);
   const buttons: { id: string; label: string; icon: ReactNode; onClick: () => void; pressed?: boolean }[] = [
-    { id: "water", label: "Water me", icon: icons.water, onClick: doWater },
-    { id: "heat", label: "Heat up", icon: icons.heat, onClick: doHeat },
+    { id: "draw", label: "Draw!", icon: icons.draw, onClick: doDraw },
+    { id: "twirl", label: "Twirl", icon: icons.twirl, onClick: doTwirl },
+    { id: "heat", label: "Stoke fire", icon: icons.heat, onClick: doHeat },
     { id: "dance", label: dancing ? "Stop" : "Dance", icon: icons.dance, onClick: doDance, pressed: dancing },
-    { id: "hat", label: "Hat", icon: icons.hat, onClick: doHat, pressed: hatOn },
-    { id: "wave", label: "Wave", icon: icons.wave, onClick: doWave },
-    { id: "sound", label: sound ? "Sound on" : "Sound off", icon: sound ? icons.soundOn : icons.soundOff, onClick: doSound, pressed: sound },
+    { id: "hat", label: "Tip hat", icon: icons.hat, onClick: doHat },
+    { id: "sound", label: sound ? "Sound on" : "Sound", icon: sound ? icons.soundOn : icons.soundOff, onClick: doSound, pressed: sound },
   ];
 
   return (
     <div ref={wrap} className={`relative flex flex-col ${className}`}>
       <div className="relative min-h-0 flex-1">
+        <Backdrop />
         <Canvas
           frameloop={visible ? "always" : "never"}
           dpr={[1, 1.75]}
-          camera={{ position: [0, 2.4, cameraZ], fov: 32 }}
+          camera={{ position: [0, 2.3, 9], fov: 32 }}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-          style={{ touchAction: "pan-y" }}
-          aria-label={`${site.mascot.name}, the Upper Edgee mascot: an interactive 3D flaming cactus wearing sunglasses`}
+          style={{ touchAction: "pan-y", position: "relative" }}
+          aria-label={`${site.mascot.name}, the Upper Edgee mascot: an interactive 3D Gila monster gunslinger in a cowboy hat, roasting a marshmallow by a campfire`}
           role="img"
-          onCreated={({ camera }) => camera.lookAt(0, 2.25, 0)}
+          onCreated={({ camera }) => camera.lookAt(0, 1.95, 0)}
         >
           <ambientLight intensity={0.35} />
           <hemisphereLight args={["#ffd9b0", "#1a1412", 0.6]} />
           <directionalLight position={[4, 6, 5]} intensity={1.1} color="#ffe2c4" />
-          <directionalLight position={[-5, 3, -4]} intensity={1.4} color="#c27a45" />
-          <Cinder ref={ref} onPoke={onPoke} onIdle={onIdle} />
+          <directionalLight position={[-5, 4, -4]} intensity={2.6} color="#ffb27a" />
+          <directionalLight position={[4, 4, -4]} intensity={1.6} color="#8fb0ff" />
+          <FitCamera />
+          <Gilly ref={ref} onPoke={onPoke} onIdle={onIdle} onShot={onShot} calm={calm} />
           <ContactShadows position={[0, 0.005, 0]} opacity={0.65} scale={6} blur={2.6} far={3} color="#000000" />
         </Canvas>
 
@@ -269,14 +321,14 @@ export default function MascotStage({
       {showControls && (
         <div className="relative z-10 mx-auto mt-2 w-full max-w-xl">
           <div className="mb-2 flex items-center justify-center gap-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-stone">
-            <span className="flex items-center gap-2" aria-label={`Watered ${water} of ${MAX_WATER} times`}>
-              Water
-              {Array.from({ length: MAX_WATER }, (_, k) => (
-                <span key={k} className={`h-2 w-2 rounded-full transition ${k < water ? "bg-sky-300 shadow-[0_0_8px_rgba(125,211,252,.8)]" : "bg-white/15"}`} />
+            <span className="flex items-center gap-2" aria-label={`${cans} of ${CANS} cans hit`}>
+              Cans
+              {Array.from({ length: CANS }, (_, k) => (
+                <span key={k} className={`h-2 w-2 rounded-full transition ${k < cans ? "bg-flame shadow-[0_0_8px_rgba(255,179,71,.8)]" : "bg-white/15"}`} />
               ))}
             </span>
-            <span className="flex items-center gap-2" aria-label={`Heat level ${Math.round(heat)} of 3`}>
-              Heat
+            <span className="flex items-center gap-2" aria-label={`Fire level ${Math.round(heat)} of 3`}>
+              Fire
               <span className="relative h-1.5 w-20 overflow-hidden rounded-full bg-white/10">
                 <span
                   className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-300"
@@ -297,7 +349,7 @@ export default function MascotStage({
                 aria-pressed={b.pressed}
                 className={`flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-semibold transition sm:text-xs ${
                   b.pressed ? "bg-ember/15 text-flame" : "text-stone-light hover:bg-white/5 hover:text-cream"
-                } ${b.id === "water" ? "hover:text-sky-300" : ""}`}
+                }`}
               >
                 {b.icon}
                 <span className="whitespace-nowrap">{b.label}</span>

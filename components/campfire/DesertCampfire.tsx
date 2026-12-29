@@ -5,7 +5,7 @@ import { setCozy } from "@/lib/mood";
 
 /**
  * Desert campfire: light the fire pit and the neighborhood shows up one by one,
- * ending with Obbie the fire gnome and Spikey the cactus. Put it out and they wander off.
+ * ending with Obbie the fire gnome and Gilly the Kid. Put it out and they wander off.
  */
 
 const GROUND = 352;
@@ -134,22 +134,38 @@ const Obbie = () => (
   </g>
 );
 
-const Spikey = () => (
-  <g>
-    <Shadow w={22} />
-    <path d="M-18 0 h36 l-3 -16 h-30Z" fill="#141210" />
-    <rect x="-20" y="-20" width="40" height="6" rx="2" fill="#1c1a18" />
-    <rect x="-16" y="-12" width="32" height="2" fill="#ff6a1f" />
-    <path d="M-30 -60 v18 c0 8 6 12 14 12 h4 v-10 h-2 c-3 0 -4 -1 -4 -4 v-16 c0 -4 -2 -6 -6 -6 s-6 2 -6 6Z" fill="#3f8f50" />
-    <path d="M30 -56 v14 c0 8 -6 12 -14 12 h-4 v-10 h2 c3 0 4 -1 4 -4 v-12 c0 -4 2 -6 6 -6 s6 2 6 6Z" fill="#3f8f50" />
-    <rect x="-13" y="-92" width="26" height="74" rx="13" fill="#47995a" />
-    <path d="M0 -88 V-22 M-7 -84 V-22 M7 -84 V-22" stroke="#2c6a39" strokeWidth="1.4" />
-    <path d="M-16 -74 h32 v4 h-1 l-2 6 h-10 l-2 -5 h-2 l-2 5 h-10 l-2 -6 h-1Z" fill="#0b0a09" />
-    <path d="M-12 -70 h8 l-1.5 4 h-5Z M4 -70 h8 l-1.5 4 h-5Z" fill="#ff8a2b" />
-    <path d="M-6 -58 q6 5 12 0" stroke="#1a3a20" strokeWidth="2" fill="none" strokeLinecap="round" />
-    <path d="M0 -92 q-10 -12 -2 -26 q2 10 8 12 q-2 -10 6 -16 q4 16 -4 30Z" fill="#ffa43a" className="cf-flame" />
-    <path d="M-24 -66 q-5 -6 -1 -12 q1 5 4 6 q0 -4 3 -6 q1 8 -2 12Z" fill="#ffb03a" className="cf-flame cf-flame-2" />
-    <path d="M24 -62 q-5 -6 -1 -12 q1 5 4 6 q0 -4 3 -6 q1 8 -2 12Z" fill="#ffb03a" className="cf-flame cf-flame-3" />
+const Gilly = () => (
+  <g strokeLinecap="round" strokeLinejoin="round">
+    <Shadow w={30} />
+    {/* tail */}
+    <path d="M-10 -30 Q-24 -8 -52 -12 Q-62 -14 -66 -24 Q-60 -2 -38 0 Q-8 2 4 -16Z" fill="#f27a24" />
+    <path d="M-58 -13 L-66 -24 Q-63 -8 -53 -3Z M-44 -12 L-34 -13 L-33 0 L-44 -1Z M-24 -15 L-16 -22 L-8 -5 L-20 -1Z" fill="#241a18" />
+    {/* legs */}
+    <path d="M-8 -26 L-12 -4 h16 M8 -26 L14 -4 h15" stroke="#f27a24" strokeWidth="11" fill="none" />
+    <path d="M-11 -14 l1 5 M13 -14 l1 5" stroke="#241a18" strokeWidth="11" strokeLinecap="butt" />
+    {/* body */}
+    <path d="M-19 -36 Q-20 -72 -4 -82 L12 -82 Q24 -62 20 -34 Q14 -20 0 -20 Q-16 -20 -19 -36Z" fill="#f27a24" />
+    <path d="M-19 -44 q9 -2 10 -10 q0 -8 -7 -9 Q-20 -54 -19 -44Z M-12 -72 q10 2 9 9 q6 -2 5 -10 q-3 -7 -9 -8Z M-15 -28 q8 -4 12 2 q0 5 -5 5Z" fill="#241a18" />
+    <path d="M10 -76 Q20 -56 16 -32 Q10 -24 4 -24 Q10 -50 10 -76Z" fill="#ffae62" />
+    <path d="M-20 -39 Q0 -32 21 -38 v8 Q0 -24 -20 -31Z" fill="#6b3418" />
+    <circle cx="12" cy="-33" r="5" fill="#ffc25a" />
+    {/* arm and marshmallow stick */}
+    <path d="M30 -56 L66 -62" stroke="#8a6238" strokeWidth="2.4" />
+    <rect x="62" y="-68" width="12" height="10" rx="4" fill="#fff2e0" />
+    <path d="M0 -70 L10 -52 L30 -56" stroke="#241a18" strokeWidth="9" fill="none" />
+    <path d="M20 -54 L30 -56" stroke="#f27a24" strokeWidth="9" />
+    {/* head */}
+    <path d="M-9 -98 Q-6 -112 12 -112 Q34 -108 44 -98 Q48 -90 40 -86 L6 -81 Q-10 -84 -9 -98Z" fill="#f27a24" />
+    <path d="M36 -105 Q48 -98 44 -89 Q40 -85 30 -84 L4 -81 Q-3 -82 -6 -88 L10 -91 L42 -95Z" fill="#241a18" />
+    <path d="M10 -91 L42 -95" stroke="#fff8ea" strokeWidth="2.4" strokeDasharray="2.6 1.4" strokeLinecap="butt" />
+    <circle cx="19" cy="-104" r="5" fill="#fffdf4" />
+    <circle cx="21" cy="-103.5" r="2.6" fill="#140c0a" />
+    <path d="M13 -106 q6 -5 12 0" stroke="#c4540f" strokeWidth="3" fill="none" />
+    <path d="M-10 -84 Q4 -76 16 -82 L6 -66Z" fill="#d8301c" />
+    {/* hat */}
+    <path d="M-24 -116 Q4 -102 38 -114 Q30 -106 6 -105 Q-16 -106 -24 -116Z" fill="#e9d9bd" />
+    <path d="M-11 -109 Q-12 -132 -3 -133 Q4 -128 10 -133 Q20 -132 21 -109 Q6 -104 -11 -109Z" fill="#f0e2c8" />
+    <path d="M-11.5 -115 Q6 -110 21 -115 L21 -109 Q6 -104 -11 -109Z" fill="#5a2a16" />
   </g>
 );
 
@@ -164,7 +180,7 @@ const guests: Guest[] = [
   { id: "coyote", name: "A coyote", line: "sat down to listen", x: 668, y: GROUND - 6, flip: true, from: 1040, draw: Coyote },
   { id: "owl", name: "An elf owl", line: "landed on the saguaro", x: 128, y: 186, from: -160, scale: 1, draw: Owl },
   { id: "obbie", name: "Obbie the fire gnome", line: "brought marshmallows", x: 736, y: GROUND - 10, flip: true, from: 1060, scale: 1.15, draw: Obbie },
-  { id: "spikey", name: "Spikey", line: "rolled in to chill. Everyone's here.", x: 196, y: GROUND - 6, from: -160, scale: 1.1, draw: Spikey },
+  { id: "gilly", name: "Gilly the Kid", line: "moseyed in with his own marshmallow. Everyone's here.", x: 196, y: GROUND - 6, from: -160, scale: 1.1, draw: Gilly },
 ];
 
 export default function DesertCampfire({ className = "" }: { className?: string }) {

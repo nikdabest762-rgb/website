@@ -9,9 +9,9 @@
  */
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Flame } from "../mascot/Cinder";
+import { Flame } from "../visuals/Flame3D";
 
 function Sparks({ heat }: { heat: { current: number } }) {
   const N = 40;
@@ -49,7 +49,9 @@ function Sparks({ heat }: { heat: { current: number } }) {
   );
 }
 
-function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }; onTap: () => void }) {
+type Props = { shown: boolean; hop: { current: number }; hover: { current: boolean } };
+
+function Gnome({ shown, hop, hover }: Props) {
   const root = useRef<THREE.Group>(null);
   const hat = useRef<THREE.Group>(null);
   const armR = useRef<THREE.Group>(null);
@@ -60,7 +62,15 @@ function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }
   const flameI = useRef(1);
   const hairI = useRef(1);
   const heat = useRef(0);
-  const hover = useRef(false);
+  // The canvas itself takes no taps (it would block the page), so watch the pointer from the window.
+  const pointer = useRef({ x: 0, y: 0 });
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      pointer.current = { x: (e.clientX / window.innerWidth) * 2 - 1, y: 1 - (e.clientY / window.innerHeight) * 2 };
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
   const rise = useRef(0);
 
   const molten = useMemo(() => new THREE.MeshStandardMaterial({ color: "#ff7a1f", emissive: "#ff5a12", emissiveIntensity: 1.4, roughness: 0.4 }), []);
@@ -102,7 +112,7 @@ function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }
     return out;
   }, []);
 
-  useFrame(({ clock, pointer }, dt) => {
+  useFrame(({ clock }, dt) => {
     dt = Math.min(dt, 0.05);
     const t = clock.elapsedTime;
     rise.current = THREE.MathUtils.damp(rise.current, shown ? 1 : 0, shown ? 4 : 6, dt);
@@ -114,14 +124,14 @@ function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }
     heat.current = THREE.MathUtils.damp(heat.current, hk > 0 ? 1.4 : hover.current ? 0.5 : 0, 5, dt);
     if (root.current) {
       root.current.position.y = -3.4 * (1 - r) + overshoot + hopY + Math.sin(t * 2.2) * 0.03;
-      root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, pointer.x * 0.5 + Math.sin(t * 0.7) * 0.12 + (hk > 0 ? (1 - hk) * Math.PI * 2 : 0), 6, dt);
+      root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, pointer.current.x * 0.5 + Math.sin(t * 0.7) * 0.12 + (hk > 0 ? (1 - hk) * Math.PI * 2 : 0), 6, dt);
       root.current.rotation.z = Math.sin(t * 1.6) * 0.03;
       const s = hover.current ? 1.06 : 1;
       root.current.scale.setScalar(THREE.MathUtils.damp(root.current.scale.x, s, 8, dt));
     }
     if (hat.current) hat.current.rotation.z = Math.sin(t * 1.8) * 0.06 - 0.18;
     if (head.current) {
-      head.current.rotation.x = -pointer.y * 0.15;
+      head.current.rotation.x = -pointer.current.y * 0.15;
       head.current.rotation.z = Math.sin(t * 1.1) * 0.05;
     }
     // confident wave every few seconds
@@ -147,22 +157,7 @@ function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }
   const skin = <meshStandardMaterial color="#e8693c" emissive="#8a2408" emissiveIntensity={0.35} roughness={0.55} />;
 
   return (
-    <group
-      ref={root}
-      onPointerDown={(e) => {
-        e.stopPropagation();
-        onTap();
-      }}
-      onPointerOver={(e) => {
-        e.stopPropagation();
-        hover.current = true;
-        document.body.style.cursor = "pointer";
-      }}
-      onPointerOut={() => {
-        hover.current = false;
-        document.body.style.cursor = "";
-      }}
-    >
+    <group ref={root}>
       <Sparks heat={heat} />
       {/* boots with molten soles */}
       {[-0.23, 0.23].map((x) => (
@@ -328,21 +323,21 @@ function Gnome({ shown, hop, onTap }: { shown: boolean; hop: { current: number }
   );
 }
 
-export default function GnomeScene({ shown, hop, onTap }: { shown: boolean; hop: { current: number }; onTap: () => void }) {
+export default function GnomeScene({ shown, hop, hover }: Props) {
   return (
     <Canvas
       dpr={[1, 1.75]}
       camera={{ position: [0, 1.55, 7.2], fov: 34 }}
       gl={{ antialias: true, alpha: true }}
       onCreated={({ camera }) => camera.lookAt(0, 1.45, 0)}
-      style={{ touchAction: "manipulation" }}
+      style={{ pointerEvents: "none" }}
     >
       <ambientLight intensity={0.35} />
       <hemisphereLight args={["#ffe2c4", "#1a1412", 0.6]} />
       <directionalLight position={[3, 5, 5]} intensity={1.2} color="#fff0de" />
       <directionalLight position={[-4, 2, -3]} intensity={1} color="#c27a45" />
       <directionalLight position={[2, 3, -4]} intensity={2.2} color="#7fa8ff" />
-      <Gnome shown={shown} hop={hop} onTap={onTap} />
+      <Gnome shown={shown} hop={hop} hover={hover} />
     </Canvas>
   );
 }
