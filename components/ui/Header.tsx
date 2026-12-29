@@ -70,8 +70,8 @@ export default function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded focus:bg-cream focus:px-3 focus:py-2 focus:text-ink">
         Skip to content
       </a>
-      <div className="container-x flex h-[76px] items-center justify-between gap-6">
-        <Logo />
+      <div className="container-x flex h-[76px] items-center lg:h-[88px] justify-between gap-6">
+        <Logo variant="header" />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           <div ref={menuRef} className="flex items-center gap-1">
