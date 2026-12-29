@@ -13,7 +13,7 @@ export function localBusinessSchema() {
     url: site.url,
     logo: absoluteUrl("/brand/logo-square.png"),
     alternateName: site.legalName,
-    image: absoluteUrl("/og-logo-wide.jpg"),
+    image: absoluteUrl("/og-logo-gila.jpg"),
     description: site.description,
     slogan: site.slogan,
     areaServed: [
