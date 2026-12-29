@@ -4,7 +4,6 @@ import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CtaBand from "@/components/ui/CtaBand";
-import FireplaceVisual from "@/components/visuals/FireplaceVisual";
 
 export const metadata = pageMeta({
   title: "About Upper Edgee | Chino Valley Chimney Sweep & Fireplace Service",
@@ -68,13 +67,15 @@ export default function AboutPage() {
 
       <section className="container-x grid items-center gap-14 py-24 lg:grid-cols-2">
         <Reveal>
-          <FireplaceVisual variant="outdoor" className="aspect-[4/3] w-full rounded-[28px] border border-white/[0.07]" />
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/[0.07] bg-[radial-gradient(60%_70%_at_50%_60%,rgba(168,67,42,.75),rgba(70,32,28,.5)_60%,transparent)]">
+            <img src="/brand/gilly.webp" alt="Gilly the Kid, a cartoon Gila monster in a cowboy hat and red bandana, roasting a marshmallow by a campfire" width={940} height={841} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-4" />
+          </div>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="eyebrow">Meet {site.mascot.name}</p>
-          <h2 className="h-section mt-5">Hot-headed. Always cool.</h2>
+          <p className="eyebrow">Meet {site.mascot.fullName}</p>
+          <h2 className="h-section mt-5">The fastest claws in Arizona.</h2>
           <p className="mt-5 leading-relaxed text-stone-light">
-            {site.mascot.name} is our flaming, dancing cactus in shades. He plays with fire so you don&apos;t have to. Find him on the home page, give him a spin, turn up the heat and water him to see what grows.
+            {site.mascot.name} is our shop mascot, a gunslinging Gila monster who never strays far from a good fire. Find him by the campfire on the home page, stoke the flames and see if he can hit all three cans.
           </p>
           <p className="mt-5 leading-relaxed text-stone-light">
             Upper Edgee is also the licensed contractor behind our sister fireplace company,{" "}

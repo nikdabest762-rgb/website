@@ -1,18 +1,20 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { gnomePromo } from "@/lib/promo";
+import { serviceNav } from "@/lib/site";
+import CssFlame from "../visuals/CssFlame";
 
 const GnomeScene = dynamic(() => import("./GnomeScene"), { ssr: false });
 
 const TIME_KEY = "ue-gnome-seconds";
 const DISMISS_KEY = "ue-gnome-dismissed";
-/** How long he stays before ducking away on his own. */
-const VISIT_MS = 6000;
+const BLAZE_KEY = "ue-gnome-blazed";
+/** How long his speech bubble stays up. He stays; only the bubble goes. */
+const BUBBLE_MS = 6000;
 
 /** If 3D fails, the gnome simply doesn't appear. */
 class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -39,26 +41,31 @@ function write(store: Storage | undefined, key: string, v: string) {
 }
 
 /**
- * A 3D fire lawn gnome who pops up after a few minutes on the site (time adds up
- * across pages) and gives a 10% off code when tapped. Add ?gnome=now to any URL
- * to see him right away. He stays a few seconds, once per visit, and never
- * appears on the contact page, so he can't get in the way of the quote form.
+ * A 3D fire lawn gnome who pops up in a one-second blaze after a while on the site
+ * (time adds up across pages) and stays in the right corner, clear of the
+ * left-aligned buttons and the music switch. One tap adds his 10% off to a
+ * service request and opens it. Add ?gnome=now to any URL to see him right away.
+ * He never appears on the contact page, so he can't get in the way of the quote form,
+ * and only his own outline takes taps, so the page around him still works.
  */
 export default function FireGnome() {
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
-  const [open, setOpen] = useState(false);
   const [bubble, setBubble] = useState(true);
-  const [copied, setCopied] = useState(false);
-  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const onQuotePage = usePathname() === "/contact";
+  const [burst, setBurst] = useState(false);
+  const router = useRouter();
+  const path = usePathname();
+  const onQuotePage = path === "/contact";
   const hop = useRef(0);
+  const hover = useRef(false);
+  const leaving = useRef(false);
 
   useEffect(() => {
     if (onQuotePage) {
       setShown(false);
-      setOpen(false);
+      setBurst(false);
       setMounted(false);
+      leaving.current = false;
       return;
     }
     let popup: ReturnType<typeof setTimeout> | undefined;
@@ -67,20 +74,33 @@ export default function FireGnome() {
     const force = new URLSearchParams(window.location.search).get("gnome") === "now";
     if (!force && (read(ls, gnomePromo.storageKey) || read(ss, DISMISS_KEY))) return;
 
+    let calmDown: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      clearTimeout(popup);
+      clearTimeout(calmDown);
+    };
     const show = () => {
       setMounted(true);
-      // let the scene load, then pop up
-      popup = setTimeout(() => setShown(true), 400);
+      setBubble(true);
+      // let the scene load, then pop up in a quick blaze of flame, once per visit
+      popup = setTimeout(() => {
+        setShown(true);
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (calm || (!force && read(ss, BLAZE_KEY))) return;
+        write(ss, BLAZE_KEY, "1");
+        setBurst(true);
+        calmDown = setTimeout(() => setBurst(false), 1100);
+      }, 400);
     };
     if (force) {
       show();
-      return () => clearTimeout(popup);
+      return stop;
     }
     let seconds = Number(read(ss, TIME_KEY) ?? 0) || 0;
     const target = gnomePromo.delayMinutes * 60;
     if (seconds >= target) {
       show();
-      return () => clearTimeout(popup);
+      return stop;
     }
     const id = setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -93,157 +113,94 @@ export default function FireGnome() {
     }, 1000);
     return () => {
       clearInterval(id);
-      clearTimeout(popup);
+      stop();
     };
   }, [onQuotePage]);
 
-  // Duck away after a few seconds unless he's been tapped.
+  // The bubble goes after a few seconds; he stays.
   useEffect(() => {
-    if (!shown || open) return;
-    leaveTimer.current = setTimeout(() => {
-      setShown(false);
-      write(window.sessionStorage, DISMISS_KEY, "1");
-      setTimeout(() => setMounted(false), 900);
-    }, VISIT_MS);
-    return () => clearTimeout(leaveTimer.current);
-  }, [shown, open]);
+    if (!shown) return;
+    const id = setTimeout(() => setBubble(false), BUBBLE_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
+  /** One tap: the discount goes on a service request and the request opens. */
   const tap = useCallback(() => {
-    clearTimeout(leaveTimer.current);
+    if (leaving.current) return;
+    leaving.current = true;
     hop.current = 1;
     setBubble(false);
-    setTimeout(() => setOpen(true), 350);
-  }, []);
+    write(window.localStorage, gnomePromo.storageKey, gnomePromo.code);
+    const service = serviceNav.find((s) => s.href === path)?.href.slice(1) ?? "chimney-sweep";
+    // a beat to see him flare up
+    setTimeout(() => router.push(`/contact?promo=${gnomePromo.code}&service=${service}#estimate`), 450);
+  }, [path, router]);
 
   const dismiss = () => {
     setShown(false);
-    setOpen(false);
+    setBubble(false);
     write(window.sessionStorage, DISMISS_KEY, "1");
     setTimeout(() => setMounted(false), 900);
-  };
-
-  const claim = () => {
-    write(window.localStorage, gnomePromo.storageKey, gnomePromo.code);
-    window.dispatchEvent(new Event("cf-promo-claimed"));
   };
 
   if (!mounted || onQuotePage) return null;
 
   return (
     <>
-      <div className="pointer-events-none fixed bottom-[88px] left-1 z-[60] flex items-end lg:bottom-3 lg:left-3">
-        <div className="pointer-events-auto relative h-[150px] w-[118px] sm:h-[270px] sm:w-[210px]">
+      {burst && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[58] overflow-hidden">
+          <div className="gnome-burst-flash absolute inset-0" />
+          <div className="gnome-burst-wall absolute inset-x-[-10%] bottom-0 h-[100vh]">
+            <CssFlame mode="linear" />
+          </div>
+          <div className="gnome-burst-wall gnome-burst-wall-2 absolute inset-x-[-5%] bottom-0 h-[75vh]">
+            <CssFlame mode="wood" />
+          </div>
+        </div>
+      )}
+      <div className="pointer-events-none fixed bottom-[88px] right-1 z-[60] flex flex-row-reverse items-end lg:bottom-3 lg:right-3">
+        {/* full size while he's talking, smaller once he settles in */}
+        <div className={`relative origin-bottom-right transition-transform duration-500 ${bubble ? "" : "scale-[.72]"} h-[150px] w-[118px] sm:h-[270px] sm:w-[210px]`}>
           <Quiet>
-            <GnomeScene shown={shown} hop={hop} onTap={tap} />
+            <GnomeScene shown={shown} hop={hop} hover={hover} />
+            {shown && (
+              <>
+                <button
+                  type="button"
+                  onClick={tap}
+                  onPointerEnter={() => (hover.current = true)}
+                  onPointerLeave={() => (hover.current = false)}
+                  aria-label={`Add ${gnomePromo.gnomeName}'s ${gnomePromo.percent}% off to a service request`}
+                  className="pointer-events-auto absolute bottom-[4%] left-[22%] h-[74%] w-[56%] rounded-[40%]"
+                />
+                <button
+                  type="button"
+                  onClick={dismiss}
+                  aria-label={`Hide ${gnomePromo.gnomeName}`}
+                  className="pointer-events-auto absolute -right-0.5 top-[6%] grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-char text-base text-stone-light hover:text-cream"
+                >
+                  ×
+                </button>
+              </>
+            )}
           </Quiet>
-          <button
-            type="button"
-            onClick={tap}
-            className="sr-only focus:not-sr-only focus:absolute focus:bottom-2 focus:left-2 focus:rounded focus:bg-ink focus:px-2 focus:py-1 focus:text-xs"
-          >
-            Tap Obbie the fire gnome for 10% off
-          </button>
         </div>
         <AnimatePresence>
-          {shown && bubble && !open && (
-            <motion.div
-              initial={{ opacity: 0, x: -10, scale: 0.9 }}
+          {shown && bubble && (
+            <motion.button
+              type="button"
+              onClick={tap}
+              initial={{ opacity: 0, x: 10, scale: 0.9 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ delay: 1.1, duration: 0.3 }}
-              className="pointer-events-auto relative mb-[84px] -ml-4 max-w-[170px] rounded-2xl border border-white/10 bg-ink/90 px-3.5 py-2.5 text-sm font-semibold text-cream shadow-xl backdrop-blur sm:mb-[160px]"
+              className="pointer-events-auto relative mb-[84px] max-w-[190px] rounded-2xl border border-white/10 bg-ink/90 px-3.5 py-2.5 text-left text-sm font-semibold text-cream shadow-xl backdrop-blur sm:mb-[160px]"
             >
-              <button type="button" onClick={tap} className="text-left">
-                Hey, I&apos;m {gnomePromo.gnomeName}! Tap me for <span className="text-flame">{gnomePromo.percent}% off</span> 🔥
-              </button>
-              <button
-                type="button"
-                onClick={dismiss}
-                aria-label={`Hide ${gnomePromo.gnomeName}`}
-                className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full border border-white/15 bg-char text-xs text-stone-light hover:text-cream"
-              >
-                ×
-              </button>
-            </motion.div>
+              Hey, I&apos;m {gnomePromo.gnomeName}! Tap me and I&apos;ll add <span className="text-flame">{gnomePromo.percent}% off</span> to your service request 🔥
+            </motion.button>
           )}
         </AnimatePresence>
       </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(false)}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="gnome-offer-title"
-              initial={{ scale: 0.9, y: 20, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md overflow-hidden rounded-3xl border border-ember/30 bg-char p-7 text-center text-cream shadow-2xl"
-            >
-              <div aria-hidden="true" className="absolute inset-x-0 -top-32 h-72 bg-[radial-gradient(45%_45%_at_50%_50%,rgba(255,106,31,.32),transparent_100%)]" />
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close"
-                className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/15 text-lg hover:border-copper"
-              >
-                ×
-              </button>
-              <p className="relative text-xs font-bold uppercase tracking-[0.22em] text-copper-light">You found {gnomePromo.gnomeName} the fire gnome</p>
-              <h2 id="gnome-offer-title" className="relative mt-3 font-display text-4xl font-extrabold leading-tight">
-                <span className="text-ember-grad">{gnomePromo.percent}% off</span>
-                <br />
-                your next service
-              </h2>
-              <div className="relative mx-auto mt-6 flex w-fit items-center gap-3 rounded-2xl border-2 border-dashed border-ember/60 bg-ink px-5 py-3">
-                <span className="font-display text-3xl font-extrabold tracking-[0.12em] text-flame">{gnomePromo.code}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    claim();
-                    navigator.clipboard?.writeText(gnomePromo.code).then(() => setCopied(true), () => {});
-                    setTimeout(() => setCopied(false), 1800);
-                  }}
-                  className="rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold hover:border-copper"
-                >
-                  {copied ? "Copied" : "Copy"}
-                </button>
-              </div>
-              <p className="relative mt-4 text-sm leading-relaxed text-stone-light">{gnomePromo.terms}</p>
-              <Link
-                href={`/contact?promo=${gnomePromo.code}&service=chimney-sweep#estimate`}
-                onClick={() => {
-                  claim();
-                  setOpen(false);
-                  setShown(false);
-                }}
-                className="btn-primary relative mt-6 w-full justify-center"
-              >
-                Book a service with my 10% off →
-              </Link>
-              <button type="button" onClick={dismiss} className="relative mt-3 text-sm font-semibold text-stone hover:text-cream">
-                Maybe later
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }

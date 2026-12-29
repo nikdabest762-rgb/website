@@ -11,7 +11,7 @@ import { RoundedBox } from "@react-three/drei";
 import { useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
-import { Flame } from "../mascot/Cinder";
+import { Flame } from "../visuals/Flame3D";
 
 // ----------------------------------------------------------------- textures --
 

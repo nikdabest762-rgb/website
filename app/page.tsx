@@ -158,17 +158,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MEET SPIKEY */}
-      <section aria-labelledby="spikey-h" className="relative isolate overflow-hidden py-24">
+      {/* MEET GILLY */}
+      <section aria-labelledby="gilly-h" className="relative isolate overflow-hidden py-24">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_50%_55%,rgba(255,106,31,.14),transparent_70%)]" />
         <div className="container-x flex flex-col items-center text-center">
           <Reveal className="flex flex-col items-center">
-            <p className="eyebrow">Meet {site.mascot.name}</p>
-            <h2 id="spikey-h" className="h-section mt-5">Hot-headed. Always cool.</h2>
-            <p className="mt-4 max-w-lg text-stone-light">Say hi to Spikey, our flaming, dancing cactus in shades. He plays with fire so you don&apos;t have to. Water him, turn up the heat, give him a hat or get him dancing.</p>
+            <p className="eyebrow">Meet {site.mascot.fullName}</p>
+            <h2 id="gilly-h" className="h-section mt-5">The fastest claws in Arizona.</h2>
+            <p className="mt-4 max-w-lg text-stone-light">Our shop mascot is a gunslinging Gila monster who never strays far from a good fire. Set up the cans and let him draw, stoke the campfire or get him dancing.</p>
           </Reveal>
           <div className="relative mt-6 h-[560px] w-full max-w-[640px] sm:h-[640px]">
-            <div aria-hidden="true" className="absolute bottom-[22%] left-1/2 h-24 w-[60%] -translate-x-1/2 rounded-[50%] bg-ember/25 blur-3xl" />
+            <div aria-hidden="true" className="absolute bottom-[22%] left-1/2 h-24 w-[60%] -translate-x-1/2 rounded-[50%] bg-ember/15 blur-3xl" />
             <LazyMascot className="h-full w-full" />
           </div>
         </div>
