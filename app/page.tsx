@@ -5,7 +5,6 @@ import { hhtBrands } from "@/lib/brands";
 import { reviews } from "@/lib/reviews";
 import { locations, otherCommunities } from "@/lib/locations";
 import { defaultProcess, type Faq as FaqT } from "@/lib/services";
-import LazyMascot from "@/components/mascot/LazyMascot";
 import LazyFireplace from "@/components/fireplace/LazyFireplace";
 import { fireplaceParts } from "@/lib/fireplaceParts";
 import Embers from "@/components/visuals/Embers";
@@ -224,24 +223,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MEET GILLY */}
-      <section aria-labelledby="gilly-h" className="relative isolate overflow-hidden py-24">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_50%_55%,rgba(255,106,31,.14),transparent_70%)]" />
-        <div className="container-x flex flex-col items-center text-center">
-          <Reveal className="flex flex-col items-center">
-            <p className="eyebrow">Meet {site.mascot.fullName}</p>
-            <h2 id="gilly-h" className="h-section mt-5">The fastest claws in Arizona.</h2>
-            <p className="mt-4 max-w-lg text-stone-light">Our shop mascot is a gunslinging Gila monster who never strays far from a good fire. Set up the cans and let him draw, stoke the campfire or get him dancing.</p>
-          </Reveal>
-          <div className="relative mt-6 h-[560px] w-full max-w-[640px] sm:h-[640px]">
-            <div aria-hidden="true" className="absolute bottom-[22%] left-1/2 h-24 w-[60%] -translate-x-1/2 rounded-[50%] bg-ember/15 blur-3xl" />
-            <LazyMascot className="h-full w-full" />
-          </div>
-        </div>
-      </section>
-
       {/* DESERT CAMPFIRE */}
-      <section aria-labelledby="campfire-h" className="border-t border-white/[0.05] py-24">
+      <section aria-labelledby="campfire-h" className="py-24">
         <div className="container-x">
           <Reveal className="max-w-2xl">
             <p className="eyebrow">Fire pit night</p>

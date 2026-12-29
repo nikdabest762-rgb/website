@@ -56,7 +56,7 @@ app/                     routes (one folder per page)
   api/lead/route.ts      form endpoint
   sitemap.ts, robots.ts  SEO
 components/
-  mascot/                Gilly the Kid, the 3D Gila monster (component: Gilly.tsx) (React Three Fiber)
+  mascot/                Gilly the Kid, the 3D Gila monster (component: Gilly.tsx) (React Three Fiber). Not shown on the site since 2026-12-29; kept so it can come back
   fireplace/             interactive 3D "how your fireplace works" explorer on the home page
   gnome/                 Obbie the fire gnome and his offer
   visuals/               illustrated fireplace, chimney, sun tunnel and window scenes, WebGL flame shader
