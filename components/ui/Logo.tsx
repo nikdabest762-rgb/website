@@ -47,7 +47,7 @@ export default function Logo({ variant, className = "" }: { variant: "header" | 
     <Link href="/" className={`inline-block shrink-0 ${className}`} aria-label="Upper Edgee, home">
       {/* SVGs gain nothing from next/image, so these are plain images. */}
       {variant === "header" ? (
-        <img src="/brand/upper-edgee-website-header-logo.svg" alt="" width={892} height={312} className="h-11 w-auto max-w-none lg:h-14" />
+        <img src="/brand/upper-edgee-website-logo.svg" alt="" width={892} height={350} className="h-[49px] w-auto max-w-none lg:h-[63px]" />
       ) : (
         <img src="/brand/upper-edgee-property-services-logo.svg" alt="" width={892} height={350} loading="lazy" className="h-auto w-[280px] max-w-none" />
       )}
