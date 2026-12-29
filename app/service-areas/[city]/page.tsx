@@ -4,6 +4,7 @@ import { locations, getLocation } from "@/lib/locations";
 import { pageMeta } from "@/lib/meta";
 import { serviceSchema } from "@/lib/schema";
 import PageHero from "@/components/sections/PageHero";
+import LazyFireplace from "@/components/fireplace/LazyFireplace";
 import ServiceCards from "@/components/sections/ServiceCards";
 import Reveal from "@/components/ui/Reveal";
 import EstimateButton from "@/components/ui/EstimateButton";
@@ -30,7 +31,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         eyebrow={`${l.name} · ${l.county}`}
         title={l.h1}
         intro={l.intro}
-        visual={l.slug === "sedona-az" ? "linear" : l.slug === "flagstaff-az" ? "stove" : l.slug === "prescott-valley-az" ? "insert" : "stone"}
+        aside={<LazyFireplace className="h-[620px] w-full min-w-0 sm:h-[640px]" />}
         crumbs={[{ name: "Service Areas", href: "/service-areas" }, { name: l.name, href: `/service-areas/${l.slug}` }]}
         actions={<><EstimateButton label="Book a service today" /><CallButton /></>}
       />
