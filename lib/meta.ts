@@ -5,7 +5,7 @@ export function pageMeta({ title, description, path, image }: { title: string; d
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path, images: [{ url: image ?? "/og-logo-no-outline.jpg", width: 1200, height: 630 }] },
+    openGraph: { title, description, url: path, images: [{ url: image ?? "/og-logo-volcanic.jpg", width: 1200, height: 630 }] },
     twitter: { title, description },
   };
 }
