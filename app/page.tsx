@@ -140,52 +140,6 @@ export default function Home() {
         <ServiceMenu className="mt-10" />
       </section>
 
-      {/* CHIMNEY DRAFT DEMO */}
-      <section className="relative overflow-hidden border-y border-white/[0.05] bg-coal/60 py-28">
-        <div className="container-x">
-          <Reveal className="max-w-3xl">
-            <p className="eyebrow">How a chimney drafts</p>
-            <h2 className="h-section mt-5">Smoke in the room? Your chimney needs a sweep.</h2>
-            <p className="mt-6 text-[17px] leading-relaxed text-stone-light">
-              A clean chimney pulls smoke up and out. That pull is called draft. Creosote and debris choke the flue, the draft goes weak, and smoke spills back into your home. Creosote is also what fuels chimney fires.
-            </p>
-          </Reveal>
-          <DraftDemo className="mt-12" />
-          <div className="mt-10 flex flex-wrap gap-3">
-            <EstimateButton label="Book a chimney sweep" service="chimney-sweep" />
-            <Link href="/chimney-sweep" className="btn-ghost">About our chimney sweeps</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* MEET GILLY */}
-      <section aria-labelledby="gilly-h" className="relative isolate overflow-hidden py-24">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_50%_55%,rgba(255,106,31,.14),transparent_70%)]" />
-        <div className="container-x flex flex-col items-center text-center">
-          <Reveal className="flex flex-col items-center">
-            <p className="eyebrow">Meet {site.mascot.fullName}</p>
-            <h2 id="gilly-h" className="h-section mt-5">The fastest claws in Arizona.</h2>
-            <p className="mt-4 max-w-lg text-stone-light">Our shop mascot is a gunslinging Gila monster who never strays far from a good fire. Set up the cans and let him draw, stoke the campfire or get him dancing.</p>
-          </Reveal>
-          <div className="relative mt-6 h-[560px] w-full max-w-[640px] sm:h-[640px]">
-            <div aria-hidden="true" className="absolute bottom-[22%] left-1/2 h-24 w-[60%] -translate-x-1/2 rounded-[50%] bg-ember/15 blur-3xl" />
-            <LazyMascot className="h-full w-full" />
-          </div>
-        </div>
-      </section>
-
-      {/* DESERT CAMPFIRE */}
-      <section aria-labelledby="campfire-h" className="border-t border-white/[0.05] py-24">
-        <div className="container-x">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow">Fire pit night</p>
-            <h2 id="campfire-h" className="h-section mt-5">Light it up and the whole desert comes to hang out.</h2>
-            <p className="mt-4 text-stone-light">Tap to light the fire pit and see who pulls up a seat. Want one of your own? We install <Link href="/outdoor-fireplaces-firepits" className="text-copper-light underline underline-offset-2">outdoor fireplaces and fire pits</Link> too.</p>
-          </Reveal>
-          <DesertCampfire className="mt-10" />
-        </div>
-      </section>
-
       {/* PROJECTS */}
       <section className="border-y border-white/[0.05] bg-coal/60 py-28">
         <div className="container-x">
@@ -208,6 +162,24 @@ export default function Home() {
       {/* PROCESS */}
       <section className="container-x py-28">
         <Process steps={defaultProcess} title="Easy from start to finish." />
+      </section>
+
+      {/* CHIMNEY DRAFT DEMO */}
+      <section className="relative overflow-hidden border-y border-white/[0.05] bg-coal/60 py-28">
+        <div className="container-x">
+          <Reveal className="max-w-3xl">
+            <p className="eyebrow">How a chimney drafts</p>
+            <h2 className="h-section mt-5">Smoke in the room? Your chimney needs a sweep.</h2>
+            <p className="mt-6 text-[17px] leading-relaxed text-stone-light">
+              A clean chimney pulls smoke up and out. That pull is called draft. Creosote and debris choke the flue, the draft goes weak, and smoke spills back into your home. Creosote is also what fuels chimney fires.
+            </p>
+          </Reveal>
+          <DraftDemo className="mt-12" />
+          <div className="mt-10 flex flex-wrap gap-3">
+            <EstimateButton label="Book a chimney sweep" service="chimney-sweep" />
+            <Link href="/chimney-sweep" className="btn-ghost">About our chimney sweeps</Link>
+          </div>
+        </div>
       </section>
 
       {/* WHY + REVIEWS */}
@@ -249,6 +221,34 @@ export default function Home() {
         </div>
         <div className="container-x">
           <ReviewSlideshow reviews={reviews} className="mt-14" />
+        </div>
+      </section>
+
+      {/* MEET GILLY */}
+      <section aria-labelledby="gilly-h" className="relative isolate overflow-hidden py-24">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50%_55%_at_50%_55%,rgba(255,106,31,.14),transparent_70%)]" />
+        <div className="container-x flex flex-col items-center text-center">
+          <Reveal className="flex flex-col items-center">
+            <p className="eyebrow">Meet {site.mascot.fullName}</p>
+            <h2 id="gilly-h" className="h-section mt-5">The fastest claws in Arizona.</h2>
+            <p className="mt-4 max-w-lg text-stone-light">Our shop mascot is a gunslinging Gila monster who never strays far from a good fire. Set up the cans and let him draw, stoke the campfire or get him dancing.</p>
+          </Reveal>
+          <div className="relative mt-6 h-[560px] w-full max-w-[640px] sm:h-[640px]">
+            <div aria-hidden="true" className="absolute bottom-[22%] left-1/2 h-24 w-[60%] -translate-x-1/2 rounded-[50%] bg-ember/15 blur-3xl" />
+            <LazyMascot className="h-full w-full" />
+          </div>
+        </div>
+      </section>
+
+      {/* DESERT CAMPFIRE */}
+      <section aria-labelledby="campfire-h" className="border-t border-white/[0.05] py-24">
+        <div className="container-x">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">Fire pit night</p>
+            <h2 id="campfire-h" className="h-section mt-5">Light it up and the whole desert comes to hang out.</h2>
+            <p className="mt-4 text-stone-light">Tap to light the fire pit and see who pulls up a seat. Want one of your own? We install <Link href="/outdoor-fireplaces-firepits" className="text-copper-light underline underline-offset-2">outdoor fireplaces and fire pits</Link> too.</p>
+          </Reveal>
+          <DesertCampfire className="mt-10" />
         </div>
       </section>
 
