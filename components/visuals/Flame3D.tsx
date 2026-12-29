@@ -10,8 +10,10 @@ export const FLAME_VERT = /* glsl */ `
 varying vec2 vUv;
 void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
 
+// highp matters: phones run mediump at half precision, which breaks the noise and hides the flames.
+// Keep smoothstep limits low to high too: reversed limits are undefined in GLSL.
 export const FLAME_FRAG = /* glsl */ `
-precision mediump float;
+precision highp float;
 varying vec2 vUv;
 uniform float uTime; uniform float uI; uniform float uSeed; uniform float uHot;
 float h21(vec2 p){ p = fract(p*vec2(233.34,851.73)); p += dot(p,p+23.45); return fract(p.x*p.y); }
@@ -30,14 +32,14 @@ void main(){
   float f = 1. - d / max(width, .001);
   f *= 1. - pow(clamp(y, 0., 1.), 1.6);
   f += (n2 - .5) * .55 * y;
-  f = clamp(f * 1.7, 0., 1.) * smoothstep(mix(.5, .22, y), mix(.38, .08, y), d) * smoothstep(1., .8, uv.y);
+  f = clamp(f * 1.7, 0., 1.) * (1. - smoothstep(mix(.38, .08, y), mix(.5, .22, y), d)) * (1. - smoothstep(.8, 1., uv.y));
   vec3 c = mix(vec3(.6,.06,.0), vec3(1.,.36,.05), smoothstep(.0,.35,f));
   c = mix(c, vec3(1.,.7,.2), smoothstep(.35,.7,f));
   c = mix(c, vec3(1.,.96,.8), smoothstep(.82,1.,f));
   // max heat: a blue-white core climbing up from the base
   vec3 b = mix(vec3(.1,.22,1.), vec3(.35,.65,1.), smoothstep(.0,.5,f));
   b = mix(b, vec3(.92,.97,1.), smoothstep(.7,1.,f));
-  float bh = uHot * smoothstep(.2 + .6*uHot, .0, y);
+  float bh = uHot * (1. - smoothstep(.0, .2 + .6*uHot, y));
   c = mix(c, b, clamp(bh, 0., 1.));
   float a = smoothstep(.04, .45, f) * smoothstep(0., .12, uI);
   gl_FragColor = vec4(c * a * 1.15, a);
@@ -122,6 +124,6 @@ export function pointsMaterial(color: string, size: number, additive: boolean) {
     blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     uniforms: { uC: { value: new THREE.Color(color) } },
     vertexShader: `attribute float alpha; varying float vA; void main(){ vA = alpha; vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = ${size.toFixed(1)} / -mv.z; gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 uC; varying float vA; void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,.0,d)*vA; gl_FragColor = vec4(uC*${additive ? "a*1.4" : "1."}, a); }`,
+    fragmentShader: `uniform vec3 uC; varying float vA; void main(){ float d = length(gl_PointCoord-.5); float a = (1. - smoothstep(.0,.5,d))*vA; gl_FragColor = vec4(uC*${additive ? "a*1.4" : "1."}, a); }`,
   });
 }
