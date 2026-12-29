@@ -1,14 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { gnomePromo } from "@/lib/promo";
 import { serviceNav } from "@/lib/site";
 import CssFlame from "../visuals/CssFlame";
+import type { ChatMessage } from "./ObbieChat";
 
 const GnomeScene = dynamic(() => import("./GnomeScene"), { ssr: false });
+const ObbieChat = dynamic(() => import("./ObbieChat"), { ssr: false });
 
 const TIME_KEY = "ue-gnome-seconds";
 const DISMISS_KEY = "ue-gnome-dismissed";
@@ -43,8 +45,9 @@ function write(store: Storage | undefined, key: string, v: string) {
 /**
  * A 3D fire lawn gnome who pops up in a one-second blaze after a while on the site
  * (time adds up across pages) and stays in the right corner, clear of the
- * left-aligned buttons and the music switch. One tap adds his 10% off to a
- * service request and opens it. Add ?gnome=now to any URL to see him right away.
+ * left-aligned buttons and the music switch. One tap saves his 10% off for the
+ * visitor's service request and opens his chat, where they can ask questions, call,
+ * or open the request. Add ?gnome=now to any URL to see him right away.
  * He never appears on the contact page, so he can't get in the way of the quote form,
  * and only his own outline takes taps, so the page around him still works.
  */
@@ -53,26 +56,27 @@ export default function FireGnome() {
   const [shown, setShown] = useState(false);
   const [bubble, setBubble] = useState(true);
   const [burst, setBurst] = useState(false);
-  const router = useRouter();
+  const [chat, setChat] = useState(false);
+  // kept here so the conversation survives moving to another page
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const button = useRef<HTMLButtonElement>(null);
   const path = usePathname();
   const onQuotePage = path === "/contact";
   const hop = useRef(0);
   const hover = useRef(false);
-  const leaving = useRef(false);
 
   useEffect(() => {
     if (onQuotePage) {
       setShown(false);
       setBurst(false);
       setMounted(false);
-      leaving.current = false;
+      setChat(false);
       return;
     }
     let popup: ReturnType<typeof setTimeout> | undefined;
-    const ls = typeof window !== "undefined" ? window.localStorage : undefined;
     const ss = typeof window !== "undefined" ? window.sessionStorage : undefined;
     const force = new URLSearchParams(window.location.search).get("gnome") === "now";
-    if (!force && (read(ls, gnomePromo.storageKey) || read(ss, DISMISS_KEY))) return;
+    if (!force && read(ss, DISMISS_KEY)) return;
 
     let calmDown: ReturnType<typeof setTimeout> | undefined;
     const stop = () => {
@@ -124,19 +128,33 @@ export default function FireGnome() {
     return () => clearTimeout(id);
   }, [shown]);
 
-  /** One tap: the discount goes on a service request and the request opens. */
+  /** One tap: the discount is saved for the request form, and the chat opens. */
   const tap = useCallback(() => {
-    if (leaving.current) return;
-    leaving.current = true;
     hop.current = 1;
     setBubble(false);
     write(window.localStorage, gnomePromo.storageKey, gnomePromo.code);
-    const service = serviceNav.find((s) => s.href === path)?.href.slice(1) ?? "chimney-sweep";
-    // a beat to see him flare up
-    setTimeout(() => router.push(`/contact?promo=${gnomePromo.code}&service=${service}#estimate`), 450);
-  }, [path, router]);
+    setChat((open) => !open);
+  }, []);
+
+  const requestHref = useCallback(
+    (asked?: string) => {
+      const service = asked ?? serviceNav.find((s) => s.href === path)?.href.slice(1) ?? "chimney-sweep";
+      return `/contact?promo=${gnomePromo.code}&service=${service}#estimate`;
+    },
+    [path],
+  );
+
+  const closeChat = useCallback(() => {
+    setChat(false);
+    button.current?.focus({ preventScroll: true });
+  }, []);
+
+  const flare = useCallback(() => {
+    hop.current = 1;
+  }, []);
 
   const dismiss = () => {
+    setChat(false);
     setShown(false);
     setBubble(false);
     write(window.sessionStorage, DISMISS_KEY, "1");
@@ -158,7 +176,9 @@ export default function FireGnome() {
           </div>
         </div>
       )}
-      <div className="pointer-events-none fixed bottom-[88px] right-1 z-[60] flex flex-row-reverse items-end lg:bottom-3 lg:right-3">
+      {chat && <ObbieChat messages={messages} setMessages={setMessages} onClose={closeChat} onAnswer={flare} requestHref={requestHref} />}
+      {/* on phones the chat takes his spot while it's open */}
+      <div className={`${chat ? "max-lg:invisible" : ""} pointer-events-none fixed bottom-[88px] right-1 z-[60] flex flex-row-reverse items-end lg:bottom-3 lg:right-3`}>
         {/* full size while he's talking, smaller once he settles in */}
         <div className={`relative origin-bottom-right transition-transform duration-500 ${bubble ? "" : "scale-[.72]"} h-[150px] w-[118px] sm:h-[270px] sm:w-[210px]`}>
           <Quiet>
@@ -166,11 +186,13 @@ export default function FireGnome() {
             {shown && (
               <>
                 <button
+                  ref={button}
                   type="button"
                   onClick={tap}
+                  aria-expanded={chat}
                   onPointerEnter={() => (hover.current = true)}
                   onPointerLeave={() => (hover.current = false)}
-                  aria-label={`Add ${gnomePromo.gnomeName}'s ${gnomePromo.percent}% off to a service request`}
+                  aria-label={`Ask ${gnomePromo.gnomeName} a question and save ${gnomePromo.percent}% off a service request`}
                   className="pointer-events-auto absolute bottom-[4%] left-[22%] h-[74%] w-[56%] rounded-[40%]"
                 />
                 <button
@@ -196,7 +218,7 @@ export default function FireGnome() {
               transition={{ delay: 1.1, duration: 0.3 }}
               className="pointer-events-auto relative mb-[84px] max-w-[190px] rounded-2xl border border-white/10 bg-ink/90 px-3.5 py-2.5 text-left text-sm font-semibold text-cream shadow-xl backdrop-blur sm:mb-[160px]"
             >
-              Hey, I&apos;m {gnomePromo.gnomeName}! Tap me and I&apos;ll add <span className="text-flame">{gnomePromo.percent}% off</span> to your service request 🔥
+              Hey, I&apos;m {gnomePromo.gnomeName}! Got a question? Tap me and I&apos;ll save you <span className="text-flame">{gnomePromo.percent}% off</span> too 🔥
             </motion.button>
           )}
         </AnimatePresence>
