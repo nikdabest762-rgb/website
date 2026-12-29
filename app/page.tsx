@@ -76,7 +76,9 @@ export default function Home() {
             </div>
             <CallButton className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-stone-light transition hover:text-flame" />
           </Reveal>
-          <LazyFireplace className="mt-10 h-[620px] w-full max-w-6xl text-left sm:h-[640px] lg:h-[680px]" />
+          <div id="inside-a-gas-fireplace" className="mt-10 w-full max-w-6xl scroll-mt-24">
+            <LazyFireplace className="h-[620px] w-full text-left sm:h-[640px] lg:h-[680px]" />
+          </div>
           <details className="group mt-4 w-full max-w-6xl text-left">
             <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-stone-light transition hover:border-copper hover:text-cream">
               How your fireplace works, part by part

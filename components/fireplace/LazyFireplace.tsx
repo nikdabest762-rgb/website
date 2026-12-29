@@ -23,7 +23,11 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
-const FireplaceExplorer = dynamic(() => import("./FireplaceExplorer"), { ssr: false, loading: Fallback });
+// Try once more if the download drops (weak phone signal) before settling for the flat picture.
+const load = () =>
+  import("./FireplaceExplorer").catch(() => new Promise((r) => setTimeout(r, 1500)).then(() => import("./FireplaceExplorer")));
+
+const FireplaceExplorer = dynamic(load, { ssr: false, loading: Fallback });
 
 export default function LazyFireplace({ className = "" }: { className?: string }) {
   return (
