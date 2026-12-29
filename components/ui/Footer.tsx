@@ -10,7 +10,7 @@ export default function Footer() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-ember/10 blur-3xl" />
       <div className="container-x relative grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
         <div>
-          <Logo />
+          <Logo variant="footer" />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-stone-light">
             Chimney sweeps, fireplace service and repair, sun tunnels, windows and doors across Arizona. Based in Chino Valley. Warmth and light, done right.
           </p>

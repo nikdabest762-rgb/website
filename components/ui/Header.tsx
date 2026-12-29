@@ -71,7 +71,7 @@ export default function Header() {
         Skip to content
       </a>
       <div className="container-x flex h-[76px] items-center justify-between gap-6">
-        <Logo />
+        <Logo variant="header" />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           <div ref={menuRef} className="flex items-center gap-1">
