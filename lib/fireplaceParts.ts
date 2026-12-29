@@ -1,6 +1,6 @@
 /**
  * Parts of a direct-vent gas fireplace, explained for homeowners.
- * Used by the interactive 3D fireplace on the home page.
+ * Used by the interactive 3D fireplace on the home page and the city pages.
  * General information only: models differ, so always follow the
  * manufacturer's manual and have a qualified technician do gas work.
  */
