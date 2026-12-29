@@ -7,6 +7,9 @@
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
+let tune: AudioBuffer | null = null;
+let tuneWanted = false;
+let tuneSrc: AudioBufferSourceNode | null = null;
 let loop: ReturnType<typeof setInterval> | null = null;
 
 function ac() {
@@ -90,6 +93,40 @@ export const sfx = {
   },
   pop() {
     tone(520, 0.12, "sine", 0.12, 0, 900);
+  },
+  /**
+   * Gilly's jingle, an original tune (scripts/make-jingle.mts). Loaded on the first tap.
+   * The campfire music dips while it plays (see AmbientAudio).
+   */
+  async jingle() {
+    const c = ac();
+    if (tuneWanted || loop) return;
+    tuneWanted = true;
+    try {
+      tune ??= await c.decodeAudioData(await (await fetch("/audio/gilly-jingle.mp3")).arrayBuffer());
+    } catch {
+      tuneWanted = false;
+    }
+    if (!tune || !tuneWanted) return;
+    const src = c.createBufferSource();
+    src.buffer = tune;
+    src.connect(master!);
+    src.onended = () => {
+      if (tuneSrc === src) {
+        tuneSrc = null;
+        tuneWanted = false;
+      }
+    };
+    src.start();
+    tuneSrc = src;
+    window.dispatchEvent(new CustomEvent("ue-music-dip", { detail: tune.duration }));
+  },
+  stopJingle() {
+    tuneWanted = false;
+    if (!tuneSrc) return;
+    tuneSrc.stop();
+    tuneSrc = null;
+    window.dispatchEvent(new CustomEvent("ue-music-dip", { detail: 0 }));
   },
   /** A simple desert-rock loop at 120 bpm: kick, hats, bass and a twangy lick. */
   startDance() {
