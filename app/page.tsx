@@ -65,7 +65,7 @@ export default function Home() {
           <Reveal className="relative z-10 flex flex-col items-center">
             <p className="eyebrow">Chimney sweeps · fireplace service · installation</p>
             <h1 className="h-display mt-5 max-w-5xl text-[2.6rem] sm:text-6xl xl:text-[4.6rem]">
-              Chimney sweeps &amp; fireplace service, <em className="text-ember-grad not-italic">done right.</em>
+              Chimney sweeps, fireplace installs <em className="text-ember-grad not-italic">done right.</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-light">
               Chimney cleaning, chimney inspections, fireplace and gas fireplace repair, stove service, and fireplace, insert and stove installation from Chino Valley to Prescott, Flagstaff, Sedona and all of Arizona. Fair prices. Quality work. No surprises.
