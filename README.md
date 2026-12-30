@@ -19,6 +19,7 @@ npm run build && npm start   # production build
 - **Saunas** (brands, models, woods, extras, FAQs for /saunas, /saunas/custom and /saunas/stoves): `lib/saunas.ts`
 - **City pages** (Prescott, Prescott Valley, Chino Valley, Dewey-Humboldt, Flagstaff, Sedona): `lib/locations.ts`
 - **Home page**: `app/page.tsx`
+- **Stove and grill showcase** (products): `lib/showcase.ts`
 - **Obbie the fire gnome's offer**: `lib/promo.ts`
 - **Obbie's answers**: `lib/obbie/answers.ts` (built in and free; questions are answered in the visitor's browser)
 - **Project photos**: `public/photos/`

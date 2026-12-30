@@ -76,6 +76,7 @@ export const installNav: NavItem[] = [
   { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits", description: "Patios, courtyards & fire features" },
   { label: "Sun Tunnels", href: "/sun-tunnels", description: "VELUX daylight for dark rooms" },
   { label: "Windows & Doors", href: "/windows-doors", description: "Replacement windows & door installs" },
+  { label: "Stove & Grill Showcase", href: "/showcase", description: "Unique stoves, grills & saunas" },
 ];
 
 export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();
