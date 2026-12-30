@@ -89,7 +89,7 @@ export default function ShowcaseSlideshow({ slides, groups }: { slides: Showcase
           {shown.map((p, i) => (
             <li key={p.id} inert={i !== index} className="grid min-w-0 shrink-0 basis-full snap-start lg:grid-cols-[1.25fr_1fr]">
               <div className="relative" data-product={p.id}>
-                <Picture p={p} prefix="slide" className="block aspect-[4/3] h-full w-full lg:aspect-auto lg:min-h-[500px]" />
+                <Picture p={p} prefix="slide" className="block aspect-[4/3] w-full lg:aspect-auto lg:h-[520px]" />
                 {p.hold && <p className="absolute left-4 top-4 rounded-full bg-ink/90 px-3 py-1.5 text-xs font-semibold text-flame">Draft only: needs EPA paperwork</p>}
               </div>
               <div className="flex flex-col p-6 sm:p-9 lg:justify-center lg:p-11">
