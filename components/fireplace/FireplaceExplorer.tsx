@@ -208,7 +208,8 @@ export default function FireplaceExplorer({ className = "" }: { className?: stri
               <span className="font-semibold text-copper-light">Tip: </span>
               {part.tip}
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            {/* phones: everything on the left, because Obbie stands in the right corner */}
+            <div className={`mt-5 flex gap-3 ${compact ? "flex-col items-start" : "flex-wrap items-center justify-between"}`}>
               <Link href={part.link.href} className="text-sm font-semibold text-flame underline-offset-4 hover:underline">
                 {part.link.label} →
               </Link>
