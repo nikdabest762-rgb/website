@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1, "weekly"),
     ...services.map((s) => entry(`/${s.slug}`, s.formVariant === "service" ? 0.9 : 0.7)),
+    ...["/saunas", "/saunas/custom", "/saunas/stoves"].map((p) => entry(p, 0.7)),
     entry("/service-areas", 0.7),
     ...locations.map((l) => entry(`/service-areas/${l.slug}`, l.slug === "prescott-az" ? 0.9 : 0.8)),
     entry("/about", 0.5),
