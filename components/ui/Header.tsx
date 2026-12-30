@@ -25,6 +25,8 @@ export default function Header() {
   const [menu, setMenu] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  // Menu that hovering just opened. The click or tap that follows must not close it again.
+  const hoverOpened = useRef<string | null>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -85,8 +87,15 @@ export default function Header() {
                     type="button"
                     aria-expanded={open}
                     aria-controls={`${m.id}-menu`}
-                    onClick={() => setMenu(open ? null : m.id)}
-                    onMouseEnter={() => setMenu(m.id)}
+                    onClick={() => {
+                      const keepOpen = hoverOpened.current === m.id;
+                      hoverOpened.current = null;
+                      setMenu(open && !keepOpen ? null : m.id);
+                    }}
+                    onMouseEnter={() => {
+                      if (!open) hoverOpened.current = m.id;
+                      setMenu(m.id);
+                    }}
                     className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium transition hover:text-flame xl:px-4 ${active ? "text-flame" : "text-cream/90"}`}
                   >
                     {m.label}
