@@ -25,6 +25,9 @@ const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
   "outdoor-fireplaces-firepits": "Outdoor fireplace or fire pit",
   "sun-tunnels": "Sun tunnel",
   "windows-doors": "Windows or doors",
+  saunas: "Sauna or custom sauna",
+  "custom-saunas": "Sauna or custom sauna",
+  "sauna-stoves": "Sauna stove or heater",
 };
 const serviceToFuel: Record<string, (typeof fuelTypes)[number]> = {
   "chimney-sweep": "Wood",
@@ -82,6 +85,8 @@ export default function LeadForm({
   const [message, setMessage] = useState("");
   const [prefill, setPrefill] = useState<{ project?: string; fuel?: string; brand?: string }>({});
   const [promo, setPromo] = useState("");
+  /** Product the visitor tapped "Inquire" on in the showcase. */
+  const [product, setProduct] = useState("");
   const doneRef = useRef<HTMLDivElement>(null);
 
   // The form is much taller than the thank-you message, so without this the page
@@ -98,7 +103,9 @@ export default function LeadForm({
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const svc = p.get("service") ?? service ?? "";
-    setPrefill({ project: serviceToProject[svc], fuel: serviceToFuel[svc], brand: p.get("brand") ?? undefined });
+    const asked = p.get("product")?.trim().slice(0, 100) ?? "";
+    setProduct(asked);
+    setPrefill({ project: serviceToProject[svc] ?? (asked ? "Not sure yet" : undefined), fuel: serviceToFuel[svc], brand: p.get("brand") ?? undefined });
     let code = p.get("promo")?.toUpperCase().slice(0, 40) ?? "";
     try {
       if (code === gnomePromo.code) localStorage.setItem(gnomePromo.storageKey, code);
@@ -171,7 +178,7 @@ export default function LeadForm({
       const nf = new URLSearchParams({
         "form-name": "estimate",
         "bot-field": v("website"),
-        subject: quoteSubject(v("projectType") || v("appliance"), v("city")),
+        subject: quoteSubject(v("projectType") || v("appliance"), v("city"), v("brand")),
         name: v("name"),
         phone: v("phone"),
         email: v("email"),
@@ -243,6 +250,17 @@ export default function LeadForm({
             <span className="font-bold text-flame">{promo}</span> applied: {gnomePromo.percent}% off your service. It&apos;s sent with your request. <span className="text-stone-light">{gnomePromo.terms}</span>
           </p>
           <input type="hidden" name="promo" value={promo} />
+        </div>
+      )}
+
+      {product && kind === "estimate" && (
+        <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-copper/50 bg-white/[0.04] px-5 py-4">
+          <p>
+            <span className="block text-sm text-stone-light">You&apos;re asking about</span>
+            <span className="block font-display text-xl font-bold text-cream">{product}</span>
+          </p>
+          <button type="button" onClick={() => setProduct("")} className="min-h-11 shrink-0 text-sm font-semibold text-stone-light underline underline-offset-4 transition hover:text-flame">Remove</button>
+          <input type="hidden" name="brand" value={product} />
         </div>
       )}
 
@@ -324,9 +342,11 @@ export default function LeadForm({
                   {timelines.map((p) => <option key={p}>{p}</option>)}
                 </select>
               </Field>
-              <Field uid={uid} errors={errors} name="brand" label="Brand or model (optional)">
-                <input {...inputProps("brand")} key={prefill.brand ?? "none"} defaultValue={prefill.brand ?? ""} placeholder="If you know it" />
-              </Field>
+              {!product && (
+                <Field uid={uid} errors={errors} name="brand" label="Brand or model (optional)">
+                  <input {...inputProps("brand")} key={prefill.brand ?? "none"} defaultValue={prefill.brand ?? ""} placeholder="If you know it" />
+                </Field>
+              )}
             </>
           )}
 

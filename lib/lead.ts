@@ -19,6 +19,8 @@ export const projectTypes = [
   "Outdoor fireplace or fire pit",
   "Sun tunnel",
   "Windows or doors",
+  "Sauna or custom sauna",
+  "Sauna stove or heater",
   "Not sure yet",
 ] as const;
 
@@ -87,7 +89,7 @@ export const leadSchema = z.discriminatedUnion("kind", [
 
 export type Lead = z.infer<typeof leadSchema>;
 /** Email subject line, so each lead shows what kind of quote it is. */
-export const quoteSubject = (type: string, city: string) =>
-  `Quote request: ${type || "General"}${city ? ` (${city})` : ""}`;
+export const quoteSubject = (type: string, city: string, product?: string) =>
+  `Quote request: ${product ? `${product}, ` : ""}${type || "General"}${city ? ` (${city})` : ""}`;
 
 export const MIN_FILL_MS = 2500;

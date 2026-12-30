@@ -16,6 +16,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/estimate", destination: "/contact", permanent: false },
+      // "Learn more" links in the 3D fireplace part descriptions (lib/fireplaceParts.ts) use this address
+      { source: "/fireplace-service-repair", destination: "/fireplace-repair", permanent: true },
       // pages from the previous upperedgee.com site
       { source: "/thanks", destination: "/contact", permanent: true },
       { source: "/terms", destination: "/privacy", permanent: false },

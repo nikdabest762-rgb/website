@@ -9,6 +9,7 @@ import { CozyToggle } from "../mood/CozyMood";
 import { serviceNav, installNav, site, type NavItem } from "@/lib/site";
 
 const primary = [
+  { label: "Showcase", href: "/showcase" },
   { label: "Service Areas", href: "/service-areas" },
   { label: "About", href: "/about" },
 ];
@@ -24,6 +25,8 @@ export default function Header() {
   const [menu, setMenu] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  // Menu that hovering just opened. The click or tap that follows must not close it again.
+  const hoverOpened = useRef<string | null>(null);
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -84,9 +87,16 @@ export default function Header() {
                     type="button"
                     aria-expanded={open}
                     aria-controls={`${m.id}-menu`}
-                    onClick={() => setMenu(open ? null : m.id)}
-                    onMouseEnter={() => setMenu(m.id)}
-                    className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[13.5px] font-medium transition hover:text-flame ${active ? "text-flame" : "text-cream/90"}`}
+                    onClick={() => {
+                      const keepOpen = hoverOpened.current === m.id;
+                      hoverOpened.current = null;
+                      setMenu(open && !keepOpen ? null : m.id);
+                    }}
+                    onMouseEnter={() => {
+                      if (!open) hoverOpened.current = m.id;
+                      setMenu(m.id);
+                    }}
+                    className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium transition hover:text-flame xl:px-4 ${active ? "text-flame" : "text-cream/90"}`}
                   >
                     {m.label}
                     <svg viewBox="0 0 12 12" className={`h-3 w-3 transition ${open ? "rotate-180" : ""}`} aria-hidden="true">
@@ -111,8 +121,8 @@ export default function Header() {
                                 href={n.href}
                                 className={`block rounded-xl px-4 py-3 transition hover:bg-white/[0.05] ${isActive(n.href) ? "bg-white/[0.04]" : ""}`}
                               >
-                                <span className="block text-sm font-semibold text-cream">{n.label}</span>
-                                <span className="mt-0.5 block text-xs text-stone">{n.description}</span>
+                                <span className="block font-display text-lg font-bold leading-tight text-cream">{n.label}</span>
+                                {n.description && <span className="mt-0.5 block text-xs text-stone">{n.description}</span>}
                               </Link>
                             </li>
                           ))}
@@ -135,7 +145,7 @@ export default function Header() {
               key={n.href}
               href={n.href}
               aria-current={isActive(n.href) ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-[13.5px] font-medium transition hover:text-flame ${isActive(n.href) ? "text-flame" : "text-cream/90"}`}
+              className={`whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium transition hover:text-flame xl:px-4 ${isActive(n.href) ? "text-flame" : "text-cream/90"}`}
             >
               {n.label}
             </Link>
@@ -149,7 +159,7 @@ export default function Header() {
               {site.phone.display}
             </a>
           )}
-          <Link href="/contact#estimate" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+          <Link href="/contact#estimate" className="btn-primary hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
             Book a Service
           </Link>
           <button
@@ -181,27 +191,42 @@ export default function Header() {
             className="overflow-y-auto border-t border-white/5 bg-ink lg:hidden"
           >
             <div className="container-x py-6">
-              {menus.map((m) => (
-                <div key={m.id} className="mb-5">
-                  <p className="eyebrow">{m.label}</p>
-                  <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
-                    {m.items.map((n) => (
-                      <li key={n.href}>
-                        <Link href={n.href} className="block rounded-lg px-3 py-3 text-base text-cream hover:bg-white/5">
-                          {n.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <div className="hairline my-5" />
-              <ul className="grid gap-1">
+              <ul className="divide-y divide-white/[0.08]">
+                {installNav.map((n) => (
+                  <li key={n.href}>
+                    <Link href={n.href} aria-current={isActive(n.href) ? "page" : undefined} className="flex items-center justify-between gap-4 py-4 transition hover:text-flame">
+                      <span>
+                        <span className={`block font-display text-2xl font-bold leading-tight ${isActive(n.href) ? "text-flame" : "text-cream"}`}>{n.label}</span>
+                        <span className="mt-1 block text-sm text-stone-light">{n.description}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-xl text-flame">→</span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <details className="group [&_summary::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4">
+                      <span>
+                        <span className="block font-display text-2xl font-bold leading-tight text-cream">Chimney Sweep &amp; Repair</span>
+                        <span className="mt-1 block text-sm text-stone-light">Cleaning, inspections &amp; service</span>
+                      </span>
+                      <span aria-hidden="true" className="text-2xl leading-none text-flame transition group-open:rotate-45">+</span>
+                    </summary>
+                    <ul className="pb-3">
+                      {serviceNav.map((n) => (
+                        <li key={n.href}>
+                          <Link href={n.href} className="block rounded-lg px-3 py-3 text-base text-cream hover:bg-white/5">{n.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              </ul>
+              <div className="hairline my-4" />
+              <ul className="flex flex-wrap gap-x-2">
                 {[...primary, { label: "Contact", href: "/contact" }].map((n) => (
                   <li key={n.href}>
-                    <Link href={n.href} className="block rounded-lg px-3 py-3 text-base text-cream hover:bg-white/5">
-                      {n.label}
-                    </Link>
+                    <Link href={n.href} className="block rounded-lg px-3 py-3 text-base text-stone-light hover:text-cream">{n.label}</Link>
                   </li>
                 ))}
               </ul>
