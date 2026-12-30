@@ -65,7 +65,7 @@ export default function Home() {
           <Reveal className="relative z-10 flex flex-col items-center">
             <p className="eyebrow">Chimney sweeps · fireplace service · installation</p>
             <h1 className="h-display mt-5 max-w-5xl text-[2.6rem] sm:text-6xl xl:text-[4.6rem]">
-              Chimney sweeps &amp; fireplace service, <em className="text-ember-grad not-italic">done right.</em>
+              Chimney sweeps, fireplace installs <em className="text-ember-grad not-italic">done right.</em>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-light">
               Chimney cleaning, chimney inspections, fireplace and gas fireplace repair, stove service, and fireplace, insert and stove installation from Chino Valley to Prescott, Flagstaff, Sedona and all of Arizona. Fair prices. Quality work. No surprises.
@@ -187,7 +187,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-y border-white/[0.05] py-28">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_20%_50%,rgba(194,122,69,.12),transparent_70%)]" />
         <div className="container-x grid gap-14 lg:grid-cols-[1.1fr_1fr]">
-          <Reveal>
+          <Reveal className="lg:self-center">
             <p className="eyebrow">Why Upper Edgee</p>
             <h2 className="h-section mt-5">You&apos;re not a ticket number. You&apos;re family.</h2>
             <p className="mt-6 leading-relaxed text-stone-light">
@@ -207,33 +207,9 @@ export default function Home() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="card flex flex-col items-center justify-center p-10 text-center">
-            <p className="font-display text-7xl font-bold text-cream">{site.reviews.rating}</p>
-            <p aria-hidden="true" className="mt-2 text-2xl tracking-[0.2em] text-flame">★★★★★</p>
-            <p className="mt-3 text-stone-light">{site.reviews.count} Google reviews</p>
-            <p className="mx-auto mt-6 max-w-sm text-sm text-stone-light">
-              Had us out? Tell Arizona how we did. A quick Google review helps your neighbors find honest help, and it means a lot to us.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={site.reviews.url} target="_blank" rel="noopener" className="btn-ghost">Read our reviews</a>
-              <a href={site.reviews.writeUrl} target="_blank" rel="noopener" className="btn-primary">Leave a review</a>
-            </div>
+          <Reveal delay={0.1} className="min-w-0">
+            <ReviewSlideshow reviews={reviews} className="h-full" />
           </Reveal>
-        </div>
-        <div className="container-x">
-          <ReviewSlideshow reviews={reviews} className="mt-14" />
-        </div>
-      </section>
-
-      {/* DESERT CAMPFIRE */}
-      <section aria-labelledby="campfire-h" className="py-24">
-        <div className="container-x">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow">Fire pit night</p>
-            <h2 id="campfire-h" className="h-section mt-5">Light it up and the whole desert comes to hang out.</h2>
-            <p className="mt-4 text-stone-light">Tap to light the fire pit and see who pulls up a seat. Want one of your own? We install <Link href="/outdoor-fireplaces-firepits" className="text-copper-light underline underline-offset-2">outdoor fireplaces and fire pits</Link> too.</p>
-          </Reveal>
-          <DesertCampfire className="mt-10" />
         </div>
       </section>
 
@@ -277,6 +253,18 @@ export default function Home() {
           <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">Let&apos;s get you a quote.</h2>
           <p className="mb-8 mt-3 text-sm text-stone-light">Tell us what you need and we&apos;ll get back to you with an honest price. Prefer to talk? Call or text {site.phone?.display}, 7 days, 6 AM to 6 PM.</p>
           <EstimateButton label="Get an estimate now" />
+        </div>
+      </section>
+
+      {/* DESERT CAMPFIRE (last section, just above the footer) */}
+      <section aria-labelledby="campfire-h" className="border-t border-white/[0.05] bg-coal/60 py-24">
+        <div className="container-x">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow">Fire pit night</p>
+            <h2 id="campfire-h" className="h-section mt-5">Light it up and the whole desert comes to hang out.</h2>
+            <p className="mt-4 text-stone-light">Tap to light the fire pit and see who pulls up a seat. Want one of your own? We install <Link href="/outdoor-fireplaces-firepits" className="text-copper-light underline underline-offset-2">outdoor fireplaces and fire pits</Link> too.</p>
+          </Reveal>
+          <DesertCampfire className="mt-10" />
         </div>
       </section>
     </>
