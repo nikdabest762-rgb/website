@@ -23,7 +23,7 @@ const categories: { title: string; quote?: string; hrefs: string[] }[] = [
       "/outdoor-fireplaces-firepits",
     ],
   },
-  { title: "Wood & pellet stove installation", quote: "wood-stove-installation", hrefs: ["/wood-stove-installation", "/pellet-stove-installation"] },
+  { title: "Wood & pellet stove installation", quote: "wood-stove-installation", hrefs: ["/wood-stove-installation", "/wood-cookstoves", "/pellet-stove-installation"] },
   { title: "Sun tunnels, windows & doors", hrefs: ["/sun-tunnels", "/windows-doors"] },
 ];
 

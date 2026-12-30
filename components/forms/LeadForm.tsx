@@ -20,6 +20,7 @@ const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
   "wood-fireplace-installation": "Fireplace install or replacement",
   "fireplace-insert-installation": "Fireplace insert (wood or pellet)",
   "wood-stove-installation": "Wood or pellet stove install",
+  "wood-cookstoves": "Wood cookstove install",
   "pellet-stove-installation": "Wood or pellet stove install",
   "outdoor-fireplaces-firepits": "Outdoor fireplace or fire pit",
   "sun-tunnels": "Sun tunnel",
@@ -27,6 +28,7 @@ const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
 };
 const serviceToFuel: Record<string, (typeof fuelTypes)[number]> = {
   "chimney-sweep": "Wood",
+  "wood-cookstoves": "Wood",
   "gas-fireplace-service": "Natural gas",
   "gas-insert-installation": "Natural gas",
   "electric-fireplaces": "Electric",
