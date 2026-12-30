@@ -18,6 +18,7 @@ npm run build && npm start   # production build
 - **Service pages** (chimney sweep, inspection, repair, gas fireplace service, stoves, maintenance, installs, sun tunnels, windows & doors): `lib/services.ts`
 - **City pages** (Prescott, Prescott Valley, Chino Valley, Dewey-Humboldt, Flagstaff, Sedona): `lib/locations.ts`
 - **Home page**: `app/page.tsx`
+- **Stove and grill showcase** (products and prices): `lib/showcase.ts`
 - **Obbie the fire gnome's offer**: `lib/promo.ts`
 - **Obbie's answers**: `lib/obbie/answers.ts` (built in and free; questions are answered in the visitor's browser)
 - **Project photos**: `public/photos/`
