@@ -207,8 +207,8 @@ export default function Home() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={0.1} className="min-w-0">
-            <ReviewSlideshow reviews={reviews} className="h-full" />
+          <Reveal delay={0.1} className="min-w-0 lg:self-center">
+            <ReviewSlideshow reviews={reviews} />
           </Reveal>
         </div>
       </section>
