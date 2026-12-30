@@ -67,6 +67,7 @@ export const serviceNav: NavItem[] = [
 export const installNav: NavItem[] = [
   { label: "Fireplaces", href: "/gas-fireplace-installation", description: "Gas fireplaces & inserts" },
   { label: "Wood Burning Stoves", href: "/wood-fireplace-installation", description: "Stoves, inserts & wood fireplaces" },
+  { label: "Cooktop Stoves", href: "/wood-cookstoves", description: "Cook, bake bread & heat with wood" },
   { label: "Pellet Stoves", href: "/pellet-stove-installation", description: "Steady, automatic heat" },
   { label: "Electric Fireplaces", href: "/electric-fireplaces", description: "No chimney or gas line" },
   { label: "Saunas", href: "/saunas", description: "Barrel, cabin & custom" },
