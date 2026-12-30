@@ -24,6 +24,9 @@ const serviceToProject: Record<string, (typeof projectTypes)[number]> = {
   "outdoor-fireplaces-firepits": "Outdoor fireplace or fire pit",
   "sun-tunnels": "Sun tunnel",
   "windows-doors": "Windows or doors",
+  saunas: "Sauna or custom sauna",
+  "custom-saunas": "Sauna or custom sauna",
+  "sauna-stoves": "Sauna stove or heater",
 };
 const serviceToFuel: Record<string, (typeof fuelTypes)[number]> = {
   "chimney-sweep": "Wood",
