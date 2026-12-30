@@ -63,8 +63,20 @@ export const serviceNav: NavItem[] = [
   { label: "Fireplace Maintenance", href: "/fireplace-maintenance", description: "Yearly cleaning & safety check" },
 ];
 
-/** Installs & home improvement. */
+/** Main categories, in the owner's order: the Installs menu and the big entries in the phone menu. Each opens one full page. */
 export const installNav: NavItem[] = [
+  { label: "Fireplaces", href: "/gas-fireplace-installation", description: "Gas fireplaces & inserts" },
+  { label: "Wood Burning Stoves", href: "/wood-fireplace-installation", description: "Stoves, inserts & wood fireplaces" },
+  { label: "Pellet Stoves", href: "/pellet-stove-installation", description: "Steady, automatic heat" },
+  { label: "Electric Fireplaces", href: "/electric-fireplaces", description: "No chimney or gas line" },
+  { label: "Saunas", href: "/saunas", description: "Barrel, cabin & custom" },
+  { label: "Sun Tunnels", href: "/sun-tunnels", description: "Daylight for dark rooms" },
+  { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits", description: "Patios & courtyards" },
+  { label: "Windows & Doors", href: "/windows-doors", description: "Replacements & installs" },
+];
+
+/** Every install page, for the footer (keeps all pages linked for visitors and Google). */
+export const installPages: NavItem[] = [
   { label: "Fireplace Installation", href: "/fireplace-installation", description: "New & replacement fireplaces" },
   { label: "Gas Fireplaces", href: "/gas-fireplace-installation", description: "Linear, traditional & see-through" },
   { label: "Wood Fireplaces", href: "/wood-fireplace-installation", description: "Real wood fire, high efficiency" },
