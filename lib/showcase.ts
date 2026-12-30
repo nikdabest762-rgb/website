@@ -1,7 +1,8 @@
 /**
- * Products on /showcase. To change a price, edit `base` (the maker's list price, or the
- * store price when the maker publishes none). The page shows base + 25%, to the nearest dollar.
- * `base` and `source` stay on the server and are never sent to visitors.
+ * Products on /showcase. The page shows no prices: visitors tap "Click for price", then call or inquire.
+ *
+ * `base` is for our own quoting only and is never sent to visitors: the maker's list price, or a
+ * store price when the maker publishes none (checked 2026-12-30). The owner's rule is base plus 25%.
  *
  * `hold`: shown on previews only, never on the live site. Wood heaters without an EPA
  * certificate can't be advertised for sale in the US (40 CFR 60.538), and cook stoves are
@@ -9,8 +10,6 @@
  *
  * `photo`: a path under /public, only with the maker's permission. Without it, our own drawing is shown.
  */
-export const MARKUP = 0.25;
-
 export const showcaseGroups = [
   { id: "unique", label: "Unique wood burners" },
   { id: "cook", label: "Cookstoves" },
@@ -78,12 +77,12 @@ const products: Product[] = [
   { id: "iki-original-plus", group: "sauna", brand: "IKI", name: "Original Plus Sauna Stove", fuel: "Wood", blurb: "A round glass fire door set in a basket of stones.", specs: ["Wood burning", "Stone-wrapped body", "Round glass door"], art: "sauna-stove", base: 3680, source: "Google Shopping price in owner's screenshot, 2026-12-29", service: "sauna-stoves" },
 ];
 
-export type ShowcaseSlide = Omit<Product, "base" | "source"> & { price: string };
+export type ShowcaseSlide = Omit<Product, "base" | "source">;
 
 /** What the page may show. Held products appear on Netlify previews and in local development only. */
 export function showcaseSlides(): ShowcaseSlide[] {
   const draft = process.env.CONTEXT === "deploy-preview" || process.env.NODE_ENV === "development";
   return products
     .filter((p) => draft || !p.hold)
-    .map(({ base, source: _source, ...p }) => ({ ...p, price: `$${Math.round(base * (1 + MARKUP)).toLocaleString("en-US")}` }));
+    .map(({ base: _base, source: _source, ...p }) => p);
 }

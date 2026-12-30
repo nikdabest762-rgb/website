@@ -5,8 +5,8 @@ import { pageMeta } from "@/lib/meta";
 import { showcaseGroups, showcaseSlides } from "@/lib/showcase";
 
 export const metadata = pageMeta({
-  title: "Wood Stoves, Cookstoves, Grills & Gas Stoves with Prices | Upper Edgee",
-  description: "See unique wood stoves, wood cookstoves, outdoor grills, gas and pellet stoves and saunas from different brands, with prices. Installation quotes across Arizona.",
+  title: "Wood Stoves, Cookstoves, Grills & Gas Stoves | Upper Edgee",
+  description: "See unique wood stoves, wood cookstoves, outdoor grills, gas and pellet stoves and saunas from different brands. Call or inquire for a price. Installation quotes across Arizona.",
   path: "/showcase",
 });
 
@@ -22,7 +22,7 @@ export default function ShowcasePage() {
         <p className="mb-8 mt-4 max-w-2xl text-lg leading-relaxed text-stone-light">Unusual wood burners, cookstoves, outdoor grills and saunas, plus the gas and pellet basics.</p>
         <ShowcaseSlideshow slides={slides} groups={groups.map(({ id, label }) => ({ id, label }))} />
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-stone-light">
-          Prices are for the product only and can change. Delivery, venting, permits and installation are not included. Pictures are our own drawings of each style, so the real product will look different.
+          Tap &ldquo;Click for price&rdquo; on any product to call us or send an inquiry. Pictures are our own drawings of each style, so the real product will look different.
         </p>
       </section>
       <section className="border-y border-white/[0.06] bg-coal/70 py-14">

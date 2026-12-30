@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ShowcaseArt from "@/components/visuals/ShowcaseArt";
 import type { ShowcaseSlide } from "@/lib/showcase";
+import { PhoneIcon } from "@/components/ui/CallButton";
+import { site } from "@/lib/site";
 
 type Group = { id: string; label: string };
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,11 +17,13 @@ function Picture({ p, prefix, className }: { p: ShowcaseSlide; prefix: string; c
   return <ShowcaseArt kind={p.art} id={`${prefix}-${p.id}`} label={`Drawing in the style of the ${label}`} className={className} />;
 }
 
-/** Slideshow of products with prices. Plays by itself until the visitor touches it or presses pause. */
+/** Slideshow of products. "Click for price" opens the choice to call or send an inquiry. Plays by itself until the visitor touches it or presses pause. */
 export default function ShowcaseSlideshow({ slides, groups }: { slides: ShowcaseSlide[]; groups: Group[] }) {
   const [group, setGroup] = useState("all");
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [asking, setAsking] = useState<string | null>(null);
+  const choices = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const strip = useRef<HTMLUListElement>(null);
@@ -52,6 +56,11 @@ export default function ShowcaseSlideshow({ slides, groups }: { slides: Showcase
     }, 5500);
     return () => clearInterval(t);
   }, [playing, go, index]);
+
+  // The tapped button is replaced by two choices, so move keyboard focus to the first one.
+  useEffect(() => {
+    if (asking) choices.current?.querySelector("a")?.focus({ preventScroll: true });
+  }, [asking]);
 
   // Keep the small picture of the current slide in view.
   useEffect(() => {
@@ -99,9 +108,17 @@ export default function ShowcaseSlideshow({ slides, groups }: { slides: Showcase
                 <ul className="mt-5 flex flex-wrap gap-2 text-sm text-cream">
                   {[p.fuel, ...p.specs].map((s) => <li key={s} className="rounded-lg bg-white/[0.06] px-3 py-1.5">{s}</li>)}
                 </ul>
-                <p className="mt-6 font-display text-4xl font-bold text-flame">{p.price}</p>
-                <p className="mt-1 text-sm text-stone-light">Product only. Installation is quoted separately.</p>
-                <Link href={`/contact?service=${p.service}&brand=${encodeURIComponent(`${p.brand} ${p.name}`)}#estimate`} data-cta="estimate" className="btn-primary mt-6 self-start">Ask about this one</Link>
+                {asking === p.id ? (
+                  <div className="mt-6">
+                    <p className="font-semibold text-cream">Call now for a quote, or send an inquiry.</p>
+                    <div ref={choices} className="mt-3 flex flex-wrap gap-3">
+                      {site.phone && <a href={`tel:${site.phone.tel}`} data-cta="call" className="btn-primary"><PhoneIcon />Call {site.phone.display}</a>}
+                      <Link href={`/contact?service=${p.service}&product=${encodeURIComponent(`${p.brand} ${p.name}`)}#estimate`} data-cta="estimate" className="btn-ghost">Inquire</Link>
+                    </div>
+                  </div>
+                ) : (
+                  <button type="button" onClick={() => { setPlaying(false); setAsking(p.id); }} className="btn-primary mt-6 self-start">Click for price</button>
+                )}
               </div>
             </li>
           ))}
@@ -123,7 +140,7 @@ export default function ShowcaseSlideshow({ slides, groups }: { slides: Showcase
           <li key={p.id} className="w-36 shrink-0 sm:w-40">
             <button type="button" aria-current={i === index} onClick={() => { setPlaying(false); go(i); }} className={`flex h-full w-full flex-col overflow-hidden rounded-xl border text-left transition ${i === index ? "border-flame" : "border-white/10 hover:border-copper"}`}>
               <span className="block w-full shrink-0" data-product={p.id}><Picture p={p} prefix="thumb" className="block aspect-[4/3] w-full" /></span>
-              <span className="block px-3 py-2.5 text-xs leading-snug text-stone-light">{p.brand}<span className="block font-semibold text-cream">{p.name}</span><span className="mt-1 block font-semibold text-flame">{p.price}</span></span>
+              <span className="block px-3 py-2.5 text-xs leading-snug text-stone-light">{p.brand}<span className="block font-semibold text-cream">{p.name}</span></span>
             </button>
           </li>
         ))}
