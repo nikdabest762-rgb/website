@@ -3,9 +3,8 @@ import { pageMeta } from "@/lib/meta";
 import { serviceSchema } from "@/lib/schema";
 import { stoveBrands, stoveFaqs } from "@/lib/saunas";
 import PageHero from "@/components/sections/PageHero";
-import SaunaScene from "@/components/sauna/SaunaScene";
 import HeaterSizer from "@/components/sauna/HeaterSizer";
-import { BrandCards, FaqAndQuote, Heading, SaunaTabs } from "@/components/sauna/Parts";
+import { BrandCards, FaqAndQuote, Heading, HeroPhoto, SaunaTabs } from "@/components/sauna/Parts";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
 import JsonLd from "@/components/ui/JsonLd";
@@ -27,7 +26,7 @@ export default function SaunaStovesPage() {
         title="The stove makes the sauna."
         intro="Fire is our trade. We'll help you choose an electric or wood-burning sauna stove that suits the room, the way you use it and the look you want."
         crumbs={[{ name: "Saunas", href: "/saunas" }, { name: "Sauna stoves", href: "/saunas/stoves" }]}
-        aside={<SaunaScene wood />}
+        aside={<HeroPhoto src="/saunas/hero-stoves.webp" alt="Harvia Spirit electric sauna stove filled with stones inside a wood sauna" credit="Harvia Spirit. Photo: Harvia" />}
         actions={<><EstimateButton service="sauna-stoves" label="Get a stove quote" /><CallButton /></>}
       />
       <SaunaTabs current="/saunas/stoves" />

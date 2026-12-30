@@ -1,12 +1,10 @@
-import CssFlame from "../visuals/CssFlame";
-
 const boards = Array.from({ length: 15 }, (_, i) => i);
 const stones = [[402, 306, 17], [430, 300, 19], [460, 305, 18], [486, 309, 14], [415, 290, 14], [444, 284, 16], [472, 291, 14]];
 
-/** Drawn sauna room for the page heroes. `wood` shows a fire in the stove; otherwise it glows like an electric heater. */
-export default function SaunaScene({ wood = false, className = "" }: { wood?: boolean; className?: string }) {
+/** Drawn sauna room, shown while the 3D sauna loads or if 3D is not available. */
+export default function SaunaScene() {
   return (
-    <div role="img" aria-label={`Illustration of a cedar sauna with benches, a ${wood ? "wood-burning" : "electric"} sauna stove, a bucket and a sauna hat`} className={`relative aspect-[600/510] overflow-hidden rounded-[28px] border border-white/[0.07] shadow-2xl shadow-black/60 ${className}`}>
+    <div role="img" aria-label="Illustration of a cedar sauna with benches, an electric sauna stove, a bucket and a sauna hat" className="relative aspect-[600/510] overflow-hidden rounded-[28px] border border-white/[0.07] shadow-2xl shadow-black/60">
       <svg viewBox="0 0 600 510" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id="sn-wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#6f3f24" /><stop offset="1" stopColor="#a4633a" /></linearGradient>
@@ -52,16 +50,14 @@ export default function SaunaScene({ wood = false, className = "" }: { wood?: bo
         <circle cx="330" cy="112" r="21" fill="#e2b183" stroke="#5a3019" strokeWidth="4" /><circle cx="330" cy="112" r="14" fill="#f8efe2" /><path d="M330 112l7-8" stroke="#de4c17" strokeWidth="3" strokeLinecap="round" />
         {/* stove */}
         <ellipse cx="446" cy="350" rx="150" ry="140" fill="url(#sn-glow)" className="animate-glow" />
-        {wood && <rect x="466" y="0" width="26" height="300" fill="url(#sn-metal)" />}
         <rect x="376" y="440" width="142" height="12" rx="3" fill="#6d6a66" />
         <rect x="388" y="306" width="118" height="134" rx="8" fill="url(#sn-metal)" />
         {stones.map(([x, y, r]) => <ellipse key={`${x}${y}`} cx={x} cy={y} rx={r} ry={r * 0.76} fill={x % 4 ? "#5d5853" : "#7a736c"} stroke="#2a2725" strokeWidth="1.5" />)}
-        {wood ? <rect x="404" y="340" width="86" height="78" rx="6" fill="#120b07" stroke="#6d6a66" strokeWidth="3" /> : [336, 354, 372, 390, 408].map((y) => <path key={y} d={`M404 ${y}h86`} stroke="#ff8a2b" strokeWidth="5" strokeLinecap="round" opacity=".85" className="animate-glow" />)}
+        {[336, 354, 372, 390, 408].map((y) => <path key={y} d={`M404 ${y}h86`} stroke="#ff8a2b" strokeWidth="5" strokeLinecap="round" opacity=".85" className="animate-glow" />)}
         {/* steam */}
         <g filter="url(#sn-blur)" fill="#fff" className="animate-glow"><ellipse cx="436" cy="236" rx="42" ry="24" opacity=".22" /><ellipse cx="404" cy="186" rx="60" ry="24" opacity=".15" /></g>
         <rect width="600" height="510" fill="url(#sn-vig)" />
       </svg>
-      {wood && <div className="absolute left-[67.6%] top-[67%] h-[14.6%] w-[13.8%] overflow-hidden rounded"><CssFlame /></div>}
     </div>
   );
 }

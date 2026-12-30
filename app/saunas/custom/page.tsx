@@ -2,8 +2,7 @@ import { pageMeta } from "@/lib/meta";
 import { serviceSchema } from "@/lib/schema";
 import { customFaqs, saunaWoods } from "@/lib/saunas";
 import PageHero from "@/components/sections/PageHero";
-import SaunaScene from "@/components/sauna/SaunaScene";
-import { FaqAndQuote, Heading, SaunaTabs } from "@/components/sauna/Parts";
+import { FaqAndQuote, Heading, HeroPhoto, SaunaTabs } from "@/components/sauna/Parts";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
 import JsonLd from "@/components/ui/JsonLd";
@@ -35,7 +34,7 @@ export default function CustomSaunasPage() {
         title="Built around your space."
         intro="Got an odd corner, a spare bathroom or a spot in the yard? We'll help you plan a sauna that fits it, down to the wood, the benches and the stove."
         crumbs={[{ name: "Saunas", href: "/saunas" }, { name: "Custom saunas", href: "/saunas/custom" }]}
-        aside={<SaunaScene />}
+        aside={<HeroPhoto src="/saunas/hero-custom.webp" alt="Custom indoor sauna behind a glass door, with lit wood benches" credit="Photo: Finnleo" />}
         actions={<><EstimateButton service="custom-saunas" label="Plan my custom sauna" /><CallButton /></>}
       />
       <SaunaTabs current="/saunas/custom" />

@@ -6,8 +6,11 @@ import type { Faq } from "./services";
  * Model names and facts come from the makers' own sites (almostheaven.com, finnleo.com, leisurecraft.com,
  * harvia.com, huum.eu), checked 2026-12-30. No dealer status is claimed for any brand, so the pages say
  * "ask us about". Change that wording only once a dealer account is confirmed. No prices are shown.
+ *
+ * PHOTOS (public/saunas/) are the makers' own product photos and belong to them. nik asked for them on 2026-12-30.
+ * Get each maker's or distributor's OK before these pages go live.
  */
-export type SaunaBrand = { name: string; tag: string; body: string; models: { name: string; note: string }[] };
+export type SaunaBrand = { name: string; tag: string; body: string; models: { name: string; note: string; photo: string }[] };
 
 export const saunaBrands: SaunaBrand[] = [
   {
@@ -15,10 +18,10 @@ export const saunaBrands: SaunaBrand[] = [
     tag: "Barrel and cube saunas",
     body: "Handcrafted in West Virginia since 1977 and part of the Harvia family, so they come with Harvia heat.",
     models: [
-      { name: "Salem", note: "2-person barrel" },
-      { name: "Pinnacle", note: "4-person barrel" },
-      { name: "Huntington", note: "4 to 6-person canopy barrel" },
-      { name: "Blackwater", note: "Cube, in small and 4-person sizes" },
+      { name: "Salem", note: "2-person barrel", photo: "almost-heaven-salem" },
+      { name: "Pinnacle", note: "4-person barrel", photo: "almost-heaven-pinnacle" },
+      { name: "Huntington", note: "4 to 6-person canopy barrel", photo: "almost-heaven-huntington" },
+      { name: "Blackwater", note: "Cube, in small and 4-person sizes", photo: "almost-heaven-blackwater" },
     ],
   },
   {
@@ -26,10 +29,10 @@ export const saunaBrands: SaunaBrand[] = [
     tag: "Indoor and custom-cut rooms",
     body: "Finnish-style rooms from Minnesota-based Sauna360, from ready-made sizes to rooms cut to your own plan.",
     models: [
-      { name: "Hallmark", note: "Free-standing indoor, three sizes" },
-      { name: "NorthStar", note: "Indoor, three standard sizes" },
-      { name: "Centurion", note: "Architectural, premium materials" },
-      { name: "Custom Cut", note: "Made to fit your framed room" },
+      { name: "Hallmark", note: "Free-standing indoor, three sizes", photo: "finnleo-hallmark" },
+      { name: "NorthStar", note: "Indoor, three standard sizes", photo: "finnleo-northstar" },
+      { name: "Centurion", note: "Architectural, premium materials", photo: "finnleo-centurion" },
+      { name: "Custom Cut", note: "Made to fit your framed room", photo: "finnleo-custom-cut" },
     ],
   },
   {
@@ -37,10 +40,10 @@ export const saunaBrands: SaunaBrand[] = [
     tag: "Cedar outdoor saunas",
     body: "Built in Ontario, Canada from Western red cedar and Eastern white cedar, with barrels, pods and cabins.",
     models: [
-      { name: "Serenity, Harmony & Tranquility", note: "4 to 6-seat barrels" },
-      { name: "Luna", note: "Rounded cabin profile" },
-      { name: "MiniPOD", note: "Raindrop-shaped pod" },
-      { name: "Georgian", note: "Cabin with a steel shingle roof" },
+      { name: "Serenity, Harmony & Tranquility", note: "4 to 6-seat barrels", photo: "leisurecraft-barrel" },
+      { name: "Luna", note: "Rounded cabin profile", photo: "leisurecraft-luna" },
+      { name: "MiniPOD", note: "Raindrop-shaped pod", photo: "leisurecraft-minipod" },
+      { name: "Georgian", note: "Cabin with a steel shingle roof", photo: "leisurecraft-georgian" },
     ],
   },
 ];
@@ -51,10 +54,10 @@ export const stoveBrands: SaunaBrand[] = [
     tag: "Electric and wood-burning",
     body: "The Finnish name behind more than 200,000 heaters a year, with a stove for almost any sauna.",
     models: [
-      { name: "KIP", note: "Electric, wall-mounted, simple controls" },
-      { name: "Spirit", note: "Electric, compact, with app control options" },
-      { name: "Cilindro", note: "Pillar style, wrapped in stones" },
-      { name: "M3", note: "Wood-burning, with a glass door" },
+      { name: "KIP", note: "Electric, wall-mounted, simple controls", photo: "harvia-kip" },
+      { name: "Spirit", note: "Electric, compact, with app control options", photo: "harvia-spirit" },
+      { name: "Cilindro", note: "Pillar style, wrapped in stones", photo: "harvia-cilindro" },
+      { name: "M3", note: "Wood-burning, with a glass door", photo: "harvia-m3" },
     ],
   },
   {
@@ -62,10 +65,10 @@ export const stoveBrands: SaunaBrand[] = [
     tag: "Design-led, lots of stone",
     body: "Sculptural stoves from Estonia. More stone means softer steam, and they look like art in the room.",
     models: [
-      { name: "DROP", note: "Electric, rounded, wall-mounted" },
-      { name: "HIVE Mini", note: "Electric, floor-standing" },
-      { name: "HIVE", note: "Electric, for big rooms" },
-      { name: "HIVE Wood", note: "Wood-burning" },
+      { name: "DROP", note: "Electric, rounded, wall-mounted", photo: "huum-drop" },
+      { name: "HIVE Mini", note: "Electric, floor-standing", photo: "huum-hive-mini" },
+      { name: "HIVE", note: "Electric, for big rooms", photo: "huum-hive" },
+      { name: "HIVE Wood", note: "Wood-burning", photo: "huum-hive-wood" },
     ],
   },
   {
@@ -73,9 +76,9 @@ export const stoveBrands: SaunaBrand[] = [
     tag: "Electric, matched to the room",
     body: "Heaters made to go with Finnleo rooms, with SaunaLogic control at the wall or on your phone.",
     models: [
-      { name: "Designer", note: "Small to mid-size home saunas" },
-      { name: "Himalaya", note: "Floor-standing rock tower" },
-      { name: "Laava", note: "Extra-large home saunas" },
+      { name: "Designer", note: "Small to mid-size home saunas", photo: "finnleo-designer" },
+      { name: "Himalaya", note: "Floor-standing rock tower", photo: "finnleo-himalaya" },
+      { name: "Laava", note: "Extra-large home saunas", photo: "finnleo-laava" },
     ],
   },
 ];
