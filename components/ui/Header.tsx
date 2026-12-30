@@ -121,7 +121,7 @@ export default function Header() {
                                 className={`block rounded-xl px-4 py-3 transition hover:bg-white/[0.05] ${isActive(n.href) ? "bg-white/[0.04]" : ""}`}
                               >
                                 <span className="block text-sm font-semibold text-cream">{n.label}</span>
-                                <span className="mt-0.5 block text-xs text-stone">{n.description}</span>
+                                {n.description && <span className="mt-0.5 block text-xs text-stone">{n.description}</span>}
                               </Link>
                             </li>
                           ))}

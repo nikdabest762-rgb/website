@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import ContactDetails from "./ContactDetails";
-import { serviceNav, installNav, site } from "@/lib/site";
+import { serviceNav, installPages, site } from "@/lib/site";
 import { locations } from "@/lib/locations";
 
 export default function Footer() {
@@ -27,7 +27,7 @@ export default function Footer() {
         <div>
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-light">Installs</h2>
           <ul className="mt-5 space-y-2.5 text-sm">
-            {installNav.map((n) => (
+            {installPages.map((n) => (
               <li key={n.href}><Link className="text-stone-light transition hover:text-cream" href={n.href}>{n.label}</Link></li>
             ))}
           </ul>

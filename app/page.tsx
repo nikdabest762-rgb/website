@@ -134,7 +134,7 @@ export default function Home() {
           <Reveal>
             <p className="eyebrow">Services &amp; installation</p>
             <h2 className="h-section mt-5 max-w-2xl">What can we help with?</h2>
-            <p className="mt-4 max-w-xl text-stone-light">Pick a category to see everything we do, from yearly sweeps and repairs to fireplace, insert and stove installation.</p>
+            <p className="mt-4 max-w-xl text-stone-light">Pick a category to see brands, popular models and how it works.</p>
           </Reveal>
           <EstimateButton label="Book a service today" className="btn-ghost" />
         </div>

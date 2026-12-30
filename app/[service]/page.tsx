@@ -18,6 +18,8 @@ import FireplaceVisual from "@/components/visuals/FireplaceVisual";
 import DraftDemo from "@/components/chimney/DraftDemo";
 import SunTunnel3D from "@/components/daylight/SunTunnel3D";
 import WindowDoor3D from "@/components/daylight/WindowDoor3D";
+import BrandModels from "@/components/sections/BrandModels";
+import { productLines } from "@/lib/products";
 import DesertCampfire from "@/components/campfire/DesertCampfire";
 
 export const dynamicParams = false;
@@ -36,7 +38,8 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   if (!s) notFound();
   const kind = s.formVariant ?? "estimate";
   const brandCat = s.brandCategory as BrandCategory | undefined;
-  const catBrands = brandCat ? hhtBrands.filter((b) => b.categories.includes(brandCat)) : [];
+  const line = productLines[s.slug];
+  const catBrands = brandCat && !line ? hhtBrands.filter((b) => b.categories.includes(brandCat)) : [];
   const isService = serviceNav.some((n) => n.href === `/${s.slug}`);
   const isDaylight = s.slug === "sun-tunnels" || s.slug === "windows-doors";
   const catLabel = brandCategories.find((c) => c.id === brandCat)?.label;
@@ -71,6 +74,8 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           ))}
         </ul>
       </section>
+
+      {line && <BrandModels line={line} service={s.slug} />}
 
       {(s.slug === "chimney-sweep" || s.slug === "chimney-inspection" || s.slug === "fireplace-repair") && (
         <section className="container-x py-12">

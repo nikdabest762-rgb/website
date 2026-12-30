@@ -63,8 +63,20 @@ export const serviceNav: NavItem[] = [
   { label: "Fireplace Maintenance", href: "/fireplace-maintenance", description: "Yearly cleaning & safety check" },
 ];
 
-/** Installs & home improvement. */
+/** Main install categories: the Installs menu. Each opens one full page. */
 export const installNav: NavItem[] = [
+  { label: "Gas Fireplace Installation", href: "/gas-fireplace-installation" },
+  { label: "Wood Burning Installation", href: "/wood-fireplace-installation" },
+  { label: "Electric Fireplace Installation", href: "/electric-fireplaces" },
+  { label: "Pellet Stove Installation", href: "/pellet-stove-installation" },
+  { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits" },
+  { label: "Sun Tunnels", href: "/sun-tunnels" },
+  { label: "Windows & Doors", href: "/windows-doors" },
+  { label: "Stove & Grill Showcase", href: "/showcase" },
+];
+
+/** Every install page, for the footer (keeps all pages linked for visitors and Google). */
+export const installPages: NavItem[] = [
   { label: "Fireplace Installation", href: "/fireplace-installation", description: "New & replacement fireplaces" },
   { label: "Gas Fireplaces", href: "/gas-fireplace-installation", description: "Linear, traditional & see-through" },
   { label: "Wood Fireplaces", href: "/wood-fireplace-installation", description: "Real wood fire, high efficiency" },
