@@ -1,5 +1,5 @@
 /**
- * Products on /showcase. The page shows no prices: visitors tap "Click for price", then call or inquire.
+ * Products on /showcase. The page shows no prices: "Click for price" opens the inquiry form with the product listed.
  *
  * `base` is for our own quoting only and is never sent to visitors: the maker's list price, or a
  * store price when the maker publishes none (checked 2026-12-30). The owner's rule is base plus 25%.
