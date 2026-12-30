@@ -52,7 +52,7 @@ async function deliver(lead: Lead) {
   const SMTP_PASS = process.env.SMTP_PASS?.replace(/[\s"']/g, "");
   const to = leadRecipients();
   const promoTag = lead.promo ? ` [PROMO ${String(lead.promo).toUpperCase()}]` : "";
-  const subject = `${lead.kind === "estimate" ? quoteSubject(lead.projectType, lead.city) : subjects[lead.kind]}${promoTag} — ${site.shortName}`;
+  const subject = `${lead.kind === "estimate" ? quoteSubject(lead.projectType, lead.city, lead.brand) : subjects[lead.kind]}${promoTag} — ${site.shortName}`;
   const replyTo = "email" in lead && lead.email ? lead.email : undefined;
   const html = `<h2>${esc(subjects[lead.kind])}</h2><table cellpadding="6">${rows
     .map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
