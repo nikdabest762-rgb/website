@@ -5,16 +5,6 @@
  * Specs are for the one model named, from the maker's or a retailer's page (checked
  * 2026-12-30). Check them against the current manual before quoting a job.
  */
-export type CookstoveArtStyle = {
-  layout: "side" | "stacked";
-  body: string;
-  bodyDark: string;
-  trim: string;
-  /** Raised shelf along the back of the cooktop. */
-  shelf?: boolean;
-  stone?: boolean;
-};
-
 export type CookstoveBrand = {
   slug: string;
   name: string;
@@ -22,7 +12,8 @@ export type CookstoveBrand = {
   summary: string;
   model: string;
   specs: { label: string; value: string }[];
-  art: CookstoveArtStyle;
+  /** Maker product photo in public/stoves/. Copyrighted: get the maker's or distributor's OK before publishing. */
+  photo: string;
 };
 
 export const cookstoveBrands: CookstoveBrand[] = [
@@ -37,7 +28,7 @@ export const cookstoveBrands: CookstoveBrand[] = [
       { label: "Flue pipe", value: '6"' },
       { label: "Safety test", value: "UL 1482" },
     ],
-    art: { layout: "side", body: "#7d2323", bodyDark: "#3f0f10", trim: "#d8c9a8" },
+    photo: "/stoves/la-nordica-rosa-l.webp",
   },
   {
     slug: "ja-roby",
@@ -50,7 +41,7 @@ export const cookstoveBrands: CookstoveBrand[] = [
       { label: "Flue pipe", value: '6"' },
       { label: "Emissions", value: "Listed as EPA 2020 certified" },
     ],
-    art: { layout: "side", body: "#2c2b2a", bodyDark: "#0e0e0e", trim: "#c9ced4", shelf: true },
+    photo: "/stoves/ja-roby-cuistot.webp",
   },
   {
     slug: "esse",
@@ -63,7 +54,7 @@ export const cookstoveBrands: CookstoveBrand[] = [
       { label: "Flue pipe", value: '6"' },
       { label: "Safety test", value: "UL 1482" },
     ],
-    art: { layout: "side", body: "#27405a", bodyDark: "#101d2b", trim: "#c9ced4" },
+    photo: "/stoves/esse-ironheart.webp",
   },
   {
     slug: "hearthstone",
@@ -76,7 +67,7 @@ export const cookstoveBrands: CookstoveBrand[] = [
       { label: "Flue pipe", value: '6", top or rear' },
       { label: "Heat output", value: "Up to 46,000 BTU/hr" },
     ],
-    art: { layout: "side", body: "#232322", bodyDark: "#0b0b0b", trim: "#a98a5c" },
+    photo: "/stoves/hearthstone-deva-100.webp",
   },
   {
     slug: "vermont-bun-baker",
@@ -89,6 +80,6 @@ export const cookstoveBrands: CookstoveBrand[] = [
       { label: "Flue pipe", value: '6"' },
       { label: "Style", value: "Soapstone, oven below the fire" },
     ],
-    art: { layout: "stacked", body: "#6d7370", bodyDark: "#3b403e", trim: "#1a1a1a", stone: true },
+    photo: "/stoves/vermont-bun-baker-xl-950.webp",
   },
 ];

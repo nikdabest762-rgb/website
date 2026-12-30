@@ -1,4 +1,3 @@
-import CookstoveArt from "@/components/visuals/CookstoveArt";
 import EstimateButton from "@/components/ui/EstimateButton";
 import { cookstoveBrands } from "@/lib/cookstoves";
 
@@ -13,13 +12,13 @@ export default function CookstoveBrands() {
       </p>
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
         {cookstoveBrands.map((b, i) => (
-          <li key={b.slug} className={`card flex flex-col overflow-hidden ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "sm:col-span-2" : ""}`}>
-            <CookstoveArt art={b.art} id={`stove-${b.slug}`} label={`Illustration of a ${b.name} style wood cookstove`} className={`w-full ${i < 3 ? "aspect-[4/3]" : "aspect-[4/3] lg:aspect-[3/2]"}`} />
+          <li key={b.slug} className={`card flex flex-col overflow-hidden lg:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}>
+            <img src={b.photo} alt={`${b.name} ${b.model} wood cookstove`} width={900} height={900} loading="lazy" decoding="async" className="aspect-square w-full bg-white object-cover" />
             <div className="flex flex-1 flex-col p-6">
               <h3 className="font-display text-2xl font-bold">{b.name}</h3>
               <p className="mt-1 text-sm text-copper-light">{b.from}</p>
               <p className="mt-4 text-sm leading-relaxed text-stone-light">{b.summary}</p>
-              <p className="mt-6 text-sm font-semibold">Example model: {b.model}</p>
+              <p className="mt-6 text-sm font-semibold">Model shown: {b.model}</p>
               <dl className="mt-2 divide-y divide-white/[0.07] border-y border-white/[0.07]">
                 {b.specs.map((s) => (
                   <div key={s.label} className="grid grid-cols-[96px_1fr] gap-4 py-2.5 text-sm">
@@ -34,7 +33,7 @@ export default function CookstoveBrands() {
       </ul>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-5">
         <p className="max-w-xl text-sm text-stone-light">
-          Pictures are our own drawings of each style, not product photos. Specs vary by model, and we confirm them before you order.
+          Product photos belong to each manufacturer. Specs and finishes vary, and we confirm them before you order.
         </p>
         <EstimateButton service="wood-cookstoves" label="Ask about a cookstove" />
       </div>

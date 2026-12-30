@@ -18,9 +18,7 @@ import FireplaceVisual from "@/components/visuals/FireplaceVisual";
 import DraftDemo from "@/components/chimney/DraftDemo";
 import SunTunnel3D from "@/components/daylight/SunTunnel3D";
 import WindowDoor3D from "@/components/daylight/WindowDoor3D";
-import CookstoveArt from "@/components/visuals/CookstoveArt";
 import CookstoveBrands from "@/components/sections/CookstoveBrands";
-import { cookstoveBrands } from "@/lib/cookstoves";
 import DesertCampfire from "@/components/campfire/DesertCampfire";
 
 export const dynamicParams = false;
@@ -52,7 +50,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         title={s.h1}
         intro={s.intro}
         visual={s.visual}
-        aside={s.slug === "sun-tunnels" ? <SunTunnel3D /> : s.slug === "windows-doors" ? <WindowDoor3D /> : s.slug === "wood-cookstoves" ? <CookstoveArt art={cookstoveBrands[0].art} id="cookstove-hero" scene label="Illustration of a red wood cookstove with a fire on the left, bread baking in the oven on the right, and flue pipe going up the wall" className="aspect-[4/3.4] w-full rounded-[28px] border border-white/[0.07] shadow-2xl shadow-black/60" /> : undefined}
+        aside={s.slug === "sun-tunnels" ? <SunTunnel3D /> : s.slug === "windows-doors" ? <WindowDoor3D /> : s.slug === "wood-cookstoves" ? <img src="/stoves/la-nordica-rosa-l-kitchen.webp" alt="La Nordica Rosa L wood cookstove in a kitchen, with a fire on the left, a baking oven on the right and black flue pipe going up the wall" width={1400} height={1190} fetchPriority="high" className="aspect-[4/3.4] w-full rounded-[28px] border border-white/[0.07] object-cover shadow-2xl shadow-black/60" /> : undefined}
         crumbs={[{ name: isService ? "Chimney & Fireplace Service" : "Installs", href: isService ? "/chimney-sweep" : "/fireplace-installation" }, { name: s.navLabel, href: `/${s.slug}` }].filter((c, i, a) => i === a.length - 1 || c.href !== a[a.length - 1].href)}
         actions={
           <>
