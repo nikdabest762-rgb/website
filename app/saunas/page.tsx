@@ -4,7 +4,7 @@ import { serviceSchema } from "@/lib/schema";
 import { saunaBrands, saunaExtras, saunaFaqs, saunaProcess, saunaTypes } from "@/lib/saunas";
 import PageHero from "@/components/sections/PageHero";
 import Process from "@/components/sections/Process";
-import SaunaScene from "@/components/sauna/SaunaScene";
+import LazySauna3D from "@/components/sauna/LazySauna3D";
 import ExtraIcon from "@/components/sauna/ExtraIcon";
 import { BrandCards, FaqAndQuote, Heading, SaunaTabs } from "@/components/sauna/Parts";
 import EstimateButton from "@/components/ui/EstimateButton";
@@ -24,7 +24,7 @@ export default function SaunasPage() {
         title="Your own sauna, right at home."
         intro="Barrel saunas out back, custom rooms inside, and the stove that makes it all work. Tell us the spot and we'll help you plan the rest."
         crumbs={[{ name: "Saunas", href: "/saunas" }]}
-        aside={<SaunaScene />}
+        aside={<LazySauna3D />}
         actions={<><EstimateButton service="saunas" label="Get a sauna quote" /><CallButton /></>}
       />
       <SaunaTabs current="/saunas" />
