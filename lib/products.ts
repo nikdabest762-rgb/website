@@ -52,6 +52,7 @@ export const productLines: Record<string, ProductLine> = {
     title: "Wood stoves, inserts and fireplaces",
     more: [
       { label: "Wood burning stoves", href: "/wood-stove-installation" },
+      { label: "Wood cookstoves", href: "/wood-cookstoves" },
       { label: "Fireplace inserts", href: "/fireplace-insert-installation" },
       { label: "Chimney sweep", href: "/chimney-sweep" },
     ],

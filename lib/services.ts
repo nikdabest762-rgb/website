@@ -666,6 +666,59 @@ export const services: Service[] = [
     ctaTitle: "Plan your wood stove installation",
   },
   {
+    slug: "wood-cookstoves",
+    navLabel: "Wood Cookstoves",
+    eyebrow: "Wood cooktop stoves",
+    h1: "Wood cookstoves: heat the house, bake the bread.",
+    seoTitle: "Wood Cookstove Installation in Prescott & Northern AZ | Upper Edgee",
+    seoDescription:
+      "Wood burning cookstoves with a cooktop and baking oven, installed with flue pipe in Prescott, Chino Valley, Flagstaff and across Arizona. Compare five brands.",
+    intro:
+      "One fire does it all: a hot cooktop for the skillet, a real oven for bread, and steady wood heat for the room. We help you pick the stove, then install it with the right flue pipe and hearth protection.",
+    visual: "stove",
+    formVariant: "estimate",
+    serviceType: "Wood cookstove installation",
+    highlights: [
+      { title: "A full cooktop", body: "Simmer, fry and boil right on top. Slide the pan toward the fire for more heat, away for less." },
+      { title: "A real baking oven", body: "Bread, pizza, roasts and pies, baked by the same fire that heats the room." },
+      { title: "Heat for the house", body: "It warms the kitchen and nearby rooms like a wood stove does." },
+      { title: "Vented with flue pipe", body: "Stove pipe inside, then a listed chimney system up and out through the roof." },
+    ],
+    story: {
+      title: "The stove the whole house gathers around",
+      paragraphs: [
+        "A wood cookstove sends the fire's heat under the cooktop and around the oven before it goes up the pipe. You load wood on one side, set the air, and the oven comes up to temperature while the room warms up.",
+        "They're heavy, and they need clearance, floor protection and a chimney that drafts well. We check all of that before you buy, so the stove you fall for is one that works in your kitchen.",
+      ],
+    },
+    options: {
+      title: "Cookstove styles",
+      items: [
+        { name: "Fire beside the oven", body: "The classic kitchen range layout, with the widest cooktop." },
+        { name: "Fire above the oven", body: "A narrow, stacked stove that fits smaller kitchens and cabins." },
+        { name: "Enamel finishes", body: "Colors that make the stove the centerpiece of the kitchen. Choices depend on the brand." },
+        { name: "Soapstone sides", body: "Stone soaks up heat and gives it back slowly after the fire dies down." },
+      ],
+    },
+    arizona: {
+      title: "Cooking with wood in the high country",
+      points: [
+        { title: "Ready for power outages", body: "A wood cookstove without a blower doesn't need electricity, so you can still cook and stay warm." },
+        { title: "Best in the cold months", body: "Using the oven heats the room too. Many homes keep a regular range for summer." },
+        { title: "Spark arrestors", body: "Chimney caps with spark arrestors are specified for the termination, a must in pine country." },
+      ],
+    },
+    process: installProcess,
+    faqs: [
+      { q: "Can you really bake bread in a wood cookstove?", a: "Yes. These stoves have an enclosed oven heated by the fire. It takes some practice to hold a steady temperature, and an oven thermometer makes it much easier." },
+      { q: "Does a wood cookstove need a chimney?", a: "Yes. It connects to stove pipe and a listed chimney system. We can check whether an existing chimney will work or whether you need a new one." },
+      { q: "Will a cookstove heat my whole house?", a: "It depends on the stove, the size of the home and how the rooms connect. Many heat the kitchen and living area well. Tell us about your layout and we'll help you size it." },
+      { q: "Are wood cookstoves EPA certified?", a: "Some are. Federal rules treat true cookstoves as their own category, so many are sold as EPA exempt instead. If your area or HOA has wood burning rules, we'll help you check before you buy." },
+    ],
+    related: ["wood-stove-installation", "pellet-stove-installation", "wood-pellet-stove-service", "chimney-sweep"],
+    ctaTitle: "Plan your wood cookstove",
+  },
+  {
     slug: "fireplace-insert-installation",
     navLabel: "Fireplace Inserts",
     eyebrow: "Fireplace inserts",

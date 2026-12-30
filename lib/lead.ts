@@ -14,6 +14,7 @@ export const projectTypes = [
   "Gas insert",
   "Fireplace insert (wood or pellet)",
   "Wood or pellet stove install",
+  "Wood cookstove install",
   "Electric fireplace",
   "Outdoor fireplace or fire pit",
   "Sun tunnel",

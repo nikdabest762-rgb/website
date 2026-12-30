@@ -83,6 +83,7 @@ function bestEntry(question: string) {
 const SERVICE_HINTS: [RegExp, string][] = [
   [/sun ?tunnel|skylight|solar tube|dark room/, "sun-tunnels"],
   [/\b(windows?|(front|patio|entry|exterior|sliding) doors?|doors? (install|replace))/, "windows-doors"],
+  [/cook ?(top )?stoves?|stoves?.*\b(cook|bak(e|ing)|oven|bread)|\b(cook|bak(e|ing)|bread).*stoves?/, "wood-cookstoves"],
   [/pellet.*(install|new|buy|insert)|(install|new|buy).*pellet/, "pellet-stove-installation"],
   [/(wood ?)?(burning )?stove.*(install|new|buy)|(install|new|buy).*(wood|burning) ?(burning )?stove/, "wood-stove-installation"],
   [/stoves?\b/, "wood-pellet-stove-service"],

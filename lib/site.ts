@@ -83,6 +83,7 @@ export const installPages: NavItem[] = [
   { label: "Fireplace Inserts", href: "/fireplace-insert-installation", description: "Gas, wood & pellet inserts" },
   { label: "Gas Inserts", href: "/gas-insert-installation", description: "Turn a wood fireplace into gas heat" },
   { label: "Wood Burning Stoves", href: "/wood-stove-installation", description: "EPA-certified freestanding stoves" },
+  { label: "Wood Cookstoves", href: "/wood-cookstoves", description: "Cook, bake bread & heat with wood" },
   { label: "Pellet Stoves", href: "/pellet-stove-installation", description: "Thermostatic, automated heat" },
   { label: "Electric Fireplaces", href: "/electric-fireplaces", description: "No chimney, vent or gas line" },
   { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits", description: "Patios, courtyards & fire features" },
