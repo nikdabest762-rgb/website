@@ -70,6 +70,7 @@ export const installNav: NavItem[] = [
   { label: "Electric Fireplace Installation", href: "/electric-fireplaces" },
   { label: "Pellet Stove Installation", href: "/pellet-stove-installation" },
   { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits" },
+  { label: "Saunas", href: "/saunas" },
   { label: "Sun Tunnels", href: "/sun-tunnels" },
   { label: "Windows & Doors", href: "/windows-doors" },
   { label: "Stove & Grill Showcase", href: "/showcase" },

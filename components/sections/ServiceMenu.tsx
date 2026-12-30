@@ -10,6 +10,7 @@ const categories: { title: string; note: string; href: string; photo: string }[]
   { title: "Electric fireplace installation", note: "No chimney or gas line", href: "/electric-fireplaces", photo: "/products/simplifire-allusion-platinum.webp" },
   { title: "Pellet stove installation", note: "Steady, automatic heat", href: "/pellet-stove-installation", photo: "/products/harman-absolute43.webp" },
   { title: "Outdoor fireplaces & fire pits", note: "Patios and courtyards", href: "/outdoor-fireplaces-firepits", photo: "/products/hpc-sedona-std.webp" },
+  { title: "Saunas", note: "Barrel, cabin, indoor and custom", href: "/saunas", photo: "/saunas/almost-heaven-pinnacle.webp" },
   { title: "Chimney sweep & inspection", note: "Yearly cleaning and safety check", href: "/chimney-sweep", photo: "/photos/chimney-red-rocks.jpg" },
   { title: "Fireplace & stove repair", note: "Gas, wood and pellet", href: "/fireplace-repair", photo: "/photos/stone-fireplace.jpg" },
 ];
