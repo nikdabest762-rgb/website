@@ -16,6 +16,7 @@ npm run build && npm start   # production build
 
 - **Business details** (phone, email, hours, ROC, Google review links, mascot name): `lib/site.ts`
 - **Service pages** (chimney sweep, inspection, repair, gas fireplace service, stoves, maintenance, installs, sun tunnels, windows & doors): `lib/services.ts`
+- **Saunas** (brands, models, woods, extras, FAQs for /saunas, /saunas/custom and /saunas/stoves): `lib/saunas.ts`
 - **City pages** (Prescott, Prescott Valley, Chino Valley, Dewey-Humboldt, Flagstaff, Sedona): `lib/locations.ts`
 - **Home page**: `app/page.tsx`
 - **Stove and grill showcase** (products): `lib/showcase.ts`
