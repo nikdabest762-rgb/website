@@ -63,17 +63,16 @@ export const serviceNav: NavItem[] = [
   { label: "Fireplace Maintenance", href: "/fireplace-maintenance", description: "Yearly cleaning & safety check" },
 ];
 
-/** Main install categories: the Installs menu. Each opens one full page. */
+/** Main categories, in the owner's order: the Installs menu and the big entries in the phone menu. Each opens one full page. */
 export const installNav: NavItem[] = [
-  { label: "Gas Fireplace Installation", href: "/gas-fireplace-installation" },
-  { label: "Wood Burning Installation", href: "/wood-fireplace-installation" },
-  { label: "Electric Fireplace Installation", href: "/electric-fireplaces" },
-  { label: "Pellet Stove Installation", href: "/pellet-stove-installation" },
-  { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits" },
-  { label: "Saunas", href: "/saunas" },
-  { label: "Sun Tunnels", href: "/sun-tunnels" },
-  { label: "Windows & Doors", href: "/windows-doors" },
-  { label: "Stove & Grill Showcase", href: "/showcase" },
+  { label: "Fireplaces", href: "/gas-fireplace-installation", description: "Gas fireplaces & inserts" },
+  { label: "Wood Burning Stoves", href: "/wood-fireplace-installation", description: "Stoves, inserts & wood fireplaces" },
+  { label: "Pellet Stoves", href: "/pellet-stove-installation", description: "Steady, automatic heat" },
+  { label: "Electric Fireplaces", href: "/electric-fireplaces", description: "No chimney or gas line" },
+  { label: "Saunas", href: "/saunas", description: "Barrel, cabin & custom" },
+  { label: "Sun Tunnels", href: "/sun-tunnels", description: "Daylight for dark rooms" },
+  { label: "Outdoor Fireplaces & Fire Pits", href: "/outdoor-fireplaces-firepits", description: "Patios & courtyards" },
+  { label: "Windows & Doors", href: "/windows-doors", description: "Replacements & installs" },
 ];
 
 /** Every install page, for the footer (keeps all pages linked for visitors and Google). */

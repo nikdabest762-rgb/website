@@ -7,8 +7,8 @@ import EstimateButton from "@/components/ui/EstimateButton";
 const categories: { title: string; note: string; href: string; photo: string }[] = [
   { title: "Gas fireplace installation", note: "Fireplaces and inserts", href: "/gas-fireplace-installation", photo: "/products/heat-glo-6k.webp" },
   { title: "Wood burning installation", note: "Stoves, inserts and fireplaces", href: "/wood-fireplace-installation", photo: "/products/heat-glo-northstar.webp" },
-  { title: "Electric fireplace installation", note: "No chimney or gas line", href: "/electric-fireplaces", photo: "/products/simplifire-allusion-platinum.webp" },
   { title: "Pellet stove installation", note: "Steady, automatic heat", href: "/pellet-stove-installation", photo: "/products/harman-absolute43.webp" },
+  { title: "Electric fireplace installation", note: "No chimney or gas line", href: "/electric-fireplaces", photo: "/products/simplifire-allusion-platinum.webp" },
   { title: "Outdoor fireplaces & fire pits", note: "Patios and courtyards", href: "/outdoor-fireplaces-firepits", photo: "/products/hpc-sedona-std.webp" },
   { title: "Saunas", note: "Barrel, cabin, indoor and custom", href: "/saunas", photo: "/saunas/almost-heaven-pinnacle.webp" },
   { title: "Chimney sweep & inspection", note: "Yearly cleaning and safety check", href: "/chimney-sweep", photo: "/photos/chimney-red-rocks.jpg" },
