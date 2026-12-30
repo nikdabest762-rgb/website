@@ -18,6 +18,8 @@ export const projectTypes = [
   "Outdoor fireplace or fire pit",
   "Sun tunnel",
   "Windows or doors",
+  "Sauna or custom sauna",
+  "Sauna stove or heater",
   "Not sure yet",
 ] as const;
 

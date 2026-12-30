@@ -9,6 +9,7 @@ import { CozyToggle } from "../mood/CozyMood";
 import { serviceNav, installNav, site, type NavItem } from "@/lib/site";
 
 const primary = [
+  { label: "Saunas", href: "/saunas" },
   { label: "Service Areas", href: "/service-areas" },
   { label: "About", href: "/about" },
 ];
@@ -86,7 +87,7 @@ export default function Header() {
                     aria-controls={`${m.id}-menu`}
                     onClick={() => setMenu(open ? null : m.id)}
                     onMouseEnter={() => setMenu(m.id)}
-                    className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[13.5px] font-medium transition hover:text-flame ${active ? "text-flame" : "text-cream/90"}`}
+                    className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium transition hover:text-flame xl:px-4 ${active ? "text-flame" : "text-cream/90"}`}
                   >
                     {m.label}
                     <svg viewBox="0 0 12 12" className={`h-3 w-3 transition ${open ? "rotate-180" : ""}`} aria-hidden="true">
@@ -135,7 +136,7 @@ export default function Header() {
               key={n.href}
               href={n.href}
               aria-current={isActive(n.href) ? "page" : undefined}
-              className={`rounded-full px-4 py-2 text-[13.5px] font-medium transition hover:text-flame ${isActive(n.href) ? "text-flame" : "text-cream/90"}`}
+              className={`whitespace-nowrap rounded-full px-2 py-2 text-[13.5px] font-medium transition hover:text-flame xl:px-4 ${isActive(n.href) ? "text-flame" : "text-cream/90"}`}
             >
               {n.label}
             </Link>
@@ -149,7 +150,7 @@ export default function Header() {
               {site.phone.display}
             </a>
           )}
-          <Link href="/contact#estimate" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+          <Link href="/contact#estimate" className="btn-primary hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
             Book a Service
           </Link>
           <button
