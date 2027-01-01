@@ -7,6 +7,7 @@ import Process from "@/components/sections/Process";
 import LazySauna3D from "@/components/sauna/LazySauna3D";
 import ExtraIcon from "@/components/sauna/ExtraIcon";
 import { BrandCards, FaqAndQuote, Heading, SaunaTabs } from "@/components/sauna/Parts";
+import InfraredSection from "@/components/sauna/InfraredSection";
 import EstimateButton from "@/components/ui/EstimateButton";
 import CallButton from "@/components/ui/CallButton";
 import JsonLd from "@/components/ui/JsonLd";
@@ -49,6 +50,8 @@ export default function SaunasPage() {
           <BrandCards brands={saunaBrands} />
         </div>
       </section>
+
+      <InfraredSection />
 
       <section id="extras" className="container-x scroll-mt-20 py-24">
         <Heading eyebrow="The little extras" title="Sauna hats and other good stuff." body="The small things that turn a hot room into a ritual. Ask us to add any of them to your quote." />
