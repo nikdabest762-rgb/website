@@ -16,7 +16,7 @@ export default function InfraredSection() {
     <section id="infrared" className="container-x scroll-mt-20 py-24">
       <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          <Heading eyebrow="Gentler heat, indoors" title="Infrared Saunas" body="A compact wood and glass cabin with warm panels in the walls instead of a stove. Open the door, take a seat on the bench and let the panels do the work." />
+          <Heading eyebrow="Made for indoors" title="Infrared Saunas" body="A compact wood and glass cabin with warm panels in the walls instead of a stove. Open the door, take a seat on the bench and let the panels do the work." />
           <div className="mt-8"><EstimateButton service="saunas" label="Get an infrared sauna quote" /></div>
         </div>
         <LazyInfrared3D />
